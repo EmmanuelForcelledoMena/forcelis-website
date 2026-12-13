@@ -3,9 +3,9 @@
 Inicio: 2026-12-13. Rama: `transformacion-empresarial`, a partir de `main`
 (`1685f08`, el sitio del rebranding de noviembre).
 
-**Estado: listo y verificado en local, NO publicado.** El encargo pide no
-desplegar a producción sin autorización explícita. Publicar es fusionar la rama
-en `main` y hacer push (ver «Para publicar» al final).
+**Estado: publicado el 2026-12-13** (commit `579eac2` en `main`), con la
+autorización explícita del dueño que pedía el encargo. Verificado en
+producción (sección 4).
 
 ---
 
@@ -79,9 +79,9 @@ establecidas, pymes y empresas medianas.
 
 ## 2. Decisiones tomadas
 
-- **No se publicó a producción.** El encargo lo prohíbe sin autorización
-  explícita. Tampoco se subió la rama a GitHub: el repositorio es público y la
-  rama contiene textos nuevos que todavía no has aprobado.
+- **Se publicó solo después de la autorización explícita.** Hasta entonces la
+  rama estuvo solo en local: el repositorio es público y los textos nuevos no
+  estaban aprobados.
 - **La plataforma para contadores se conserva** (`/es/para-asesores/`,
   `/es/precios/`, `/es/plataforma/`), fuera del menú y enlazada desde el pie,
   con su oferta de 3 meses gratis y sus precios. El encargo no la menciona y
@@ -124,7 +124,7 @@ establecidas, pymes y empresas medianas.
 
 ---
 
-## 3. Verificación (sobre el build local, servido como estático)
+## 3. Verificación previa (sobre el build local, servido como estático)
 
 | Criterio | Resultado |
 |---|---|
@@ -139,17 +139,29 @@ establecidas, pymes y empresas medianas.
 | Formulario | Validación en el idioma de la página; `tipo` y área desde la URL; campaña UTM; la plataforma solo se ofrece en español. Verificado interceptando el envío: **no se mandó ningún mensaje** |
 | Sitemap | 19 URL indexables (16 con su alternativa de idioma; las 3 de la plataforma solo en español); sin gracias ni redirecciones |
 
-Capturas: `docs/capturas-transformacion-empresarial/` (`<página>-<ancho>.jpg`).
+
 
 ---
 
-## Para publicar
+## 4. Verificación en producción
 
-Cuando lo autorices:
+Medido sobre `https://forcelis-group.com` tras el despliegue (unos 45 s
+después del push).
 
-    git checkout main
-    git merge --ff-only transformacion-empresarial
-    git push origin main
+| Criterio | Resultado |
+|---|---|
+| Páginas | Las 22 páginas y la raíz responden 200 |
+| Redirecciones | Las 14 URL anteriores redirigen a su destino |
+| Formularios | Conectados a Web3Forms en los dos idiomas; el envío lleva `tipo`, área e idioma correctos (verificado interceptando el envío: **no se mandó ningún mensaje real**) |
+| Agenda | Los botones de consulta abren la agenda de Google Calendar |
+| `hreflang`, sitemap, datos estructurados | Alternativas en el `<head>` y en el sitemap (19 URL); `Organization` y `ProfessionalService` |
+| 375, 768 y 1280 px | 45 capturas de página completa, 0 px de desplazamiento horizontal |
+| Consola | 0 errores en las 45 cargas |
+| Lighthouse móvil, portada en inglés | Accesibilidad 100 · Buenas prácticas 100 · SEO 100 · Rendimiento 85–97 en cuatro corridas |
+| Lighthouse móvil, portada en español | Accesibilidad 100 · Buenas prácticas 100 · SEO 100 · Rendimiento 91 |
+| Contraste | Análisis de cada texto (incluido el que se revela al hacer scroll) sin ningún caso bajo AA ni texto rojo o vino sobre negro |
 
-GitHub Pages publica en uno o dos minutos. Si algo saliera mal, `git revert` del
-merge y push.
+Las capturas de `docs/capturas-transformacion-empresarial/` son del sitio
+publicado.
+
+Para volver al sitio de noviembre: `git revert 579eac2` y push.

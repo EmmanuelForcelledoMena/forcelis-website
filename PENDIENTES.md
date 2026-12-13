@@ -5,18 +5,15 @@ dato cuando lo tengas. Ninguno está marcado como «TODO» en lo publicado: el
 sitio funciona sin ellos. Cuando agregues un dato al repositorio, cualquier
 sesión nueva puede integrarlo con estas instrucciones.
 
-## Decisiones antes de publicar la transformación empresarial
+## Decisiones publicadas el 2026-12-13 (reversibles)
 
-La rama `transformacion-empresarial` está lista y verificada en local, pero
-**no está publicada**: el encargo pide autorización explícita para desplegar.
-Detalle en `CHANGELOG-transformacion-empresarial.md`.
+La transformación empresarial se publicó con tu autorización, con estas decisiones. Si quieres cambiar alguna, dímelo:
 
-| Decisión | Qué hice mientras tanto |
+| Decisión | Cómo quedó |
 |---|---|
-| **Autorizar la publicación** | Nada publicado ni subido a GitHub. Para publicar: fusionar la rama en `main` y hacer push (comandos al final del CHANGELOG) |
-| **Plataforma para contadores** (`/es/para-asesores/`, `/es/precios/`, `/es/plataforma/`, con la oferta de 3 meses gratis) | Se conserva tal cual, fuera del menú y enlazada desde el pie en español. Si ya no la ofreces, se redirige y se quita del pie |
-| **Ofertas anteriores retiradas** (paquetes con precio en pesos para pequeños negocios y entrada a México en dólares) | Sus URL redirigen a Servicios. Si quieres conservar alguna, dime cuál |
-| **«Fundada en Estonia en 2024»** en Nosotros | Puesto tal como lo pide el encargo. Hasta ahora ese dato se había tratado como interno: confirma que quieres publicarlo y que el año es correcto |
+| **Plataforma para contadores** | Publicada, fuera del menú y enlazada desde el pie en español, con su oferta de 3 meses gratis |
+| **Ofertas anteriores** (paquetes con precio para pequeños negocios y entrada a México en dólares) | Retiradas; sus URL redirigen a Servicios |
+| **«Fundada en Estonia en 2024»** | Publicada en Nosotros, como pedía el encargo. Confirma que el año es correcto |
 
 ## Datos para el sitio
 
