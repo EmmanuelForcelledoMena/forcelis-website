@@ -1,61 +1,81 @@
 {
   "meta": {
-    "title": "Forcelis — Market entry, site selection and nearshoring in Mexico",
-    "description": "Entering Mexico? Market entry, site selection and nearshoring studies for foreign companies, built on official Mexican data and regional analysis."
+    "title": "Forcelis Group | Business Transformation & Strategic Partnerships",
+    "description": "Forcelis helps businesses improve financial performance, optimize operations and accelerate digital transformation through integrated consulting, technology and strategic partnerships."
   },
   "hero": {
-    "eyebrow": "Market entry for Mexico",
-    "titleLead": "Entering Mexico?",
-    "titleAccent": "Make the decision with real data.",
-    "subtitle": "Market entry, site selection and nearshoring studies for foreign companies, by an economist who knows Mexico's regions from the inside and has worked in Japan and Canada.",
-    "primary": "Book a 20-minute call",
-    "secondary": "See the services"
+    "eyebrow": "Business Transformation & Strategic Equity Partners",
+    "title": "Transforming Businesses.",
+    "titleAccent": "Building Long‑Term Value.",
+    "subtitle": "Forcelis helps businesses strengthen their financial performance, optimize operations and accelerate digital transformation through integrated financial, operational, analytical and technology capabilities.",
+    "primary": "Book a Consultation",
+    "secondary": "Explore Our Services",
+    "phrase": "From business challenges to measurable transformation."
   },
-  "proof": {
-    "eyebrow": "Why Forcelis",
-    "title": "Three things a desk study from abroad can't give you.",
+  "challenges": {
+    "eyebrow": "Business challenges",
+    "title": "Your business needs solutions that work together.",
     "items": [
-      {
-        "title": "Official Mexican data, read by a local",
-        "body": "INEGI, trade and regional data that most foreign teams can't navigate."
-      },
-      {
-        "title": "Regional analysis, not national averages",
-        "body": "Mexico is many markets; we tell you which city or state fits."
-      },
-      {
-        "title": "Your language",
-        "body": "English, Spanish and Portuguese, plus Italian and Japanese."
-      }
-    ]
-  },
-  "who": {
-    "eyebrow": "Who we help",
-    "title": "Companies weighing a real decision about Mexico.",
-    "items": [
-      {
-        "title": "Japanese companies and suppliers",
-        "body": "Especially in the Bajío region, where automotive and manufacturing supply chains concentrate."
-      },
-      {
-        "title": "Brands and franchises",
-        "body": "From the US, Canada, Brazil, Portugal and Italy, evaluating whether and where Mexico fits."
-      },
-      {
-        "title": "Manufacturers studying nearshoring",
-        "body": "Comparing Mexican cities on labor, suppliers, costs and infrastructure."
-      }
-    ]
+      "Financial performance is declining.",
+      "Cash flow and profitability are difficult to control.",
+      "Business decisions lack reliable information.",
+      "Processes are inefficient or overly manual.",
+      "Business systems do not communicate.",
+      "Technology is slowing down operations.",
+      "The company wants to grow but lacks the necessary capabilities."
+    ],
+    "closing": "Forcelis brings together the financial, operational and technological expertise needed to address these challenges."
   },
   "services": {
-    "eyebrow": "Services",
-    "title": "From a quick snapshot to an entry plan.",
-    "intro": "Start with a Mexico Market Snapshot, or go straight to a full study when the decision is already on the table.",
-    "cta": "See all services"
+    "eyebrow": "Our services",
+    "title": "Integrated capabilities. One transformation partner.",
+    "intro": "Four areas of expertise, planned and delivered together.",
+    "examples": "Examples",
+    "addresses": "Addresses",
+    "learnMore": "Learn more",
+    "all": "See all services"
+  },
+  "why": {
+    "eyebrow": "Why Forcelis",
+    "title": "More than advice. A partner in execution.",
+    "cta": "Our approach"
+  },
+  "cycle": {
+    "cta": "How the cycle works"
+  },
+  "partnership": {
+    "eyebrow": "Strategic partnerships",
+    "title": "Building Long-Term Value Together.",
+    "body": [
+      "For selected businesses with strong potential, Forcelis may establish strategic partnerships that go beyond traditional consulting engagements.",
+      "By combining professional expertise, transformation capabilities and agreed execution commitments, Forcelis may participate in the long-term value created through negotiated equity arrangements. This approach aligns our contribution with the company's long-term development."
+    ],
+    "note": "Opportunities are evaluated individually and are subject to due diligence, valuation, legal agreements and shareholder approval. Not every business qualifies, and equity is never required to work with us.",
+    "cta": "Explore a Strategic Partnership",
+    "more": "How partnerships work"
+  },
+  "industries": {
+    "eyebrow": "Industries",
+    "title": "Built for established businesses with complex challenges.",
+    "items": [
+      "Manufacturing",
+      "Distribution and wholesale",
+      "Business services",
+      "Technology-enabled businesses",
+      "Other established businesses with complex transformation needs"
+    ],
+    "note": "Our focus is on established businesses, SMEs and mid-market organizations, not on a single industry."
+  },
+  "about": {
+    "eyebrow": "About Forcelis",
+    "title": "A Different Approach to Business Transformation.",
+    "body": "We believe meaningful transformation requires more than recommendations. It requires execution, accountability and long-term thinking.",
+    "cta": "About Forcelis"
   },
   "closing": {
-    "title": "Thinking about Mexico?",
-    "body": "Let's talk for 20 minutes.",
-    "primary": "Book a call"
+    "title": "Let's identify your next opportunity for growth.",
+    "body": "Whether your company needs financial improvement, operational transformation, better business intelligence or digital modernization, Forcelis can help identify the right next steps.",
+    "primary": "Book a Business Consultation",
+    "secondary": "Request a Business Assessment"
   }
 }

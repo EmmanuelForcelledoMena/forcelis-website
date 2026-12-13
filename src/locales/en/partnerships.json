@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "Strategic Partnerships — Building Long-Term Value Together | Forcelis Group",
+    "description": "For selected businesses with strong potential, Forcelis may combine professional services and transformation capabilities with negotiated equity participation. Evaluated case by case."
+  },
+  "hero": {
+    "eyebrow": "Strategic Partnerships",
+    "title": "Building Long-Term Value Together.",
+    "subtitle": "For selected businesses with strong potential, Forcelis may establish strategic partnerships that go beyond traditional consulting engagements."
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Our contribution, aligned with your company's long-term development.",
+    "body": [
+      "By combining professional expertise, transformation capabilities and agreed execution commitments, Forcelis may participate in the long-term value created through negotiated equity arrangements.",
+      "In these arrangements, Forcelis contributes agreed professional services, transformation capabilities, strategic execution or other negotiated value in exchange for an ownership interest in the business."
+    ],
+    "note": "Most Forcelis clients work with us through projects or managed services. Equity participation is never a condition for working with us."
+  },
+  "fit": {
+    "eyebrow": "Who it is for",
+    "title": "Companies that may be suitable for a strategic partnership.",
+    "items": [
+      "Have a viable business and operating history",
+      "Have meaningful growth potential",
+      "Need financial, operational or digital transformation",
+      "Have a clear opportunity to increase enterprise value",
+      "Are willing to establish a transparent strategic partnership"
+    ]
+  },
+  "arrangements": {
+    "eyebrow": "Possible arrangements",
+    "title": "Every partnership is structured individually.",
+    "items": [
+      { "title": "Cash fees combined with equity", "body": "Part of the engagement is paid in fees and part through an ownership interest." },
+      { "title": "Services exchanged for equity", "body": "A defined portion of the agreed services is exchanged for an ownership interest." },
+      { "title": "Milestone-based equity", "body": "Equity is granted only once agreed milestones have been completed." },
+      { "title": "Long-term transformation agreements", "body": "A multi-year agreement that combines services, execution commitments and ownership." }
+    ],
+    "note": "We don't publish fixed equity percentages: terms depend on each company, its valuation and the value contributed."
+  },
+  "process": {
+    "eyebrow": "The process",
+    "title": "Selective, negotiated and documented.",
+    "steps": [
+      { "title": "Initial conversation", "body": "We understand the business, its owners' goals and whether a partnership could make sense at all." },
+      { "title": "Strategic assessment", "body": "We assess the financial, operational and technological position and the opportunity to increase enterprise value." },
+      { "title": "Due diligence", "body": "Both parties review the information needed to make an informed decision." },
+      { "title": "Valuation and structuring", "body": "We agree on a valuation, the value Forcelis will contribute and the structure of the arrangement." },
+      { "title": "Agreements and approvals", "body": "Legal documentation, tax review and the required shareholder approvals." },
+      { "title": "Execution and milestones", "body": "The agreed work is delivered and progress is measured against the milestones in the agreement." }
+    ]
+  },
+  "risks": {
+    "eyebrow": "What to know",
+    "title": "Equity is a long-term commitment for both parties.",
+    "items": [
+      "Equity is not guaranteed to produce income or appreciation.",
+      "Ownership can be diluted, restricted, illiquid or lose value.",
+      "Dividends and exit proceeds are not guaranteed.",
+      "Each partnership is subject to due diligence, valuation, legal documentation, tax review and shareholder approval.",
+      "Not every business qualifies, and no partnership is guaranteed.",
+      "Each party should obtain its own legal and tax advice before signing."
+    ]
+  },
+  "not": {
+    "title": "What Forcelis is not",
+    "items": [
+      "Not a venture capital fund or a private equity fund",
+      "Not an investment bank",
+      "Not an offer of securities or investment advice",
+      "Not a requirement: clients never have to give equity to work with us"
+    ]
+  },
+  "closing": {
+    "title": "Could your company be a fit?",
+    "body": "Tell us about the business and what you want to build. Opportunities are evaluated individually and confidentially.",
+    "primary": "Explore a Strategic Partnership",
+    "secondary": "Book a Consultation"
+  }
+}

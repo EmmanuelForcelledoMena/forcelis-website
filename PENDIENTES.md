@@ -5,16 +5,28 @@ dato cuando lo tengas. Ninguno está marcado como «TODO» en lo publicado: el
 sitio funciona sin ellos. Cuando agregues un dato al repositorio, cualquier
 sesión nueva puede integrarlo con estas instrucciones.
 
+## Decisiones antes de publicar la transformación empresarial
+
+La rama `transformacion-empresarial` está lista y verificada en local, pero
+**no está publicada**: el encargo pide autorización explícita para desplegar.
+Detalle en `CHANGELOG-transformacion-empresarial.md`.
+
+| Decisión | Qué hice mientras tanto |
+|---|---|
+| **Autorizar la publicación** | Nada publicado ni subido a GitHub. Para publicar: fusionar la rama en `main` y hacer push (comandos al final del CHANGELOG) |
+| **Plataforma para contadores** (`/es/para-asesores/`, `/es/precios/`, `/es/plataforma/`, con la oferta de 3 meses gratis) | Se conserva tal cual, fuera del menú y enlazada desde el pie en español. Si ya no la ofreces, se redirige y se quita del pie |
+| **Ofertas anteriores retiradas** (paquetes con precio en pesos para pequeños negocios y entrada a México en dólares) | Sus URL redirigen a Servicios. Si quieres conservar alguna, dime cuál |
+| **«Fundada en Estonia en 2024»** en Nosotros | Puesto tal como lo pide el encargo. Hasta ahora ese dato se había tratado como interno: confirma que quieres publicarlo y que el año es correcto |
+
 ## Datos para el sitio
 
 | Pendiente | Qué hace el sitio mientras tanto | Dónde va |
 |---|---|---|
 | **Foto del fundador** | Nosotros y About se muestran sin foto, solo con el texto | `src/assets/equipo/emmanuel.jpg` (retrato 4:5, unos 1200×1500). Aparece sola en las dos páginas |
-| **URL de LinkedIn** | No se enlaza LinkedIn en Nosotros, About ni Contacto | `url_linkedin` en `src/config/negocio.ts` |
+| **LinkedIn personal del fundador** | No se enlaza (la página de empresa sí: `url_linkedin_empresa`) | `url_linkedin` en `src/config/negocio.ts` |
 | **Correo de contacto del negocio** | No se publica ningún correo; el contacto es por el calendario y el formulario | Variable `PUBLIC_CONTACT_EMAIL` en GitHub (Settings → Secrets and variables → Actions → Variables) + descomentar su línea en `.github/workflows/deploy.yml`. Que sea de rol (`contacto@…`), no personal |
 | **Entregables con la marca del asesor** | Precios y Para asesores dicen «por confirmar» y la pregunta frecuente dice que está en verificación | Confirmar si el producto ya lo hace. Si sí: cambiar los textos «por confirmar» en `src/locales/es/pricing.json` y la respuesta en `src/locales/es/advisors.json` |
 | **Licencias de Futura y Gotham** | Se usan Jost y Montserrat, sus sustitutos libres; las pilas ya ponen Futura y Gotham primero | Si compras las licencias web: poner los `.woff2` en `public/fonts/` y declarar sus `@font-face` en `src/styles/global.css`. Para que el logotipo use Futura, apuntar `FUENTE_LOGO` en `scripts/build-brand.mjs` a su archivo y correr `npm run build:brand` |
-| **Precio del Proyecto de Franquicia** | Se muestra «Cotización» | `src/config/negocio.ts`, servicio `franquicia` (y la lista aprobada en `scripts/check-precios.mjs`) |
 | **Enlace de agenda** | Ya está puesto (Google Calendar) | `url_agenda` en `src/config/negocio.ts`, por si cambia |
 | **Fotos de cabecera** (opcional) | Las cabeceras oscuras llevan el símbolo de la marca; las claras, la franja del patrón | `src/assets/heroes/<pagina>.jpg` (ver su README). Solo fotos propias o con licencia, nunca datos inventados |
 
@@ -22,7 +34,7 @@ sesión nueva puede integrarlo con estas instrucciones.
 
 | Pendiente | Por qué |
 |---|---|
-| **Un envío real de cada formulario** | Verifiqué en producción que los dos formularios arman el envío con el `tipo` correcto (y la campaña UTM), pero interceptándolo en el navegador: **no mandé ningún mensaje real** para no llenar tu bandeja ni enviar datos a Web3Forms sin tu permiso. Llena una vez `/es/contacto/?tipo=prueba` y otra `/en/contact/`, y revisa que los dos correos lleguen con su tipo |
+| **Un envío real de cada formulario** | Verifiqué que los formularios arman el envío con los campos, el `tipo` y el área correctos (y la campaña UTM), pero interceptándolo en el navegador: **no mandé ningún mensaje real**. Después de publicar, llena una vez `/es/contacto/?tipo=alianza` y otra `/en/contact/`, y revisa que los correos lleguen con todos los campos |
 | **La cuenta de Web3Forms** | Que el correo de destino configurado ahí sea el que quieres para las solicitudes |
 
 ## Seguridad y cuentas

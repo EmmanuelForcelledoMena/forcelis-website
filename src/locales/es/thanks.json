@@ -1,19 +1,17 @@
 {
   "meta": {
-    "title": "Gracias — Forcelis",
-    "description": "Recibí tu mensaje."
+    "title": "Gracias — Forcelis Group",
+    "description": "Recibimos tu solicitud."
   },
-  "title": "Gracias. Te escribo en menos de un día hábil.",
-  "body": "Leo cada mensaje yo mismo. Si Forcelis no es lo que necesitas, esa es la respuesta que vas a recibir.",
-  "scheduleCta": "Agenda tu llamada ahora",
+  "title": "Gracias. Te respondemos en menos de un día hábil.",
+  "body": "Leemos cada solicitud nosotros mismos. Tu reunión no queda agendada hasta que te confirmemos el horario por correo.",
+  "scheduleCta": "¿Prefieres agendar ya? Abre el calendario",
   "types": {
-    "diagnostico": "Te interesa el Diagnóstico de Negocio. Te respondo con el alcance y las facturas que necesito de tu lado.",
-    "expansion": "Te interesa el Estudio de Expansión. Te respondo para entender cuántas sucursales tienes y qué ciudades estás pensando.",
-    "mercado": "Te interesa un Estudio de Mercado. Te respondo para entender qué quieres abrir y en qué zona.",
-    "asesor": "Eres contador o consultor. Te respondo con cómo se vería la plataforma para tus clientes.",
-    "prueba": "Pediste los 3 meses gratis del plan Profesional. Te respondo con los pasos para activar tu cuenta y, si quieres, una llamada de arranque.",
-    "otro": "Te respondo para entender qué necesitas y, si encaja, con una propuesta de alcance y precio.",
-    "internacional": "Te respondo para entender qué estás evaluando en México."
+    "consulta": "Te respondemos para confirmar el horario de tu consulta.",
+    "evaluacion": "Te respondemos con cómo funcionaría una evaluación empresarial para tu empresa y lo que necesitaríamos de tu lado.",
+    "alianza": "Te respondemos para acordar una primera conversación, confidencial, sobre una posible alianza estratégica.",
+    "asesor": "Te respondemos con cómo se vería la plataforma para tus clientes.",
+    "prueba": "Te respondemos con los pasos para activar tus meses gratis de la plataforma."
   },
   "backHome": "Volver al inicio"
 }

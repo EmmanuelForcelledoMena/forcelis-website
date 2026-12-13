@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "Nuestro enfoque — El ciclo de transformación Forcelis | Forcelis Group",
+    "description": "Cómo trabaja Forcelis: evaluar, diseñar, integrar, ejecutar, medir y escalar. Proyectos, servicios administrados, esquemas por desempeño y alianzas estratégicas."
+  },
+  "hero": {
+    "eyebrow": "Nuestro enfoque",
+    "title": "Más que asesoría.",
+    "titleAccent": "Un socio en la ejecución.",
+    "subtitle": "Conectamos estrategia, finanzas, operación, datos y tecnología en un solo proyecto coordinado, desde identificar el problema hasta medir el resultado."
+  },
+  "why": {
+    "eyebrow": "Por qué Forcelis",
+    "title": "De las recomendaciones a las mejoras implementadas.",
+    "body": [
+      "Muchos proyectos de consultoría tradicionales dejan a la empresa con recomendaciones, pero con poca capacidad para ponerlas en marcha.",
+      "Forcelis conecta estrategia, finanzas, operación, datos y tecnología en un proyecto coordinado, pensado para pasar de identificar los problemas a implementar soluciones y medir el avance."
+    ],
+    "pillars": [
+      {
+        "title": "Capacidades conectadas",
+        "body": "Finanzas, operación, datos y tecnología se planean juntas, para que lo que se arregla en un área no descomponga otra."
+      },
+      {
+        "title": "Ejecución y responsabilidad",
+        "body": "Cada proyecto tiene entregables, responsables y fechas acordados. Nos quedamos durante la implementación, no solo hasta el reporte."
+      },
+      {
+        "title": "Avance medido",
+        "body": "Antes de empezar acordamos un punto de partida y los indicadores que importan, y los revisamos conforme avanza el trabajo."
+      }
+    ]
+  },
+  "cycle": {
+    "eyebrow": "Cómo trabajamos",
+    "title": "El ciclo de transformación Forcelis",
+    "intro": "Seis etapas, en orden. No todos los proyectos necesitan las seis; la evaluación nos dice por dónde empezar.",
+    "steps": [
+      {
+        "title": "Evaluar",
+        "short": "Entender la situación financiera, operativa y tecnológica de la empresa.",
+        "body": "Revisamos estados financieros, flujo de efectivo, procesos, sistemas y datos para entender dónde está la empresa y qué la está frenando."
+      },
+      {
+        "title": "Diseñar",
+        "short": "Definir prioridades, objetivos y una ruta de transformación práctica.",
+        "body": "Acordamos prioridades y objetivos medibles, y los convertimos en una ruta con fases, responsables y fechas que la empresa pueda ejecutar."
+      },
+      {
+        "title": "Integrar",
+        "short": "Identificar y coordinar las capacidades profesionales necesarias.",
+        "body": "Reunimos las capacidades financieras, operativas, de datos y de tecnología que necesita cada fase, y las coordinamos como un solo equipo."
+      },
+      {
+        "title": "Ejecutar",
+        "short": "Implementar las mejoras acordadas y administrar los entregables.",
+        "body": "Implementamos las mejoras acordadas junto con tu equipo y administramos entregables, riesgos y dependencias hasta que cada una queda en marcha."
+      },
+      {
+        "title": "Medir",
+        "short": "Revisar el desempeño, el avance y los resultados.",
+        "body": "Comparamos los resultados con el punto de partida y los indicadores acordados, reportamos el avance con claridad y ajustamos el plan cuando los números lo piden."
+      },
+      {
+        "title": "Escalar",
+        "short": "Seguir mejorando con servicios recurrentes, nuevos proyectos o alianzas estratégicas.",
+        "body": "Con las mejoras en marcha, podemos continuar con servicios administrados, un nuevo proyecto o, en empresas seleccionadas, una alianza estratégica."
+      }
+    ]
+  },
+  "models": {
+    "eyebrow": "Modelos de trabajo",
+    "title": "Cuatro formas de trabajar con Forcelis.",
+    "intro": "El modelo depende del problema, del horizonte de tiempo y de cómo prefieras compartir la responsabilidad.",
+    "items": [
+      {
+        "id": "project",
+        "title": "Proyectos",
+        "short": "Proyectos definidos, con objetivos, entregables y honorarios claros.",
+        "points": ["Alcance y entregables definidos", "Calendario acordado", "Honorarios fijos o por proyecto"]
+      },
+      {
+        "id": "managed",
+        "title": "Servicios administrados",
+        "short": "Capacidades profesionales y tecnológicas continuas, cada mes.",
+        "points": ["CFO externo, FP&A y reportes", "Inteligencia de negocios y analítica", "Soporte continuo de tecnología y automatización"]
+      },
+      {
+        "id": "performance",
+        "title": "Esquemas por desempeño",
+        "short": "Acuerdos con métricas de desempeño definidas, un punto de partida medido y condiciones contractuales.",
+        "points": ["Punto de partida medido antes de empezar", "Métricas definidas en el contrato", "Condiciones acordadas por escrito"]
+      },
+      {
+        "id": "equity",
+        "title": "Alianzas estratégicas con participación accionaria",
+        "short": "Esquemas selectivos que combinan servicios acordados con una posible participación en la empresa.",
+        "points": ["Solo para empresas seleccionadas", "Se negocian caso por caso", "Sujetas a due diligence y acuerdos legales"]
+      }
+    ],
+    "equityLink": "Cómo funcionan las alianzas estratégicas"
+  },
+  "principles": {
+    "eyebrow": "Principios",
+    "title": "Cómo rendimos cuentas.",
+    "items": [
+      {
+        "title": "Ningún número inventado",
+        "body": "Si algo no se puede medir con la información disponible, lo decimos. Una cifra que parece razonable pero no está medida es peor que ninguna."
+      },
+      {
+        "title": "Cada hallazgo trae una acción",
+        "body": "Una observación que no cambia una decisión no es un entregable. Cada hallazgo viene con qué hacer, quién lo hace y para cuándo."
+      },
+      {
+        "title": "Honestidad sobre el encaje",
+        "body": "Si un proyecto —o una alianza— no es lo que tu empresa necesita, te lo decimos."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Veamos dónde está tu empresa.",
+    "body": "Una consulta es el primer paso. A partir de ahí, una evaluación empresarial define las prioridades y el modelo de trabajo adecuado.",
+    "primary": "Agenda una consulta",
+    "secondary": "Solicita una evaluación empresarial"
+  }
+}

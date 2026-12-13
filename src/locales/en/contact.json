@@ -1,61 +1,69 @@
 {
   "meta": {
-    "title": "Contact — Let's talk about Mexico | Forcelis",
-    "description": "Book a 20-minute call or tell us what you're evaluating in Mexico. We'll reply within one business day."
+    "title": "Contact — Book a Business Consultation | Forcelis Group",
+    "description": "Book a consultation with Forcelis directly in our calendar, or send a meeting request and we'll confirm a time by email."
   },
   "hero": {
     "eyebrow": "Contact",
-    "title": "Let's talk about Mexico.",
-    "subtitle": "20 minutes, no cost. Tell me what you're evaluating and I'll tell you honestly whether a study makes sense."
+    "title": "Book a Business Consultation.",
+    "subtitle": "Tell us about the challenge your business is facing. Choose a time in our calendar, or send a request and we'll confirm a meeting with you."
   },
-  "schedule": {
-    "title": "Fastest: pick a time",
-    "body": "Open the calendar, choose a 20-minute slot and we'll talk. No preparation needed.",
-    "cta": "Book a call"
+  "booking": {
+    "eyebrow": "Option 1",
+    "title": "Book directly in our calendar",
+    "body": "Our booking page runs on Google Calendar. You'll see the times actually available and get a confirmation from Google when you book.",
+    "steps": ["Select a date", "Select a time", "Enter your name and business email", "Confirm the appointment"],
+    "cta": "Open the booking calendar",
+    "note": "Opens Google Calendar in a new tab."
   },
-  "formIntro": {
-    "title": "Or write to me",
-    "body": "If you'd rather share some context first, fill this in and I'll reply within one business day."
+  "request": {
+    "eyebrow": "Option 2",
+    "title": "Send a meeting request",
+    "body": "Prefer to share some context first? Fill in this form. The meeting is subject to confirmation: we'll reply by email within one business day to agree on a time."
   },
   "form": {
-    "legend": "Your company",
-    "name": "Name",
-    "email": "Work email",
+    "legend": "About you and your company",
+    "name": "Full name",
+    "email": "Business email",
     "emailPlaceholder": "name@company.com",
     "company": "Company",
-    "sector": "Industry",
-    "sectorPlaceholder": "Manufacturing, retail, food, services…",
-    "branches": "Number of locations",
-    "city": "City",
+    "position": "Position",
     "country": "Country",
-    "intent": "What are you interested in?",
-    "intentHint": "Pick the closest one.",
-    "planSelected": "Plan you're interested in: {plan}.",
-    "serviceSelected": "Service you're interested in: {service}.",
-    "intentOptions": {
-      "diagnostico": "Business Diagnostic",
-      "expansion": "Expansion Study",
-      "mercado": "Market Study",
-      "asesor": "Platform for advisors",
-      "prueba": "Free trial for advisors",
-      "otro": "Something else",
-      "internacional": "Entering Mexico"
+    "industry": "Industry",
+    "industryPlaceholder": "Manufacturing, distribution, services…",
+    "challenge": "Main business challenge",
+    "challengeHint": "A sentence or two is enough.",
+    "area": "Service of interest",
+    "areaPlaceholder": "Select an area",
+    "areaOptions": {
+      "financiera": "Financial Transformation & Advisory",
+      "operativa": "Business & Operational Transformation",
+      "datos": "Data, Analytics & Business Intelligence",
+      "tecnologia": "IT & Digital Transformation",
+      "alianza": "Strategic Equity Partnership",
+      "evaluacion": "Business Assessment",
+      "plataforma": "Forcelis platform for accountants",
+      "otra": "Not sure yet"
     },
-    "message": "What are you evaluating in Mexico?",
-    "messageHint": "A sentence or two is enough: the product or sector, and the decision you need to make.",
-    "consent": "I have read the Privacy Notice and agree that Forcelis may use this information to reply.",
+    "preferred": "Preferred meeting date or time",
+    "preferredHint": "Optional. For example: Tuesday or Wednesday morning, Mexico City time.",
+    "message": "Additional information",
+    "optional": "Optional",
+    "consent": "I have read the Privacy Notice and agree that Forcelis may use this information to reply to my request.",
     "consentLink": "Privacy Notice",
-    "submit": "Send",
+    "submit": "Send request",
     "submitting": "Sending…",
-    "successTitle": "Message sent.",
-    "successBody": "Thank you. I'll reply to the email you left.",
-    "errorTitle": "The message couldn't be sent.",
-    "errorBody": "Something went wrong on the way. Try again in a few minutes, or book a time in the calendar.",
+    "confirmNote": "This doesn't book a meeting yet: we'll confirm the time with you by email.",
+    "planSelected": "Plan you're interested in: {plan}.",
+    "successTitle": "Request sent.",
+    "successBody": "Thank you. We'll reply to the email you left to confirm a time.",
+    "errorTitle": "The request couldn't be sent.",
+    "errorBody": "Something went wrong on the way. Try again in a few minutes, or book directly in the calendar.",
     "unconfiguredTitle": "The form isn't connected yet.",
-    "unconfiguredBody": "This site has no form service configured, so nothing would be delivered. In the meantime, book a time in the calendar.",
+    "unconfiguredBody": "This site has no form service configured, so nothing would be delivered. In the meantime, book directly in the calendar.",
     "errors": {
       "required": "This field is required.",
-      "intent": "Choose what you're interested in.",
+      "area": "Select the service you're interested in.",
       "email": "Enter a valid email — for example, name@company.com",
       "emailTypo": "Did you mean {suggestion}?",
       "emailTypoAction": "Use it",
@@ -63,24 +71,24 @@
       "consent": "Accept the Privacy Notice to continue.",
       "summaryOne": "One field needs your attention.",
       "summaryMany": "{n} fields need your attention.",
-      "tooFast": "One moment: press Send again in a couple of seconds.",
-      "branches": "Enter a number of 0 or more."
+      "tooFast": "One moment: press Send again in a couple of seconds."
     }
   },
   "next": {
     "title": "What happens next",
     "steps": [
-      { "title": "I read it myself", "body": "No assistant, no routing rules. I read it and I reply." },
-      { "title": "20 minutes", "body": "A short call to understand your company and the decision you're facing." },
-      { "title": "An honest answer", "body": "I'll tell you which study makes sense, or that none does." }
+      { "title": "We review your request", "body": "We read it ourselves and reply within one business day." },
+      { "title": "Consultation", "body": "A conversation to understand the business and the challenge." },
+      { "title": "Assessment and proposal", "body": "If it makes sense, a Business Assessment and a proposal with scope, deliverables and fees." }
     ]
   },
   "assurance": {
     "title": "Before you write",
     "items": [
-      { "title": "No obligation", "body": "The first call is free and commits you to nothing." },
-      { "title": "Confidential", "body": "What you share stays between us, whether or not there's a project." },
-      { "title": "Your language", "body": "English, Spanish or Portuguese; Italian and Japanese too." }
+      { "title": "No obligation", "body": "The first consultation commits you to nothing." },
+      { "title": "Confidential", "body": "What you share stays between us, whether or not there's an engagement." },
+      { "title": "No credentials", "body": "We never ask for passwords or access to your systems through this form." }
     ]
-  }
+  },
+  "linkedin": "Forcelis Group on LinkedIn"
 }

@@ -1,14 +1,19 @@
 ---
 /**
- * Contacto (`/es/contacto/`) y Contact (`/en/contact/`).
+ * Contacto (`/en/contact/`, `/es/contacto/`).
  *
- * El camino más corto —el calendario— va ARRIBA: quien ya se decidió no
- * debería tener que llenar seis campos para hablar veinte minutos. El
- * formulario queda para quien prefiere escribir primero.
+ * Dos caminos para agendar, y ninguno finge lo que no es:
  *
- * El correo y LinkedIn solo se muestran si existen (`PUBLIC_CONTACT_EMAIL` y
- * `negocio.url_linkedin`): es preferible no publicar un dato a publicar uno
- * inventado o un marcador.
+ *  1. La agenda de Google Calendar (`negocio.url_agenda`): ahí la persona ve
+ *     los horarios realmente disponibles, elige fecha y hora, deja su nombre y
+ *     correo y confirma; Google envía la confirmación. Se abre en otra pestaña
+ *     en lugar de incrustarse, para no cargar nada de un tercero en el sitio
+ *     sin que la persona lo pida.
+ *  2. Una solicitud de reunión por formulario, que dice con todas sus letras
+ *     que la cita queda sujeta a confirmación. Nunca un calendario falso ni una
+ *     confirmación que no existe.
+ *
+ * El correo de contacto solo se muestra si existe `PUBLIC_CONTACT_EMAIL`.
  */
 import Base from '../../layouts/Base.astro';
 import Section from '../Section.astro';
@@ -16,7 +21,6 @@ import PageHero from '../PageHero.astro';
 import ContactForm from '../ContactForm.astro';
 import Button from '../Button.astro';
 import { negocio } from '../../config/negocio';
-import { agenda } from '../../config/enlaces';
 import type { Lang } from '../../i18n/routes';
 import { t } from '../../i18n';
 
@@ -26,35 +30,46 @@ interface Props {
 
 const { lang } = Astro.props;
 const k = t(lang, 'contact');
-const dark = lang === 'en';
-
 const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL ?? '';
-const agendaHref = agenda(lang);
 const hayAgenda = Boolean(negocio.url_agenda);
+const eyebrow = 'text-[0.6875rem] font-semibold tracking-[0.16em] text-brand-text uppercase';
 ---
 
 <Base lang={lang} pageKey="contact" title={k.meta.title} description={k.meta.description}>
-  <PageHero tone={dark ? 'dark' : 'light'} eyebrow={k.hero.eyebrow} title={k.hero.title} intro={k.hero.subtitle} />
+  <PageHero eyebrow={k.hero.eyebrow} title={k.hero.title} intro={k.hero.subtitle} />
 
   {
     hayAgenda && (
-      <Section tone="panel" size="compact">
-        <div class="reveal grid gap-8 rounded-card border border-line bg-panel p-7 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:p-10">
+      <Section tone="panel" size="compact" id="agenda">
+        <div class="reveal grid gap-8 rounded-card border-2 border-brand bg-panel p-7 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:p-10">
           <div>
-            <h2 class="text-2xl font-medium tracking-[-0.01em] text-ink lg:text-3xl">{k.schedule.title}</h2>
-            <p class="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{k.schedule.body}</p>
+            <p class={eyebrow}>{k.booking.eyebrow}</p>
+            <h2 class="mt-3 text-2xl font-medium tracking-[-0.01em] text-ink lg:text-3xl">{k.booking.title}</h2>
+            <p class="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{k.booking.body}</p>
+            <ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {k.booking.steps.map((paso, i) => (
+                <li class="flex items-start gap-3 rounded-control bg-panel-alt px-4 py-3 text-sm font-medium text-ink">
+                  <span class="tnum text-brand-text">{i + 1}</span>
+                  {paso}
+                </li>
+              ))}
+            </ol>
           </div>
-          <Button href={agendaHref} size="lg">{k.schedule.cta}</Button>
+          <div class="flex flex-col gap-2 lg:items-end">
+            <Button href={negocio.url_agenda} size="lg">{k.booking.cta}</Button>
+            <p class="text-xs text-muted">{k.booking.note}</p>
+          </div>
         </div>
       </Section>
     )
   }
 
-  <Section tone="ground">
+  <Section tone="ground" id="solicitud">
     <div class="grid gap-14 lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-20">
       <div class="reveal">
-        <h2 class="text-2xl font-medium tracking-[-0.01em] text-ink lg:text-3xl">{k.formIntro.title}</h2>
-        <p class="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">{k.formIntro.body}</p>
+        {hayAgenda && <p class={eyebrow}>{k.request.eyebrow}</p>}
+        <h2 class="mt-3 text-2xl font-medium tracking-[-0.01em] text-ink lg:text-3xl">{k.request.title}</h2>
+        <p class="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">{k.request.body}</p>
         <div class="mt-10">
           <ContactForm lang={lang} />
         </div>
@@ -101,27 +116,27 @@ const hayAgenda = Boolean(negocio.url_agenda);
           </ul>
         </div>
 
-        {
-          (contactEmail || negocio.url_linkedin) && (
-            <div class="space-y-3 border-t border-line pt-8">
-              {contactEmail && (
-                <a href={`mailto:${contactEmail}`} class="block text-sm font-medium text-brand-text underline underline-offset-4">
-                  {contactEmail}
-                </a>
-              )}
-              {negocio.url_linkedin && (
-                <a
-                  href={negocio.url_linkedin}
-                  rel="noopener"
-                  target="_blank"
-                  class="block text-sm font-medium text-brand-text underline underline-offset-4"
-                >
-                  LinkedIn
-                </a>
-              )}
-            </div>
-          )
-        }
+        <div class="space-y-3 border-t border-line pt-8">
+          {
+            contactEmail && (
+              <a href={`mailto:${contactEmail}`} class="block text-sm font-medium text-brand-text underline underline-offset-4">
+                {contactEmail}
+              </a>
+            )
+          }
+          {
+            negocio.url_linkedin_empresa && (
+              <a
+                href={negocio.url_linkedin_empresa}
+                rel="noopener"
+                target="_blank"
+                class="block text-sm font-medium text-brand-text underline underline-offset-4"
+              >
+                {k.linkedin} <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+        </div>
       </section>
     </div>
   </Section>

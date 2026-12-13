@@ -2,8 +2,8 @@
 /**
  * Barra de navegación.
  *
- * Un menú por idioma (`NAV_PAGES` en `routes.ts`) y UN botón: «Agenda una
- * llamada» / «Book a call». El sitio pide una sola cosa; dos botones del mismo
+ * El menú (`NAV_PAGES` en `routes.ts`) y UN botón: «Book a Consultation» /
+ * «Agenda una consulta». El sitio pide una sola cosa; dos botones del mismo
  * peso no piden ninguna.
  *
  * Los enlaces de texto se muestran desde `xl` (1280 px). Por debajo, el botón
@@ -29,13 +29,11 @@ interface Props {
 const { lang, pageKey } = Astro.props;
 const c = common(lang);
 
-const items = NAV_PAGES[lang].map((key) => ({
+const items = NAV_PAGES.map((key) => ({
   key,
   href: path(key, lang),
   label: c.nav[key as keyof typeof c.nav] as string,
-  // Precios y Plataforma son parte de la línea de asesores: en esas páginas
-  // se marca «Para asesores» como sección actual.
-  current: key === pageKey || (key === 'advisors' && (pageKey === 'pricing' || pageKey === 'platform')),
+  current: key === pageKey,
 }));
 
 const agendaHref = agenda(lang);
@@ -49,7 +47,7 @@ const appHref = negocio.url_app;
       <Wordmark height={36} />
     </a>
 
-    <nav aria-label={c.nav.mainLabel} class="hidden items-center gap-7 xl:flex">
+    <nav aria-label={c.nav.mainLabel} class="hidden items-center gap-6 xl:flex">
       {
         items.map((item) => (
           <a
@@ -70,7 +68,7 @@ const appHref = negocio.url_app;
     </nav>
 
     <div class="flex items-center gap-4 lg:gap-5">
-      <LanguageSwitcher lang={lang} noteClass="hidden max-w-[11rem] lg:block" />
+      <LanguageSwitcher lang={lang} pageKey={pageKey} />
 
       {
         appHref && (
@@ -128,16 +126,6 @@ const appHref = negocio.url_app;
           </a>
         ))
       }
-      <a
-        href={path('contact', lang)}
-        aria-current={pageKey === 'contact' ? 'page' : undefined}
-        class:list={[
-          'border-b border-line py-4 text-base transition-colors',
-          pageKey === 'contact' ? 'font-medium text-ink' : 'text-muted',
-        ]}
-      >
-        {c.nav.contact}
-      </a>
       {
         appHref && (
           <a href={appHref} rel="noopener" class="border-b border-line py-4 text-base text-muted">
@@ -145,7 +133,6 @@ const appHref = negocio.url_app;
           </a>
         )
       }
-      <p lang={lang === 'es' ? 'en' : 'es-MX'} class="pt-4 text-xs text-muted lg:hidden">{c.lang.note}</p>
       <div class="py-5 md:hidden">
         <a
           href={agendaHref}

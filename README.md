@@ -3,24 +3,30 @@
 Sitio de **Forcelis**, estático y publicado en GitHub Pages sobre el dominio
 `forcelis-group.com`.
 
-Desde el rebranding de noviembre de 2026 el sitio se organiza en **tres líneas
-de negocio**, cada una en su idioma:
+Forcelis se presenta como **Business Transformation & Strategic Equity
+Partners / Socios en Transformación Empresarial y Alianzas Estratégicas**:
+servicios financieros, operativos, de datos y de tecnología para empresas
+establecidas, y alianzas estratégicas selectivas con participación accionaria.
 
-| Línea | Cliente | Dónde vive |
+| Página | Inglés | Español |
 |---|---|---|
-| Consultoría México | Pequeños negocios y PyMEs mexicanas | `/es/`, `/es/servicios/`, `/es/estudio-de-expansion/` |
-| Plataforma para asesores | Contadores, despachos y consultores | `/es/para-asesores/`, `/es/precios/`, `/es/plataforma/` |
-| Consultoría internacional | Empresas extranjeras que entran a México | `/en/`, `/en/services/`, `/en/about/`, `/en/contact/` |
+| Inicio | `/en/` | `/es/` |
+| Servicios | `/en/services/` | `/es/servicios/` |
+| Nuestro enfoque | `/en/our-approach/` | `/es/nuestro-enfoque/` |
+| Alianzas estratégicas | `/en/strategic-partnerships/` | `/es/alianzas-estrategicas/` |
+| Nosotros | `/en/about/` | `/es/nosotros/` |
+| Contacto | `/en/contact/` | `/es/contacto/` |
 
-**El inglés no es una traducción del español.** Le habla a otro cliente, con
-otros servicios y otros precios. Lo único que comparten los dos idiomas es la
-barra, el pie, el formulario, la página de gracias y los legales.
+Las páginas de los dos idiomas son **traducción una de otra** (con `hreflang`).
+Aparte, solo en español y fuera del menú, sigue la **plataforma de análisis
+para contadores**: `/es/para-asesores/`, `/es/precios/`, `/es/plataforma/`.
 
-Forcelis no hace contabilidad ni declaraciones, y eso se dice en el pie de
-todas las páginas.
+El pie de todas las páginas aclara que Forcelis no es un fondo ni un banco de
+inversión, no ofrece valores y no da asesoría legal, fiscal ni de inversión.
 
-El registro del rebranding está en [`CHANGELOG-rebranding.md`](CHANGELOG-rebranding.md)
-y lo que falta por resolver en [`PENDIENTES.md`](PENDIENTES.md).
+Registros: [`CHANGELOG-transformacion-empresarial.md`](CHANGELOG-transformacion-empresarial.md)
+(etapa actual), [`CHANGELOG-rebranding.md`](CHANGELOG-rebranding.md) (marca) y lo
+que falta por resolver en [`PENDIENTES.md`](PENDIENTES.md).
 
 ---
 
@@ -41,10 +47,10 @@ eligió el inglés con el selector).
 npm run build          # genera dist/
 npm run preview        # sirve dist/ como lo hará GitHub Pages
 npm run check          # tipos de TypeScript y de las plantillas Astro
-npm run i18n:check     # paridad de los diccionarios compartidos y texto del otro idioma
+npm run i18n:check     # paridad inglés/español de los diccionarios y texto del otro idioma
 npm run test:calc      # los casos de la calculadora de margen y de la oferta
 npm run audit          # revisa dist/: enlaces, URL viejas, encabezados, alt, textos prohibidos
-npm run check:precios  # precios de negocio.ts contra lo aprobado y contra el build
+npm run check:precios  # precios de la plataforma contra lo aprobado y contra el build
 npm run build:brand    # regenera símbolo, logotipos, patrón, favicon y og-image
 npm run build:linkedin # regenera los recursos de LinkedIn
 ```
@@ -65,22 +71,20 @@ de subir nada.
 ```
 src/
 ├── config/
-│   ├── negocio.ts    PRECIOS, oferta de lanzamiento, ligas e IDs — archivo único
-│   └── enlaces.ts    resuelve los botones de agenda y contacto, con su `?tipo=`
+│   ├── negocio.ts    agenda, LinkedIn, precios de la plataforma e IDs — archivo único
+│   └── enlaces.ts    botones de consulta, evaluación y alianza, con su `?tipo=`
 ├── i18n/
-│   ├── routes.ts     páginas por idioma, menús, páginas equivalentes (hreflang)
-│   ├── index.ts      diccionarios: t() para los compartidos, es()/en() para los propios
-│   └── servicios.ts  el catálogo de consultoría con sus importes ya resueltos
+│   ├── routes.ts     páginas por idioma, menú, equivalencias (hreflang)
+│   └── index.ts      diccionarios: t(lang, ns) para los paralelos, es(ns) para la plataforma
 ├── locales/
-│   ├── es/           un JSON por página en español
-│   └── en/           un JSON por página en inglés (common, contact, thanks y legal
-│                     tienen la misma forma que en español)
+│   ├── en/           un JSON por página en inglés
+│   └── es/           las mismas claves en español, más la plataforma (solo español)
 ├── components/
 │   ├── pages/        el cuerpo de cada página
 │   └── *.astro       barra, pie, logotipo, cabecera, tarjetas, diagramas, formulario
 ├── layouts/Base.astro  <head> completo: SEO, hreflang, Open Graph, JSON-LD
 ├── pages/
-│   ├── index.astro   raíz: reenvía a /es/
+│   ├── index.astro   raíz: reenvía al idioma elegido o al del navegador
 │   ├── 404.astro     bilingüe, porque GitHub Pages sirve una sola para todo
 │   ├── es/*.astro    rutas en español
 │   └── en/*.astro    rutas en inglés
@@ -92,7 +96,7 @@ public/               CNAME, favicons, og-image.png
 src/assets/heroes/    fotografía de cabecera por página (opcional, ver su README)
 src/assets/equipo/    foto del fundador (opcional, ver su README)
 brand/linkedin/       recursos para la página de empresa en LinkedIn
-docs/capturas-rebranding/  capturas del sitio en producción a 375, 768 y 1280 px
+docs/capturas-*/      capturas a 375, 768 y 1280 px de cada etapa
 ```
 
 ### Las reglas de este repositorio
@@ -137,21 +141,21 @@ apuntando a la URL vieja.
 
 ## Precios y oferta
 
-Todo el dinero del sitio vive en `src/config/negocio.ts`: los seis servicios de
-consultoría (pesos más IVA), los planes de la plataforma y la empresa adicional,
-la oferta de lanzamiento (`oferta_lanzamiento`: plan, meses gratis, cupo y el
-descuento posterior) y los servicios internacionales (dólares).
+Los servicios de transformación empresarial **no publican precio**: se cotizan
+por proyecto, por iguala mensual, por desempeño o como alianza estratégica.
 
-`mostrar_precios: false` apaga los importes de la plataforma (planes y
-calculadora) en todas las páginas; los servicios de consultoría se siguen
-mostrando porque su precio es parte de la oferta.
+El único dinero publicado es el de la plataforma para contadores, y vive en
+`src/config/negocio.ts`: los planes, la empresa adicional y la oferta de
+lanzamiento (`oferta_lanzamiento`: plan, meses gratis, cupo y el descuento
+posterior). `mostrar_precios: false` apaga esos importes en todas las páginas.
 
 Los demás valores del mismo archivo:
 
 | Clave | Qué hace si está vacía |
 |---|---|
 | `url_agenda` | «Agenda una llamada» cae al formulario de contacto con su `?tipo=` |
-| `url_linkedin` | No se enlaza LinkedIn en Nosotros ni en Contacto |
+| `url_linkedin_empresa` | No se enlaza la página de empresa en LinkedIn (pie, Nosotros, Contacto) |
+| `url_linkedin` | No se enlaza el LinkedIn personal del fundador |
 | `url_app` | No se muestra el enlace «Entrar» en la barra |
 | `ga4_id`, `meta_pixel_id`, `google_ads_id` | Ese script no se carga, y si los tres están vacíos no sale el banner de cookies |
 
@@ -328,11 +332,17 @@ Evita que otra cuenta reclame el dominio en Pages:
 
 ## Decisiones que conviene conocer antes de tocar el código
 
-**Un estilo por audiencia.** Las páginas para dueños de negocio en México van
-en blanco cálido, texto negro y rojo de acento: cercanas, no corporativas. Las
-de asesores (Para asesores, Precios, Plataforma) y toda la versión en inglés
-abren con una cabecera negra con el símbolo en rojo, más tecnológica. Lo decide
-la prop `tone` de `PageHero.astro` y `Cta.astro`.
+**Ejecutivo y claro.** Inicio y Alianzas estratégicas abren con una cabecera
+negra con el símbolo en rojo; las demás páginas, con cabecera clara. La
+plataforma para contadores conserva su estilo oscuro. Lo decide la prop `tone`
+de `PageHero.astro` y `Cta.astro`.
+
+**Alianzas con todas las advertencias a la vista.** La página de alianzas y los
+términos dicen que es selectiva, negociada caso por caso y sujeta a due
+diligence, valuación, documentos legales, revisión fiscal y aprobación de
+accionistas; que la participación no garantiza nada; que ningún cliente tiene
+que ceder participación, y que no es una oferta de valores. No se publican
+porcentajes. Cualquier texto nuevo sobre alianzas tiene que respetar eso.
 
 **La marca sale de un solo lugar.** Los cinco colores están en `:root` de
 `src/styles/global.css` como `--fc-vino`, `--fc-rojo`, `--fc-negro`,

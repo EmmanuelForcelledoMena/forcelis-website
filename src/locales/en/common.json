@@ -1,21 +1,22 @@
 {
   "brand": {
     "name": "Forcelis Group",
-    "tagline": "Market entry for Mexico"
+    "tagline": "Business Transformation & Strategic Equity Partners"
   },
   "skipToContent": "Skip to main content",
   "nav": {
     "home": "Home",
     "services": "Services",
-    "expansion": "Expansion Study",
-    "advisors": "For advisors",
-    "pricing": "Pricing",
-    "platform": "Platform",
+    "approach": "Our Approach",
+    "partnerships": "Strategic Partnerships",
     "about": "About",
     "contact": "Contact",
+    "advisors": "For accountants",
+    "pricing": "Pricing",
+    "platform": "Platform",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
-    "cta": "Book a call",
+    "cta": "Book a Consultation",
     "app": "Sign in",
     "mainLabel": "Main navigation"
   },
@@ -23,19 +24,19 @@
     "label": "Language",
     "footerLabel": "Language, footer",
     "current": "Current language: English",
-    "other": "Español",
-    "note": "Español: para negocios en México"
+    "switchTo": "Ver esta página en español"
   },
   "footer": {
-    "blurb": "Market entry, site selection and nearshoring studies for foreign companies looking at Mexico, built on official Mexican data and read by a local economist.",
-    "navHeading": "Services",
-    "advisorsHeading": "Services",
+    "blurb": "Business transformation partner: financial, operational, data and technology capabilities working together, and selective strategic equity partnerships.",
+    "servicesHeading": "Services",
     "companyHeading": "Forcelis",
+    "platformHeading": "Platform",
     "legalHeading": "Legal",
     "privacy": "Privacy notice",
     "terms": "Terms of service",
+    "linkedin": "LinkedIn",
     "copyright": "© 2026 Forcelis Group. All rights reserved.",
-    "disclaimer": "Forcelis provides market research and business analysis. We don't provide legal, tax or immigration advice; when a project needs it, we work with local partners."
+    "disclaimer": "Forcelis provides business transformation, consulting and technology services. It is not an investment fund or an investment bank, does not offer securities and does not provide legal, tax or investment advice. Any equity participation is negotiated case by case and subject to due diligence, valuation, legal agreements and shareholder approval."
   },
   "labels": {
     "illustrative": "Illustrative data",

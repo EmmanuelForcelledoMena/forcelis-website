@@ -1,75 +1,79 @@
 /**
  * Resolución de las ligas de conversión.
  *
- * Cada botón de «agenda» tiene dos destinos posibles: la liga externa de
- * `negocio.ts` si está configurada, y el formulario de contacto con su
- * `?tipo=` si no. Esa decisión se toma AQUÍ y en ningún otro sitio, para que
- * ninguna plantilla publique un `href=""` —que el navegador interpreta como
- * «recargar esta página» y es la peor forma de romper un botón: no parece
- * roto—.
+ * «Agenda una consulta» lleva a la agenda de Google Calendar si está
+ * configurada, y si no, al formulario de contacto con su `?tipo=`. Esa
+ * decisión se toma AQUÍ y en ningún otro sitio, para que ninguna plantilla
+ * publique un `href=""`.
  *
- * El `?tipo=` preselecciona la opción correcta en el formulario, viaja en el
- * envío y llega a la página de gracias, donde se dispara la conversión. Así se
- * sabe de dónde vino cada solicitud.
+ * El `?tipo=` viaja en el envío y llega a la página de gracias, donde se
+ * dispara la conversión. Así se sabe de dónde vino cada solicitud.
  */
-import { negocio, type Plan, type Servicio } from './negocio';
+import { negocio, type Plan } from './negocio';
 import { path, type Lang } from '../i18n/routes';
 
 /**
- * Las intenciones del formulario en español. Son las opciones de «¿Qué
- * buscas?», y los valores que aceptan los enlaces `?tipo=`.
+ * Tipos de solicitud. Son los mismos en los dos idiomas: son identificadores,
+ * no texto.
  *
- *   diagnostico  Diagnóstico de Negocio
- *   expansion    Estudio de Expansión (y, después, Proyecto de Franquicia)
- *   mercado      Estudio de Mercado
- *   asesor       contador o consultor interesado en la plataforma
- *   prueba       los 3 meses gratis del plan Profesional
- *   otro         sesión, acompañamiento o cualquier otra cosa
+ *   consulta    agendar una consulta (la acción principal del sitio)
+ *   evaluacion  pedir un Business Assessment / evaluación empresarial
+ *   alianza     explorar una alianza estratégica
+ *   asesor      contador o consultor interesado en la plataforma (solo ES)
+ *   prueba      los meses gratis de la plataforma (solo ES)
  */
-export const TIPOS_ES = ['diagnostico', 'expansion', 'mercado', 'asesor', 'prueba', 'otro'] as const;
-
-/** En inglés hay una sola línea: todo lo que llega es de la consultoría internacional. */
-export const TIPOS_EN = ['internacional'] as const;
-
-export const TIPOS = [...TIPOS_ES, ...TIPOS_EN] as const;
+export const TIPOS = ['consulta', 'evaluacion', 'alianza', 'asesor', 'prueba'] as const;
 export type Tipo = (typeof TIPOS)[number];
 
-/** Planes que se pueden pedir desde una tarjeta. Viajan en `?plan=`. */
+/**
+ * Áreas de interés del formulario. Las cuatro áreas de servicio, más la alianza
+ * estratégica, la evaluación y, solo en español, la plataforma.
+ */
+export const AREAS = [
+  'financiera',
+  'operativa',
+  'datos',
+  'tecnologia',
+  'alianza',
+  'evaluacion',
+  'plataforma',
+  'otra',
+] as const;
+export type Area = (typeof AREAS)[number];
+
+/** Planes de la plataforma que se pueden pedir desde una tarjeta (`?plan=`). */
 export const PLANES_SOLICITABLES = negocio.planes.map((p) => p.id);
 
-/** Servicios que se pueden pedir desde su tarjeta. Viajan en `?servicio=`. */
-export const SERVICIOS_SOLICITABLES = negocio.servicios.map((s) => s.id);
-
-/** Formulario de contacto con la intención ya marcada y, si viene de una tarjeta, el plan. */
-export function contacto(tipo: Tipo, lang: Lang, plan?: Plan['id']): string {
-  return `${path('contact', lang)}?tipo=${tipo}${plan ? `&plan=${plan}` : ''}`;
-}
-
 /**
- * Solicitar un servicio desde su tarjeta. Los tres estudios tienen su propio
- * `tipo`; el resto entra como `otro` con el servicio marcado.
+ * Formulario de contacto con la intención ya marcada. El formulario deduce el
+ * área de interés del `tipo` (alianza → alianza, asesor y prueba → plataforma…);
+ * `area` solo hace falta para marcar un área de servicio concreta.
  */
-export function contratarServicio(id: Servicio['id'], lang: Lang): string {
-  const propio: Partial<Record<Servicio['id'], Tipo>> = {
-    diagnostico: 'diagnostico',
-    expansion: 'expansion',
-    franquicia: 'expansion',
-    mercado: 'mercado',
-  };
-  return `${path('contact', lang)}?tipo=${propio[id] ?? 'otro'}&servicio=${id}`;
+export function contacto(tipo: Tipo, lang: Lang, extra?: { plan?: Plan['id']; area?: Area }): string {
+  const q = new URLSearchParams({ tipo });
+  if (extra?.plan) q.set('plan', extra.plan);
+  if (extra?.area) q.set('area', extra.area);
+  return `${path('contact', lang)}?${q.toString()}`;
 }
 
-/**
- * «Agenda una llamada». Lleva a la agenda si hay liga, y si no, al formulario
- * con la intención de la página.
- */
-export function agenda(lang: Lang, tipo?: Tipo): string {
-  return negocio.url_agenda || contacto(tipo ?? (lang === 'en' ? 'internacional' : 'otro'), lang);
+/** «Agenda una consulta»: la agenda si hay liga; si no, el formulario. */
+export function agenda(lang: Lang, tipo: Tipo = 'consulta'): string {
+  return negocio.url_agenda || contacto(tipo, lang);
 }
 
-/** Solicitar un plan desde su tarjeta. */
+/** «Solicita una evaluación empresarial». */
+export function evaluacion(lang: Lang): string {
+  return contacto('evaluacion', lang);
+}
+
+/** «Explora una alianza estratégica». */
+export function alianza(lang: Lang): string {
+  return contacto('alianza', lang);
+}
+
+/** Solicitar un plan de la plataforma desde su tarjeta. */
 export function solicitarPlan(plan: Plan['id'], lang: Lang): string {
-  return contacto('asesor', lang, plan);
+  return contacto('asesor', lang, { plan });
 }
 
 /** «Quiero mis 3 meses gratis». */

@@ -1,47 +1,33 @@
 ---
 /**
- * Formulario de contacto.
+ * Formulario de solicitud de reunión.
  *
  * El sitio es estático, así que no hay servidor propio que reciba el envío: el
- * destino es un endpoint configurable (`PUBLIC_FORM_ENDPOINT`), compatible con
- * Web3Forms, Formspree y equivalentes. No hay ninguna clave falsa en el código.
+ * destino es un endpoint configurable (`PUBLIC_FORM_ENDPOINT`, hoy Web3Forms).
+ * No hay ninguna clave falsa en el código ni un endpoint inventado.
  *
- * Cuatro decisiones que importan:
+ * Decisiones que importan:
  *
- * 1. **Sin endpoint configurado, el formulario lo dice.** La alternativa —un
- *    botón que parece funcionar y descarta el mensaje— es peor que no tener
- *    formulario: el visitante cree que escribió y nadie lo recibe.
- * 2. **Funciona sin JavaScript.** El `action` y el `method` son reales. El
- *    atributo `novalidate` NO está en el marcado: lo pone el script al arrancar.
- *    Así, sin JavaScript el navegador valida por su cuenta, y con JavaScript
- *    validamos nosotros en el idioma de la página. Ponerlo en el marcado dejaba
- *    el formulario sin ninguna validación cuando el script no cargaba.
- * 3. **Los mensajes de error van en el idioma de la PÁGINA.** `reportValidity()`
- *    los muestra en el idioma del NAVEGADOR: un visitante mexicano con Chrome en
- *    inglés leía «Please fill out this field» en una página en español.
- * 4. **Un correo con un dedazo es un prospecto perdido.** No hay forma de avisar
- *    a alguien que escribió mal su propio correo, así que se detectan los
- *    dominios mal escritos más comunes y se ofrece la corrección — como
- *    sugerencia, no como bloqueo: `gmial.com` podría existir algún día.
+ * 1. **Sin endpoint configurado, el formulario lo dice** y manda a la agenda.
+ * 2. **Funciona sin JavaScript.** `action` y `method` son reales; el atributo
+ *    `novalidate` lo pone el script al arrancar, así que sin script el
+ *    navegador valida por su cuenta.
+ * 3. **Los mensajes de error van en el idioma de la PÁGINA**, no del navegador.
+ * 4. **Un correo con un dedazo es un prospecto perdido**: se detectan los
+ *    dominios mal escritos más comunes y se ofrece la corrección.
+ * 5. **No promete una cita.** Dice que la reunión queda sujeta a confirmación;
+ *    la agenda real es la de Google Calendar, en la página de contacto.
  *
- * Rebranding: hay un formulario por línea de negocio, en el mismo componente.
- *
- *  - Español (dueños de negocio y asesores): nombre, correo, negocio, giro,
- *    sucursales, ciudad y qué quieres lograr, más «¿Qué te interesa?» con las
- *    intenciones de `TIPOS_ES`. Llega preseleccionada desde el `?tipo=` del
- *    botón que trajo a la persona (diagnostico, expansion, mercado, asesor,
- *    prueba), viaja en el envío y acaba en la URL de la página de gracias.
- *  - Inglés (empresas extranjeras): nombre, correo, empresa, país, industria y
- *    qué estás evaluando en México. El `tipo` va fijo, oculto:
- *    `internacional`.
- *
- * Los `utm_*` van en campos ocultos leídos de la URL de llegada: no se guarda
- * nada en el navegador, así que funcionan igual si alguien rechazó las cookies.
+ * El `?tipo=` de la URL (consulta, evaluacion, alianza, asesor, prueba) viaja
+ * en un campo oculto, marca el área de interés y acaba en la URL de la página
+ * de gracias, donde se dispara la conversión. `?area=` marca un área concreta.
+ * Los `utm_*` van en campos ocultos leídos de la URL: no se guarda nada en el
+ * navegador.
  */
 import type { Lang } from '../i18n/routes';
 import { path } from '../i18n/routes';
-import { TIPOS_ES, TIPOS_EN, PLANES_SOLICITABLES, SERVICIOS_SOLICITABLES } from '../config/enlaces';
-import { t, es } from '../i18n';
+import { AREAS, PLANES_SOLICITABLES, TIPOS } from '../config/enlaces';
+import { es, t } from '../i18n';
 import FormField from './FormField.astro';
 
 interface Props {
@@ -50,66 +36,46 @@ interface Props {
 
 const { lang } = Astro.props;
 const f = t(lang, 'contact').form;
-const espanol = lang === 'es';
-const tipos: readonly string[] = espanol ? TIPOS_ES : TIPOS_EN;
 
-// Nombre de cada plan y de cada servicio, para el aviso «Plan que te interesa».
-// Solo existen en español: la línea internacional no vende planes.
+// La plataforma para contadores solo existe en español: en inglés no se
+// ofrece como área de interés.
+const areas = AREAS.filter((a) => lang === 'es' || a !== 'plataforma');
+
+// Nombre de cada plan, para el aviso «Plan que te interesa» (solo español).
 const planes = es('pricing').plans;
-const nombresPlan: Record<string, string> = espanol
-  ? Object.fromEntries(PLANES_SOLICITABLES.map((id) => [id, planes[id as keyof typeof planes].name]))
-  : {};
-const servicios = es('services').items;
-const nombresServicio: Record<string, string> = espanol
-  ? Object.fromEntries(
-      SERVICIOS_SOLICITABLES.map((id) => [id, servicios[id as keyof typeof servicios].name]),
-    )
-  : {};
+const nombresPlan: Record<string, string> =
+  lang === 'es'
+    ? Object.fromEntries(PLANES_SOLICITABLES.map((id) => [id, planes[id as keyof typeof planes].name]))
+    : {};
 
-// Reglas de validación del navegador, por idioma. El script las recibe tal cual.
+// Qué área se marca según el tipo de solicitud con el que llega la persona.
+const areaPorTipo: Record<string, string> = {
+  evaluacion: 'evaluacion',
+  alianza: 'alianza',
+  ...(lang === 'es' ? { asesor: 'plataforma', prueba: 'plataforma' } : {}),
+};
+
 const reglas = [
-  ...(espanol ? [{ id: 'tipo', required: true, radio: true }] : []),
   { id: 'name', required: true, min: 2 },
   { id: 'email', required: true, email: true },
   { id: 'company', required: true, min: 2 },
-  ...(espanol
-    ? [
-        { id: 'sector', required: true, min: 3 },
-        { id: 'branches', required: true, entero: true, min0: 0, max: 999 },
-        { id: 'city', required: true, min: 2 },
-      ]
-    : [
-        { id: 'country', required: true, min: 2 },
-        { id: 'sector', required: true, min: 3 },
-      ]),
-  { id: 'message', required: true, min: 12 },
+  { id: 'area', required: true, select: true },
+  { id: 'challenge', required: true, min: 10 },
   { id: 'consent', required: true, checkbox: true },
 ];
 
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 const configured = endpoint.length > 0;
-
-// Algunos proveedores identifican el formulario por la URL (Formspree pone el
-// identificador en la ruta) y otros esperan una clave en el cuerpo del envío
-// (Web3Forms la pide como `access_key`). Esta variable cubre el segundo caso y
-// se omite cuando está vacía, así el mismo componente sirve para los dos.
 const accessKey = import.meta.env.PUBLIC_FORM_ACCESS_KEY ?? '';
 
-// Asunto del correo que llega. Sin él, varios proveedores mandan un genérico
-// tipo "New submission" y cuesta distinguirlo en la bandeja.
 const subject =
-  lang === 'es'
-    ? 'Nueva solicitud desde forcelis-group.com'
-    : 'New enquiry from forcelis-group.com';
-
-// A dónde se manda a la persona al terminar. El `?tipo=` se añade en el
-// navegador con lo que haya elegido.
+  lang === 'es' ? 'Nueva solicitud de reunión — forcelis-group.com' : 'New meeting request — forcelis-group.com';
 const gracias = path('thanks', lang);
 
 const inputClass =
   'mt-2 w-full rounded-control border border-line-strong bg-panel px-4 py-3 text-[0.9375rem] text-ink ' +
   'placeholder:text-muted focus:border-ink focus:outline-none transition-colors ' +
-  'aria-[invalid=true]:border-brand aria-[invalid=true]:bg-[#fdf6f4]';
+  'aria-[invalid=true]:border-brand aria-[invalid=true]:bg-[#fbf3f2]';
 ---
 
 <form
@@ -121,27 +87,20 @@ const inputClass =
 >
   {
     !configured && (
-      <div class="border-l-2 border-[var(--color-data-amber)] bg-panel-alt px-5 py-4">
+      <div class="rounded-control border-l-2 border-[var(--color-data-amber)] bg-panel-alt px-5 py-4">
         <p class="text-sm font-semibold text-ink">{f.unconfiguredTitle}</p>
         <p class="mt-1.5 text-sm text-muted">{f.unconfiguredBody}</p>
       </div>
     )
   }
 
+  <p id="plan-note" hidden class="rounded-control border-l-2 border-brand bg-panel-alt px-4 py-3 text-sm text-ink"></p>
+
   <fieldset>
     <legend class="sr-only">{f.legend}</legend>
-
     <div class="grid gap-6 sm:grid-cols-2">
       <FormField id="name" label={f.name}>
-        <input
-          class={inputClass}
-          type="text"
-          id="name"
-          name="name"
-          required
-          maxlength="120"
-          autocomplete="name"
-        />
+        <input class={inputClass} type="text" id="name" name="name" required maxlength="120" autocomplete="name" />
       </FormField>
 
       <FormField id="email" label={f.email}>
@@ -160,155 +119,64 @@ const inputClass =
       </FormField>
 
       <FormField id="company" label={f.company}>
-        <input
-          class={inputClass}
-          type="text"
-          id="company"
-          name="company"
-          required
-          maxlength="120"
-          autocomplete="organization"
-        />
+        <input class={inputClass} type="text" id="company" name="company" required maxlength="120" autocomplete="organization" />
       </FormField>
 
-      {
-        !espanol && (
-          <FormField id="country" label={f.country}>
-            <input
-              class={inputClass}
-              type="text"
-              id="country"
-              name="country"
-              required
-              maxlength="80"
-              autocomplete="country-name"
-            />
-          </FormField>
-        )
-      }
-
-      <FormField id="sector" label={f.sector}>
-        <input
-          class={inputClass}
-          type="text"
-          id="sector"
-          name="sector"
-          required
-          maxlength="80"
-          placeholder={f.sectorPlaceholder}
-        />
+      <FormField id="position" label={f.position} labelExtra={f.optional}>
+        <input class={inputClass} type="text" id="position" name="position" maxlength="120" autocomplete="organization-title" />
       </FormField>
 
-      {
-        espanol && (
-          <>
-            <!-- Sucursales y ciudad deciden si la conversación va hacia el
-                 Diagnóstico o hacia el Estudio de Expansión. -->
-            <FormField id="branches" label={f.branches}>
-              <input
-                class={inputClass}
-                type="number"
-                id="branches"
-                name="branches"
-                required
-                min="0"
-                max="999"
-                step="1"
-                inputmode="numeric"
-              />
-            </FormField>
+      <FormField id="country" label={f.country} labelExtra={f.optional}>
+        <input class={inputClass} type="text" id="country" name="country" maxlength="80" autocomplete="country-name" />
+      </FormField>
 
-            <FormField id="city" label={f.city}>
-              <input
-                class={inputClass}
-                type="text"
-                id="city"
-                name="city"
-                required
-                maxlength="80"
-                autocomplete="address-level2"
-              />
-            </FormField>
-          </>
-        )
-      }
+      <FormField id="industry" label={f.industry} labelExtra={f.optional}>
+        <input class={inputClass} type="text" id="industry" name="industry" maxlength="80" placeholder={f.industryPlaceholder} />
+      </FormField>
     </div>
   </fieldset>
 
-  {
-    espanol ? (
-      <fieldset>
-        <legend class="block text-sm font-medium text-ink">{f.intent}</legend>
-        <p class="mt-1.5 text-xs text-muted">{f.intentHint}</p>
-        <!-- El plan o servicio que la persona eligió en una tarjeta. Se rellena
-             desde `?plan=` o `?servicio=`, solo si existe. -->
-        <p id="plan-note" hidden class="mt-4 rounded-control border-l-2 border-brand bg-panel-alt px-4 py-3 text-sm text-ink" />
-        <!-- Botones de radio y no una lista desplegable: son pocas opciones
-             cortas y excluyentes, se leen de un golpe, y en un teléfono no
-             obligan a abrir una rueda del sistema. -->
-        <div class="mt-4 grid gap-3 sm:grid-cols-2">
-          {tipos.map((tipo) => (
-            <label class="flex cursor-pointer items-start gap-3 rounded-control border border-line bg-panel px-4 py-3.5 text-[0.9375rem] text-ink transition-colors hover:border-line-strong has-[:checked]:border-brand has-[:checked]:bg-[#fbf3f2]">
-              <input
-                type="radio"
-                name="tipo"
-                value={tipo}
-                id={`tipo-${tipo}`}
-                required
-                class="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-brand)]"
-              />
-              {f.intentOptions[tipo as keyof typeof f.intentOptions]}
-            </label>
-          ))}
-        </div>
-        <p id="tipo-error" data-field-error hidden class="mt-2 flex items-start gap-1.5 text-xs font-medium text-brand-text" />
-      </fieldset>
-    ) : (
-      <input type="hidden" name="tipo" value="internacional" />
-    )
-  }
-
-  <FormField id="message" label={f.message} hint={f.messageHint}>
-    <textarea
-      class={`${inputClass} min-h-40 resize-y`}
-      id="message"
-      name="message"
-      rows="6"
-      required
-      maxlength="4000"
-      aria-describedby="message-hint"></textarea>
+  <FormField id="area" label={f.area}>
+    <select class={`${inputClass} select-control`} id="area" name="area" required>
+      <option value="">{f.areaPlaceholder}</option>
+      {areas.map((a) => <option value={a}>{f.areaOptions[a]}</option>)}
+    </select>
   </FormField>
 
-  <div class="border-t border-line pt-8">
-    <div>
-      <label class="flex cursor-pointer items-start gap-3 text-sm text-muted">
-        <input
-          type="checkbox"
-          id="consent"
-          name="consent"
-          required
-          class="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-brand)]"
-        />
-        <span>
-          {f.consent}
-          <a
-            href={path('privacy', lang)}
-            class="ml-1 font-medium text-brand-text underline underline-offset-2"
-          >
-            {f.consentLink}
-          </a>
-        </span>
-      </label>
-      <p
-        id="consent-error"
-        data-field-error
-        hidden
-        class="mt-2 flex items-start gap-1.5 text-xs font-medium text-brand-text"
-      >
-      </p>
-    </div>
+  <FormField id="challenge" label={f.challenge} hint={f.challengeHint}>
+    <textarea
+      class={`${inputClass} min-h-28 resize-y`}
+      id="challenge"
+      name="challenge"
+      rows="3"
+      required
+      maxlength="2000"
+      aria-describedby="challenge-hint"></textarea>
+  </FormField>
 
-    <div class="mt-8 flex flex-wrap items-center gap-5">
+  <div class="grid gap-6 sm:grid-cols-2">
+    <FormField id="preferred" label={f.preferred} hint={f.preferredHint}>
+      <input class={inputClass} type="text" id="preferred" name="preferred" maxlength="160" aria-describedby="preferred-hint" />
+    </FormField>
+
+    <FormField id="message" label={f.message} labelExtra={f.optional}>
+      <textarea class={`${inputClass} min-h-[3.25rem] resize-y`} id="message" name="message" rows="2" maxlength="4000"></textarea>
+    </FormField>
+  </div>
+
+  <div class="border-t border-line pt-8">
+    <label class="flex cursor-pointer items-start gap-3 text-sm text-muted">
+      <input type="checkbox" id="consent" name="consent" required class="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-brand)]" />
+      <span>
+        {f.consent}
+        <a href={path('privacy', lang)} class="ml-1 font-medium text-brand-text underline underline-offset-2">
+          {f.consentLink}
+        </a>
+      </span>
+    </label>
+    <p id="consent-error" data-field-error hidden class="mt-2 flex items-start gap-1.5 text-xs font-medium text-brand-text"></p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
       <button
         type="submit"
         id="contact-submit"
@@ -319,17 +187,14 @@ const inputClass =
       >
         {f.submit}
       </button>
+      <p class="text-sm text-muted">{f.confirmNote}</p>
     </div>
 
-    <!-- Región viva: el resultado del envío tiene que anunciarse, no solo
-         aparecer. Sin esto, quien usa lector de pantalla no sabe si el mensaje
-         salió. -->
+    <!-- Región viva: el resultado del envío tiene que anunciarse. -->
     <div id="form-status" role="status" aria-live="polite" class="mt-6 empty:mt-0"></div>
   </div>
 
-  <!-- Trampas para robots: campos que una persona no puede ver ni tabular. Si
-       llegan llenos, el envío se descarta en el navegador sin gastar el
-       formulario del proveedor. Son dos porque cada proveedor espera el suyo. -->
+  <!-- Trampas para robots: campos que una persona no puede ver ni tabular. -->
   <div class="hidden" aria-hidden="true">
     <label for="hp-url">Leave this field empty</label>
     <input type="text" id="hp-url" name="_gotcha" tabindex="-1" autocomplete="off" />
@@ -337,9 +202,8 @@ const inputClass =
     <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
   </div>
 
-  <!-- Campaña. Se llenan en el navegador desde la URL de llegada; si alguien
-       entra por la puerta principal, se envían vacíos. No se guardan en el
-       navegador: la campaña viaja por la URL (ver `Base.astro`). -->
+  <!-- Tipo de solicitud y campaña, desde la URL de llegada. -->
+  <input type="hidden" name="tipo" value="consulta" />
   <input type="hidden" name="utm_source" />
   <input type="hidden" name="utm_medium" />
   <input type="hidden" name="utm_campaign" />
@@ -347,7 +211,6 @@ const inputClass =
   <input type="hidden" name="utm_term" />
   <input type="hidden" name="pagina_origen" />
   <input type="hidden" name="plan" />
-  <input type="hidden" name="servicio" />
 
   {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
   <input type="hidden" name="subject" value={subject} />
@@ -365,11 +228,11 @@ const inputClass =
     errorTitle: f.errorTitle,
     errorBody: f.errorBody,
     gracias,
-    tiposPermitidos: tipos,
+    tiposPermitidos: TIPOS,
+    areasPermitidas: areas,
+    areaPorTipo,
     nombresPlan,
     planLabel: f.planSelected,
-    nombresServicio,
-    servicioLabel: f.serviceSelected,
     RULES: reglas,
   }}
 >
@@ -384,8 +247,6 @@ const inputClass =
     // llega a ejecutarse, el navegador sigue validando por su cuenta.
     form.setAttribute('novalidate', '');
 
-    // Campaña y página de origen, desde la URL de llegada. No se guarda nada
-    // en el navegador: si la persona rechaza las cookies, esto sigue viajando.
     const entrada = new URLSearchParams(window.location.search);
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((clave) => {
       const campo = form.querySelector(`[name="${clave}"]`);
@@ -394,47 +255,38 @@ const inputClass =
     const origen = form.querySelector('[name="pagina_origen"]');
     if (origen) origen.value = document.referrer || '';
 
-    // El botón que trajo a esta persona dice qué venía a pedir. Se marca esa
-    // opción, pero se puede cambiar: es una preselección, no una decisión.
-    // El plan de la tarjeta de origen viaja en el envío y se le enseña a la
-    // persona, que así no tiene que repetirlo en el mensaje.
-    // Lo mismo con el servicio. Solo se acepta un plan o un servicio que
-    // exista; cualquier otro valor de la URL se ignora.
-    const aviso = document.getElementById('plan-note');
-    const mostrarAviso = (texto) => {
-      if (!aviso) return;
-      aviso.textContent = texto;
-      aviso.hidden = false;
-    };
+    // Tipo de solicitud: solo valores conocidos; cualquier otro se ignora.
+    const tipoEntrada = entrada.get('tipo');
+    const campoTipo = form.querySelector('[name="tipo"]');
+    const tipo = tipoEntrada && tiposPermitidos.includes(tipoEntrada) ? tipoEntrada : 'consulta';
+    if (campoTipo) campoTipo.value = tipo;
+
+    // Área de interés: la de `?area=` si existe; si no, la que corresponde al
+    // tipo. Es una preselección: la persona la puede cambiar.
+    const area = document.getElementById('area');
+    const areaEntrada = entrada.get('area');
+    const areaInicial =
+      areaEntrada && areasPermitidas.includes(areaEntrada) ? areaEntrada : areaPorTipo[tipo] || '';
+    if (area && areaInicial) area.value = areaInicial;
+
+    // El plan de la plataforma que la persona eligió en una tarjeta.
     const planEntrada = entrada.get('plan');
     if (planEntrada && Object.prototype.hasOwnProperty.call(nombresPlan, planEntrada)) {
       const campoPlan = form.querySelector('[name="plan"]');
       if (campoPlan) campoPlan.value = nombresPlan[planEntrada];
-      mostrarAviso(planLabel.replace('{plan}', nombresPlan[planEntrada]));
-    }
-    const servicioEntrada = entrada.get('servicio');
-    if (servicioEntrada && Object.prototype.hasOwnProperty.call(nombresServicio, servicioEntrada)) {
-      const campoServicio = form.querySelector('[name="servicio"]');
-      if (campoServicio) campoServicio.value = nombresServicio[servicioEntrada];
-      mostrarAviso(servicioLabel.replace('{service}', nombresServicio[servicioEntrada]));
+      const aviso = document.getElementById('plan-note');
+      if (aviso) {
+        aviso.textContent = planLabel.replace('{plan}', nombresPlan[planEntrada]);
+        aviso.hidden = false;
+      }
     }
 
-    const tipoEntrada = entrada.get('tipo');
-    if (tipoEntrada && tiposPermitidos.includes(tipoEntrada)) {
-      const radio = form.querySelector(`input[name="tipo"][value="${tipoEntrada}"]`);
-      if (radio) radio.checked = true;
-    }
-
-    // Marca de tiempo de carga. Ningún humano llena cinco campos en tres
-    // segundos; un robot sí.
+    // Ningún humano llena el formulario en tres segundos; un robot sí.
     const loadedAt = Date.now();
 
-    // Un correo válido necesita algo antes de la arroba, un dominio y un TLD de
-    // al menos dos letras. `type="email"` acepta `a@b`, que no existe.
     const EMAIL = /^[^\s@]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/i;
 
-    // Dedazos frecuentes en dominios de correo. La lista es corta a propósito:
-    // solo los que se escriben mal de verdad y son los más usados en México.
+    // Dedazos frecuentes en dominios de correo.
     const TYPOS = {
       'gmail.co': 'gmail.com', 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com',
       'gmil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gamil.com': 'gmail.com',
@@ -446,60 +298,32 @@ const inputClass =
       'live.co': 'live.com', 'prodigy.net.mx.com': 'prodigy.net.mx',
     };
 
-    // Las reglas llegan del servidor, por idioma (ver el frontmatter).
-
     const fill = (template, values) =>
       Object.entries(values).reduce((s, [k, v]) => s.replace('{' + k + '}', v), template);
 
-    /** Devuelve el mensaje de error del campo, o '' si está bien. */
+    /** Mensaje de error del campo, o '' si está bien. */
     const errorFor = (rule) => {
-      // El tipo son cinco radios, no un elemento con ese id: se resuelve antes
-      // de buscar nada en el documento.
-      if (rule.radio) {
-        return form.querySelector('input[name="tipo"]:checked') ? '' : messages.intent;
-      }
       const el = document.getElementById(rule.id);
       if (!el) return '';
-
       if (rule.checkbox) return el.checked ? '' : messages.consent;
-
-      // Grupo de radios: el campo no es un control, son cinco. Se pregunta al
-      // formulario si alguno está marcado.
-      if (rule.radio) {
-        const marcado = form.querySelector('input[name="tipo"]:checked');
-        return marcado ? '' : messages.intent;
-      }
-
-      // Se valida el valor RECORTADO: `required` del navegador da por bueno un
-      // campo con tres espacios dentro.
+      if (rule.select) return el.value ? '' : messages.area;
+      // Se valida el valor RECORTADO: tres espacios no son un nombre.
       const value = el.value.trim();
-
       if (!value) return rule.required ? messages.required : '';
       if (rule.min && value.length < rule.min) return fill(messages.minLength, { min: rule.min });
       if (rule.email && !EMAIL.test(value)) return messages.email;
-      if (rule.entero) {
-        // Cero es una respuesta válida: alguien que todavía no abre su primer
-        // local. Por eso el mínimo va en `min0` y no en `min`, que arriba se
-        // usa para longitud de texto y descartaría el «0».
-        const n = Number(value);
-        if (!Number.isInteger(n) || n < rule.min0 || n > rule.max) return messages.branches;
-      }
       return '';
     };
 
     const slotFor = (id) => document.getElementById(id + '-error');
 
-    const elementoDe = (rule) =>
-      rule.radio ? form.querySelector('input[name="tipo"]') : document.getElementById(rule.id);
-
     const clearField = (rule) => {
-      const el = elementoDe(rule);
+      const el = document.getElementById(rule.id);
       const slot = slotFor(rule.id);
       if (!el || !slot) return;
       el.removeAttribute('aria-invalid');
       slot.hidden = true;
       slot.textContent = '';
-      // Se quita la referencia al error, pero se conserva la pista del campo.
       const described = (el.getAttribute('aria-describedby') || '')
         .split(/\s+/)
         .filter((token) => token && token !== rule.id + '-error')
@@ -509,7 +333,7 @@ const inputClass =
     };
 
     const showField = (rule, message) => {
-      const el = elementoDe(rule);
+      const el = document.getElementById(rule.id);
       const slot = slotFor(rule.id);
       if (!el || !slot) return;
       el.setAttribute('aria-invalid', 'true');
@@ -528,10 +352,8 @@ const inputClass =
       const value = el.value.trim();
       const at = value.lastIndexOf('@');
       if (at < 0) return;
-      const domain = value.slice(at + 1).toLowerCase();
-      const fixed = TYPOS[domain];
+      const fixed = TYPOS[value.slice(at + 1).toLowerCase()];
       if (!fixed) return;
-
       slot.textContent = '';
       slot.hidden = false;
       slot.append(fill(messages.emailTypo, { suggestion: value.slice(0, at + 1) + fixed }) + ' ');
@@ -554,7 +376,7 @@ const inputClass =
       box.style.cssText =
         'border-left:2px solid ' +
         (tone === 'ok' ? 'var(--color-data-green)' : 'var(--color-brand)') +
-        ';padding:1rem 1.25rem;background:var(--color-panel-alt)';
+        ';padding:1rem 1.25rem;background:var(--color-panel-alt);border-radius:var(--radius-control)';
       const h = document.createElement('p');
       h.style.cssText = 'font-weight:600;color:var(--color-ink)';
       h.textContent = title;
@@ -568,16 +390,11 @@ const inputClass =
       status.append(box);
     };
 
-    // Revalidar mientras se escribe, pero SOLO después del primer intento de
-    // envío. Marcar en rojo un campo que la persona todavía no termina de
-    // llenar es hostil.
+    // Revalidar mientras se escribe, pero solo después del primer intento.
     let attempted = false;
-    // Hay un envío en curso. El botón deshabilitado frena los clics y el Enter,
-    // pero no un `requestSubmit()` lanzado por un script o una extensión, que
-    // dispara el evento de envío aunque el botón esté deshabilitado.
     let sending = false;
     RULES.forEach((rule) => {
-      const el = elementoDe(rule);
+      const el = document.getElementById(rule.id);
       if (!el) return;
       const revalidate = () => {
         if (!attempted) return;
@@ -588,14 +405,8 @@ const inputClass =
           if (rule.email) suggestEmail();
         }
       };
-      if (rule.radio) {
-        form
-          .querySelectorAll('input[name="tipo"]')
-          .forEach((radio) => radio.addEventListener('change', revalidate));
-      } else {
-        el.addEventListener('input', revalidate);
-        el.addEventListener('change', revalidate);
-      }
+      el.addEventListener('input', revalidate);
+      el.addEventListener('change', revalidate);
       if (rule.email) el.addEventListener('blur', () => !attempted && suggestEmail());
     });
 
@@ -604,9 +415,6 @@ const inputClass =
       if (sending) return;
       attempted = true;
 
-      // Trampas de robot: se descarta en silencio, sin pistas para quien lo
-      // intente automatizar. Solo los campos ocultos: una persona nunca los
-      // llena.
       const gotcha = form.querySelector('[name="_gotcha"]');
       const botcheck = form.querySelector('[name="botcheck"]');
       if ((gotcha && gotcha.value) || (botcheck && botcheck.checked)) return;
@@ -621,22 +429,11 @@ const inputClass =
           clearField(rule);
         }
       });
-
-      // La sugerencia de dominio se evalúa ANTES de decidir si hay que parar.
-      // Si se dejaba para después del retorno temprano, un correo con dedazo
-      // pasaba desapercibido siempre que algún OTRO campo estuviera mal — que
-      // es justo el caso más común en el primer intento.
       suggestEmail();
 
       if (failures.length) {
-        render(
-          'error',
-          failures.length === 1
-            ? messages.summaryOne
-            : fill(messages.summaryMany, { n: failures.length }),
-          '',
-        );
-        const first = elementoDe(failures[0]);
+        render('error', failures.length === 1 ? messages.summaryOne : fill(messages.summaryMany, { n: failures.length }), '');
+        const first = document.getElementById(failures[0].id);
         if (first) {
           first.focus({ preventScroll: true });
           first.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -644,16 +441,8 @@ const inputClass =
         return;
       }
 
-      // Se limpia el resumen ANTES de cualquier salida temprana. Si no, quien
-      // corrige sus campos y reenvía sigue viendo «Hay 4 campos por revisar»
-      // con ningún campo marcado en rojo, que es peor que no decir nada.
       status.textContent = '';
-      suggestEmail();
 
-      // Envío en menos de tres segundos desde la carga: casi siempre un robot,
-      // pero también quien llena todo con el autocompletado del navegador.
-      // Antes se descartaba en silencio y esa persona creía haber enviado. Ahora
-      // no se envía y se le pide volver a pulsar; el segundo intento ya pasa.
       if (Date.now() - loadedAt < 3000) {
         render('error', messages.tooFast, '');
         return;
@@ -673,22 +462,14 @@ const inputClass =
         });
         if (!response.ok) throw new Error(String(response.status));
 
-        const elegido =
-          form.querySelector('input[name="tipo"]:checked') ||
-          form.querySelector('input[name="tipo"][type="hidden"]');
-        const tipo = elegido ? elegido.value : '';
-
-        // La conversión se dispara en la página de gracias, no aquí: así cuenta
-        // una vez por envío entregado y no una por clic en el botón.
+        // La conversión se dispara en la página de gracias, no aquí.
         const destino = new URL(gracias, window.location.origin);
-        if (tipo) destino.searchParams.set('tipo', tipo);
+        destino.searchParams.set('tipo', campoTipo ? campoTipo.value : 'consulta');
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((clave) => {
           const valor = entrada.get(clave);
           if (valor) destino.searchParams.set(clave, valor);
         });
 
-        // El mensaje de éxito se pinta igual: si la navegación tarda, la
-        // persona no se queda mirando un botón que ya no responde.
         form.reset();
         RULES.forEach(clearField);
         attempted = false;

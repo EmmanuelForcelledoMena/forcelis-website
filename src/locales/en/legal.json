@@ -1,12 +1,12 @@
 {
-  "updated": "Last updated: November 2026",
+  "updated": "Last updated: December 2026",
   "privacy": {
     "meta": {
       "title": "Privacy Notice — Forcelis",
-      "description": "How Forcelis handles the personal data it receives through this website, its consulting services and its platform for advisors."
+      "description": "How Forcelis handles the personal data it receives through this website, its services and its platform for accountants."
     },
     "title": "Privacy Notice",
-    "intro": "This notice explains what data Forcelis receives through this website, what it is used for and what you can do about it. Information in a consulting project or a platform account is also governed by the contract or terms signed for that service.",
+    "intro": "This notice explains what data Forcelis receives through this website, what it is used for and what you can do about it. Information in a project, a strategic partnership or a platform account is also governed by the contract or terms signed for that service.",
     "sections": [
       {
         "title": "Who is responsible",
@@ -17,20 +17,20 @@
       {
         "title": "What this site collects",
         "body": [
-          "Only what you type into the contact form: name, email, business or company name, line of business or industry, number of locations, city or country, the service you're interested in and your message. If you book a call, the external calendar receives the details you enter there.",
+          "Only what you type into the contact form: name, business email, company, position, country, industry, your main business challenge, the service you're interested in, your preferred meeting time and any additional information you choose to share. If you book through our calendar, Google Calendar receives the details you enter there.",
           "The site does not ask for — and should never be used to send — tax portal credentials, bank passwords, card or account numbers, or official identification numbers."
         ]
       },
       {
         "title": "What it is used for",
         "body": [
-          "To reply to your request, understand whether Forcelis can help and, if you ask for one, prepare a proposal. It is not used for anything else and is never sold or rented."
+          "To reply to your request, arrange the meeting, understand whether Forcelis can help and, if you ask for one, prepare a proposal. It is not used for anything else and is never sold or rented."
         ]
       },
       {
-        "title": "Data in a project or on the platform",
+        "title": "Data in a project, a partnership or on the platform",
         "body": [
-          "In a consulting project we work with the electronic invoices (CFDI) and the information you provide, only for the contracted analysis. On the platform for advisors, each company is isolated from the others.",
+          "In a project we use the information you provide only for the contracted work. When a possible strategic partnership is being evaluated, information is treated as confidential and used only for that evaluation. On the platform for accountants, each company is isolated from the others.",
           "A company's data is only used in the anonymous benchmark if that company authorizes it in writing. This also applies to advisors using the platform's launch offer: the benchmark authorization is signed client by client, and without it no data is included."
         ]
       },
@@ -72,21 +72,21 @@
   "terms": {
     "meta": {
       "title": "Terms of Service — Forcelis",
-      "description": "Terms governing the use of the Forcelis website, its consulting services and the platform's launch offer."
+      "description": "Terms governing the use of the Forcelis website, its services, strategic partnerships and the platform's launch offer."
     },
     "title": "Terms of Service",
-    "intro": "These terms govern the use of this website. Each consulting project and each platform account is also governed by the contract or terms signed for that service.",
+    "intro": "These terms govern the use of this website. Each project, each strategic partnership and each platform account is also governed by the contract or terms signed for that service.",
     "sections": [
       {
         "title": "Purpose of this site",
         "body": [
-          "This site describes Forcelis's consulting services and its analytics platform for advisors. It is informational. Nothing published here is professional advice you should act on without a conversation about your specific situation."
+          "This site describes Forcelis's business transformation services, its strategic partnerships and its analytics platform for accountants. It is informational. Nothing published here is a binding offer or professional advice you should act on without a conversation about your specific situation."
         ]
       },
       {
         "title": "Prices",
         "body": [
-          "Published prices are in Mexican pesos plus VAT, except those of the international line, which are in US dollars. The scope, final price and timing of each service are confirmed in writing before work starts. Services marked \"Quote\" have no published price."
+          "Business transformation services have no published price: the scope, fees and timing of each project or managed service are confirmed in writing before work starts. The only published prices are those of the platform for accountants, in Mexican pesos plus VAT."
         ]
       },
       {
@@ -98,6 +98,14 @@
         ]
       },
       {
+        "title": "Strategic equity partnerships",
+        "body": [
+          "What this site says about strategic partnerships is informational. It is not an offer of securities, an invitation to invest or investment advice, and Forcelis is not an investment fund or an investment bank.",
+          "Each partnership is evaluated individually and is subject to due diligence, valuation, legal documentation, tax review and shareholder approval. No company is required to give equity to hire Forcelis, and no partnership is guaranteed.",
+          "Equity is not guaranteed to produce income or appreciation; it can be diluted, restricted, illiquid or lose value, and dividends and exit proceeds are not guaranteed. Each party should obtain its own legal and tax advice."
+        ]
+      },
+      {
         "title": "Illustrative figures",
         "body": [
           "Every dashboard, score and metric shown on this site is illustrative and labeled as such. The figures do not describe any real company and should not be used as a reference for any decision."
@@ -106,8 +114,8 @@
       {
         "title": "Scope of what Forcelis does",
         "body": [
-          "Forcelis provides analysis and consulting services and offers an analytics platform for advisors. It does not do bookkeeping, file tax returns or issue tax opinions, and it does not replace the judgment of a certified public accountant.",
-          "Forcelis does not provide legal, tax or immigration advice. When a project needs it — for example, a franchise agreement — the work is done by a partner lawyer whose fees are contracted separately."
+          "Forcelis provides business transformation, consulting and technology services and offers an analytics platform for accountants. It does not do bookkeeping, file tax returns or issue tax opinions, and it does not replace the judgment of a certified public accountant.",
+          "Forcelis does not provide legal or tax advice. When a project needs it, an external firm provides it and its fees are contracted separately."
         ]
       },
       {

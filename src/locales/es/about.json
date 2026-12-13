@@ -1,55 +1,60 @@
 {
   "meta": {
-    "title": "Nosotros — Emmanuel Forcelledo, fundador de Forcelis",
-    "description": "Economista por la UNAM, con experiencia en finanzas, planeación financiera, cadena de suministro y datos en México, Canadá y Japón. Forcelis lleva a los negocios mexicanos el análisis que normalmente solo tienen las grandes empresas."
+    "title": "Nosotros — Una forma distinta de transformar empresas | Forcelis Group",
+    "description": "Forcelis Group ayuda a las empresas a fortalecer su desempeño y crecer, uniendo experiencia financiera, mejora operativa, inteligencia de negocios y tecnología."
   },
   "hero": {
-    "eyebrow": "Nosotros",
-    "title": "Hola, soy Emmanuel Forcelledo.",
-    "subtitle": "Economista. Me dedico a entender qué hace crecer a un negocio, y a decirte con tus números si el tuyo está listo para el siguiente paso."
+    "eyebrow": "Sobre Forcelis",
+    "title": "Una forma distinta de transformar empresas.",
+    "subtitle": "Una transformación de verdad requiere más que recomendaciones: requiere ejecución, responsabilidad y una visión de largo plazo."
   },
-  "bio": {
-    "title": "De dónde viene esto",
+  "company": {
+    "title": "Quiénes somos",
     "paragraphs": [
-      "Soy economista por la UNAM. Mi tesis estudió por qué unos municipios de Puebla crecen y otros no, y desde entonces me dedico a entender qué hace crecer a un negocio.",
-      "He trabajado en finanzas, planeación financiera, cadena de suministro y datos en México, Canadá y Japón.",
-      "Fundé Forcelis para darle a los negocios mexicanos el análisis que normalmente solo tienen las grandes empresas."
+      "Forcelis Group se fundó en Estonia en 2024 con un objetivo: ayudar a las empresas a fortalecer su desempeño y a crecer.",
+      "Nuestro enfoque une experiencia financiera, mejora operativa, inteligencia de negocios y tecnología para resolver los retos de la empresa de forma integrada.",
+      "Creemos que una transformación de verdad requiere más que recomendaciones: requiere ejecución, responsabilidad y una visión de largo plazo."
+    ]
+  },
+  "capabilities": {
+    "title": "Lo que reunimos",
+    "items": ["Experiencia financiera", "Mejora operativa", "Inteligencia de negocios", "Tecnología"]
+  },
+  "founder": {
+    "eyebrow": "Fundador",
+    "name": "Emmanuel Forcelledo",
+    "paragraphs": [
+      "Economista por la UNAM, con experiencia en finanzas, planeación financiera, cadena de suministro y datos en México, Canadá y Japón.",
+      "Su investigación estudió por qué unas regiones crecen y otras no: la misma pregunta que Forcelis se hace con cada empresa con la que trabaja."
     ],
     "languagesLabel": "Idiomas",
     "languages": "Español, inglés, portugués, italiano y japonés.",
-    "photoAlt": "Emmanuel Forcelledo, fundador de Forcelis"
+    "photoAlt": "Emmanuel Forcelledo, fundador de Forcelis",
+    "linkedin": "Perfil de LinkedIn"
   },
   "principles": {
-    "eyebrow": "Cómo trabajo",
-    "title": "Tres reglas, y las tres me cuestan dinero algunas veces.",
+    "eyebrow": "Cómo trabajamos",
+    "title": "Tres principios que no se negocian.",
     "items": [
       {
-        "title": "Nunca invento un número",
-        "body": "Si algo no se puede medir con lo que hay, lo digo. Una cifra que parece razonable pero no está medida es peor que ninguna, porque vas a tomar una decisión con ella."
+        "title": "Ningún número inventado",
+        "body": "Si algo no se puede medir con la información disponible, lo decimos."
       },
       {
-        "title": "Todo hallazgo viene con una acción",
-        "body": "Una observación que no cambia una decisión no es un entregable. Cada hallazgo trae qué hacer al respecto, y si no puedo decirlo, también te lo digo."
+        "title": "Cada hallazgo trae una acción",
+        "body": "Cada hallazgo viene con qué hacer, quién lo hace y para cuándo."
       },
       {
-        "title": "Si tu negocio no está listo para crecer, te lo digo",
-        "body": "El veredicto de un Estudio de Expansión puede ser «todavía no». Me convendría venderte un Proyecto de Franquicia, pero ese trabajo no sirve de nada si el negocio no aguanta."
+        "title": "Honestidad sobre el encaje",
+        "body": "Si un proyecto o una alianza no es lo que tu empresa necesita, te lo decimos."
       }
     ]
   },
-  "notUs": {
-    "title": "Lo que Forcelis no hace",
-    "items": [
-      "No es un despacho contable: no llevo tu contabilidad ni presento declaraciones.",
-      "No emito opiniones fiscales ni sustituyo el juicio de tu contador.",
-      "No hago el trabajo legal de la franquicia: eso lo hace un abogado aliado, que se contrata aparte."
-    ]
-  },
-  "linkedin": "Ver mi perfil en LinkedIn",
+  "linkedinCompany": "Sigue a Forcelis Group en LinkedIn",
   "closing": {
-    "title": "Platiquemos de tu negocio.",
-    "body": "Veinte minutos, sin costo. Me cuentas qué quieres lograr y te digo con honestidad si puedo ayudarte.",
-    "primary": "Agenda una llamada",
-    "secondary": "Ver los servicios"
+    "title": "Platiquemos de tu empresa.",
+    "body": "Agenda una consulta para hablar del reto que enfrentas y de si Forcelis es el socio adecuado.",
+    "primary": "Agenda una consulta",
+    "secondary": "Conoce nuestros servicios"
   }
 }

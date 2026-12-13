@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "Our Approach — The Forcelis Transformation Cycle | Forcelis Group",
+    "description": "How Forcelis works: assess, design, assemble, execute, measure and scale. Project-based, managed, performance-based and strategic equity engagement models."
+  },
+  "hero": {
+    "eyebrow": "Our Approach",
+    "title": "More than advice.",
+    "titleAccent": "A partner in execution.",
+    "subtitle": "We connect strategy, financial expertise, operational execution, data and technology in one coordinated engagement, from identifying the problem to measuring the result."
+  },
+  "why": {
+    "eyebrow": "Why Forcelis",
+    "title": "From recommendations to implemented improvements.",
+    "body": [
+      "Traditional consulting engagements can leave companies with recommendations but limited capacity to implement them.",
+      "Forcelis connects strategy, financial expertise, operational execution, data and technology under a coordinated engagement, designed to help companies move from identifying problems to implementing solutions and measuring progress."
+    ],
+    "pillars": [
+      {
+        "title": "Connected expertise",
+        "body": "Finance, operations, data and technology are planned together, so a fix in one area doesn't create a problem in another."
+      },
+      {
+        "title": "Execution and accountability",
+        "body": "Each engagement has agreed deliverables, owners and dates. We stay through implementation, not just the report."
+      },
+      {
+        "title": "Measured progress",
+        "body": "We agree on a baseline and the indicators that matter before starting, and we review them as the work advances."
+      }
+    ]
+  },
+  "cycle": {
+    "eyebrow": "How we work",
+    "title": "The Forcelis Transformation Cycle",
+    "intro": "Six stages, in order. Not every engagement needs all six; the assessment tells us where to start.",
+    "steps": [
+      {
+        "title": "Assess",
+        "short": "Understand the company's financial, operational and technological position.",
+        "body": "We review financial statements, cash flow, processes, systems and data to understand where the business stands and what is holding it back."
+      },
+      {
+        "title": "Design",
+        "short": "Define priorities, objectives and a practical transformation roadmap.",
+        "body": "We agree on priorities and measurable objectives, and turn them into a roadmap with phases, owners and dates that the company can realistically execute."
+      },
+      {
+        "title": "Assemble",
+        "short": "Identify and coordinate the required professional capabilities.",
+        "body": "We bring together the financial, operational, data and technology capabilities each phase needs, and coordinate them as one team."
+      },
+      {
+        "title": "Execute",
+        "short": "Implement agreed improvements and manage deliverables.",
+        "body": "We implement the agreed improvements alongside your team and manage deliverables, risks and dependencies until each one is in place."
+      },
+      {
+        "title": "Measure",
+        "short": "Review performance, progress and results.",
+        "body": "We compare results against the agreed baseline and indicators, report progress openly and adjust the plan when the numbers say so."
+      },
+      {
+        "title": "Scale",
+        "short": "Keep improving through recurring services, new projects or strategic partnerships.",
+        "body": "Once improvements are in place, we can continue through managed services, a new project or, for selected companies, a strategic partnership."
+      }
+    ]
+  },
+  "models": {
+    "eyebrow": "Engagement models",
+    "title": "Four ways to work with Forcelis.",
+    "intro": "The model depends on the problem, the time horizon and how you prefer to share responsibility.",
+    "items": [
+      {
+        "id": "project",
+        "title": "Project-Based Engagements",
+        "short": "Defined projects with clear objectives, deliverables and fees.",
+        "points": ["Fixed scope and deliverables", "Agreed timeline", "Fixed or project-based fees"]
+      },
+      {
+        "id": "managed",
+        "title": "Managed Business Services",
+        "short": "Ongoing monthly professional and technology capabilities.",
+        "points": ["Fractional CFO, FP&A and reporting", "Business intelligence and analytics", "Ongoing technology and automation support"]
+      },
+      {
+        "id": "performance",
+        "title": "Performance-Based Engagements",
+        "short": "Agreements with defined performance metrics, baseline measurements and contractual conditions.",
+        "points": ["Baseline measured before starting", "Metrics defined in the contract", "Conditions agreed in writing"]
+      },
+      {
+        "id": "equity",
+        "title": "Strategic Equity Partnerships",
+        "short": "Selective arrangements combining agreed services and potential ownership participation.",
+        "points": ["For selected companies only", "Negotiated case by case", "Subject to due diligence and legal agreements"]
+      }
+    ],
+    "equityLink": "How strategic partnerships work"
+  },
+  "principles": {
+    "eyebrow": "Principles",
+    "title": "How we hold ourselves accountable.",
+    "items": [
+      {
+        "title": "No invented numbers",
+        "body": "If something can't be measured with the information available, we say so. A figure that looks reasonable but isn't measured is worse than none."
+      },
+      {
+        "title": "Every finding comes with an action",
+        "body": "An observation that doesn't change a decision isn't a deliverable. Each finding comes with what to do about it, who does it and by when."
+      },
+      {
+        "title": "Honest about fit",
+        "body": "If an engagement — or a partnership — isn't the right move for your business, we tell you."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Let's see where your business stands.",
+    "body": "A consultation is the first step. From there, a Business Assessment defines the priorities and the right engagement model.",
+    "primary": "Book a Consultation",
+    "secondary": "Request a Business Assessment"
+  }
+}

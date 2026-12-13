@@ -3,15 +3,12 @@
  *
  *     npm run i18n:check
  *
- * Desde el rebranding el español y el inglés NO son traducciones uno del otro:
- * son líneas de negocio distintas. Así que aquí se comprueban dos cosas
- * distintas:
+ * Desde diciembre de 2026 el sitio principal existe completo en los dos
+ * idiomas. Se comprueban dos cosas:
  *
- *  1. PARIDAD de los diccionarios COMPARTIDOS (`common`, `contact`, `thanks`,
- *     `legal`): los usan componentes que se pintan en los dos idiomas —la
- *     barra, el pie, el formulario, los legales—, así que cada clave tiene que
- *     existir en los dos, con el mismo tipo y, en los arreglos, la misma
- *     longitud. TypeScript lo vigila también, pero no detecta un arreglo más
+ *  1. PARIDAD de los diccionarios PARALELOS (todos los que existen en
+ *     `src/locales/en/`): cada clave tiene que existir en los dos idiomas, con
+ *     el mismo tipo y, en los arreglos, la misma longitud. TypeScript lo vigila también, pero no detecta un arreglo más
  *     corto ni una clave que sobra.
  *
  *  2. IDIOMA de cada página publicada (sobre `dist/`, si existe): ninguna
@@ -23,7 +20,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const root = 'src/locales';
-const COMPARTIDOS = ['common.json', 'contact.json', 'thanks.json', 'legal.json'];
+const COMPARTIDOS = readdirSync(join(root, 'en')).filter((f) => f.endsWith('.json'));
 let problems = 0;
 
 const kind = (v) => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
@@ -68,8 +65,8 @@ for (const file of COMPARTIDOS) {
 // Frases que solo existen en la plantilla de un idioma. Si aparecen en una
 // página del otro, algo se coló.
 const DELATORAS = {
-  es: ['Book a call', 'Skip to main content', 'Privacy notice', 'Terms of service', 'Illustrative data'],
-  en: ['Agenda una llamada', 'Ir al contenido principal', 'Aviso de privacidad', 'Datos ilustrativos', 'Servicios'],
+  es: ['Book a Consultation', 'Skip to main content', 'Privacy notice', 'Terms of service', 'Our Approach'],
+  en: ['Agenda una consulta', 'Ir al contenido principal', 'Aviso de privacidad', 'Nuestro enfoque', 'Servicios'],
 };
 
 if (existsSync('dist')) {
@@ -107,4 +104,4 @@ if (problems) {
   console.log(`\n${problems} problema(s).`);
   process.exit(1);
 }
-console.log('Diccionarios compartidos en paridad' + (existsSync('dist') ? ' y páginas sin texto del otro idioma.' : '.'));
+console.log('Diccionarios en paridad' + (existsSync('dist') ? ' y páginas sin texto del otro idioma.' : '.'));

@@ -1,61 +1,62 @@
 /**
  * Rutas del sitio.
  *
- * Desde el rebranding de noviembre de 2026 el sitio NO es una traducción
- * espejo. Hay tres líneas de negocio y cada una vive en su idioma:
+ * Desde diciembre de 2026 Forcelis se presenta como socio de transformación
+ * empresarial («Business Transformation & Strategic Equity Partners»). El sitio
+ * principal existe en los dos idiomas con las mismas páginas —inglés para la
+ * audiencia internacional, español adaptado al mercado mexicano— y cada una es
+ * la traducción de la otra: entre ellas se anuncia `hreflang`.
  *
- *   Consultoría México        /es/                 dueños de pequeños negocios
- *   Plataforma para asesores  /es/para-asesores/,  contadores y consultores
- *                             /es/precios/, /es/plataforma/
- *   Consultoría internacional /en/                 empresas que entran a México
+ * Aparte, solo en español, sigue publicada la plataforma de análisis para
+ * contadores (`/es/para-asesores/`, `/es/precios/`, `/es/plataforma/`). No está
+ * en el menú; se llega desde el pie.
  *
- * Por eso el mapa de slugs es PARCIAL: una página puede existir en un idioma y
- * no en el otro. `path()` falla en la build si se le pide una página que no
- * existe en ese idioma — un enlace roto es un error de compilación, no un 404
- * en producción.
- *
- * La URL es la única fuente de verdad del idioma.
+ * El mapa de slugs es PARCIAL: `path()` falla en la build si se le pide una
+ * página que no existe en ese idioma.
  */
 
-export const LANGS = ['es', 'en'] as const;
+export const LANGS = ['en', 'es'] as const;
 export type Lang = (typeof LANGS)[number];
 
-/** El idioma de la audiencia principal. La raíz `/` lleva aquí. */
-export const DEFAULT_LANG: Lang = 'es';
+/** Idioma del `x-default` y de la raíz cuando el navegador no pide español. */
+export const DEFAULT_LANG: Lang = 'en';
 
 export const LANG_META: Record<
   Lang,
   { label: string; short: string; hreflang: string; ogLocale: string }
 > = {
-  es: { label: 'Español', short: 'ES', hreflang: 'es-MX', ogLocale: 'es_MX' },
   en: { label: 'English', short: 'EN', hreflang: 'en', ogLocale: 'en_US' },
+  es: { label: 'Español', short: 'ES', hreflang: 'es-MX', ogLocale: 'es_MX' },
 };
 
 export type PageKey =
   | 'home'
   | 'services'
-  | 'expansion'
-  | 'advisors'
-  | 'pricing'
-  | 'platform'
+  | 'approach'
+  | 'partnerships'
   | 'about'
   | 'contact'
   | 'thanks'
   | 'privacy'
-  | 'terms';
+  | 'terms'
+  | 'advisors'
+  | 'pricing'
+  | 'platform';
 
 export const SLUGS: Record<PageKey, Partial<Record<Lang, string>>> = {
-  home: { es: '', en: '' },
-  services: { es: 'servicios', en: 'services' },
-  expansion: { es: 'estudio-de-expansion' },
+  home: { en: '', es: '' },
+  services: { en: 'services', es: 'servicios' },
+  approach: { en: 'our-approach', es: 'nuestro-enfoque' },
+  partnerships: { en: 'strategic-partnerships', es: 'alianzas-estrategicas' },
+  about: { en: 'about', es: 'nosotros' },
+  contact: { en: 'contact', es: 'contacto' },
+  thanks: { en: 'thank-you', es: 'gracias' },
+  privacy: { en: 'privacy', es: 'privacidad' },
+  terms: { en: 'terms', es: 'terminos' },
+  // Plataforma para contadores: solo en español y fuera del menú.
   advisors: { es: 'para-asesores' },
   pricing: { es: 'precios' },
   platform: { es: 'plataforma' },
-  about: { es: 'nosotros', en: 'about' },
-  contact: { es: 'contacto', en: 'contact' },
-  thanks: { es: 'gracias', en: 'thank-you' },
-  privacy: { es: 'privacidad', en: 'privacy' },
-  terms: { es: 'terminos', en: 'terms' },
 };
 
 /** ¿Existe esta página en este idioma? */
@@ -85,34 +86,25 @@ export function otherLangs(lang: Lang): Lang[] {
 }
 
 /**
- * Menú principal de cada idioma, en orden. El botón («Agenda una llamada» /
- * «Book a call») no está aquí: lo pinta `Nav.astro` siempre.
+ * Menú principal, igual en los dos idiomas. El botón «Book a Consultation» /
+ * «Agenda una consulta» no está aquí: lo pinta `Nav.astro` siempre.
  */
-export const NAV_PAGES: Record<Lang, PageKey[]> = {
-  es: ['services', 'expansion', 'advisors', 'about'],
-  en: ['services', 'about'],
-};
+export const NAV_PAGES: PageKey[] = ['home', 'services', 'approach', 'partnerships', 'about', 'contact'];
 
-/**
- * Páginas que pertenecen a la línea de asesores. Llevan el estilo oscuro y
- * tecnológico que la marca permite para esa audiencia; las de dueños de
- * negocio van en blanco cálido.
- */
+/** Páginas de la plataforma para contadores (estilo oscuro, solo español). */
 export const ADVISOR_PAGES: PageKey[] = ['advisors', 'pricing', 'platform'];
 
 /**
- * Páginas que SÍ son la misma página en los dos idiomas: solo entre estas se
- * anuncia `hreflang`. La portada, Servicios, Nosotros y Contacto existen en
- * los dos idiomas pero le hablan a clientes distintos —un dueño de negocio en
- * México y una empresa extranjera—, así que anunciarlas como traducción le
- * diría al buscador algo falso.
+ * Una página es equivalente —y lleva `hreflang`— cuando existe en los dos
+ * idiomas. Se deduce del mapa de slugs para que no pueda desincronizarse.
  */
-export const EQUIVALENT_PAGES: PageKey[] = ['privacy', 'terms'];
+export function isEquivalent(key: PageKey): boolean {
+  return LANGS.every((lang) => hasPage(key, lang));
+}
 
 /**
- * Páginas que no se indexan. Solo el acuse del formulario: el resto de lo que
- * se publica es contenido vigente. La MISMA lista alimenta la etiqueta
- * `robots` y el filtro del sitemap.
+ * Páginas que no se indexan: solo el acuse del formulario. La MISMA lista
+ * alimenta la etiqueta `robots` y el filtro del sitemap.
  */
 export const NOINDEX_PAGES: PageKey[] = ['thanks'];
 

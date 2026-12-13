@@ -1,19 +1,17 @@
 {
   "meta": {
-    "title": "Thank you — Forcelis",
-    "description": "Your message was received."
+    "title": "Thank you — Forcelis Group",
+    "description": "Your request was received."
   },
-  "title": "Thank you. I'll write back within one business day.",
-  "body": "I read every message myself. If Forcelis isn't what you need, that's the answer you'll get.",
-  "scheduleCta": "Book your call now",
+  "title": "Thank you. We'll reply within one business day.",
+  "body": "We read every request ourselves. Your meeting isn't booked until we confirm a time with you by email.",
+  "scheduleCta": "Prefer to book now? Open the calendar",
   "types": {
-    "diagnostico": "I'll reply with the scope and what I need from your side.",
-    "expansion": "I'll reply with the scope and what I need from your side.",
-    "mercado": "I'll reply with the scope and what I need from your side.",
-    "asesor": "I'll reply with how the platform would work for your clients.",
-    "prueba": "I'll reply with the next steps.",
-    "otro": "I'll reply to understand what you need.",
-    "internacional": "I'll reply to understand what you're evaluating in Mexico and which study fits."
+    "consulta": "We'll reply to confirm a time for your consultation.",
+    "evaluacion": "We'll reply with how a Business Assessment would work for your company and what we'd need from your side.",
+    "alianza": "We'll reply to arrange an initial, confidential conversation about a possible strategic partnership.",
+    "asesor": "We'll reply with how the platform would work for your clients.",
+    "prueba": "We'll reply with the steps to activate your free months of the platform."
   },
   "backHome": "Back to home"
 }

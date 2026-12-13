@@ -6,7 +6,9 @@
  * Tres comprobaciones:
  *
  *  1. La configuración (`src/config/negocio.ts`) coincide con la lista de
- *     precios aprobada en el encargo del rebranding (noviembre de 2026). Si
+ *     precios aprobada de la plataforma para contadores. Desde diciembre de
+ *     2026 los servicios de transformación empresarial no publican precio, así
+ *     que la plataforma es la única lista de importes del sitio. Si
  *     alguien cambia un precio a propósito, cambia también la tabla de abajo:
  *     así un cambio de precio siempre es una decisión explícita en dos sitios
  *     y nunca un dedazo en uno.
@@ -30,16 +32,7 @@ const APROBADO = {
   empresas: { individual: 1, profesional: 10, despacho: 40, firma: 100, enterprise: null },
   empresa_adicional: 59,
   uso_justo_cfdi_por_empresa_mes: 10000,
-  servicios: {
-    diagnostico: [6900, 9900],
-    expansion: [18000, 25000],
-    mercado: [9900, 19900],
-    sesion: 3500,
-    acompanamiento: { pequeno: 3900, expansion: null },
-    franquicia: null,
-  },
   oferta_lanzamiento: { plan: 'profesional', meses_gratis: 3, cupo: 50, descuento_despues: 0.5, meses_descuento: 3 },
-  servicios_internacionales: { snapshot: 1500, entry: null, site: null, retainer: null },
 };
 
 const igual = (etiqueta, obtenido, esperado) => {
@@ -54,21 +47,7 @@ for (const p of negocio.planes) {
 }
 igual('empresa_adicional', negocio.empresa_adicional, APROBADO.empresa_adicional);
 igual('uso justo', negocio.uso_justo_cfdi_por_empresa_mes, APROBADO.uso_justo_cfdi_por_empresa_mes);
-for (const s of negocio.servicios) {
-  const valor =
-    s.tipo_precio === 'fijo'
-      ? s.precio
-      : s.tipo_precio === 'rango'
-        ? [s.desde, s.hasta]
-        : s.tipo_precio === 'tramos'
-          ? Object.fromEntries(s.tramos.map((t) => [t.id, t.precio]))
-          : null;
-  igual(`servicio ${s.id}`, valor, APROBADO.servicios[s.id]);
-}
 igual('oferta de lanzamiento', negocio.oferta_lanzamiento, APROBADO.oferta_lanzamiento);
-for (const s of negocio.servicios_internacionales) {
-  igual(`servicio internacional ${s.id}`, s.tipo_precio === 'desde' ? s.desde : null, APROBADO.servicios_internacionales[s.id]);
-}
 
 // --- 2 y 3. El build -------------------------------------------------------------
 const DIST = 'dist';
@@ -87,14 +66,7 @@ const htmls = [];
 })(DIST);
 
 const plataforma = [...negocio.planes.map((p) => p.precio), negocio.empresa_adicional].filter((n) => n !== null);
-const consultoria = negocio.servicios.flatMap((s) => [
-  s.precio,
-  s.desde,
-  s.hasta,
-  ...(s.tramos ?? []).map((t) => t.precio),
-]);
-const internacional = negocio.servicios_internacionales.map((s) => s.desde);
-const permitidos = new Set([...plataforma, ...consultoria, ...internacional].filter((n) => typeof n === 'number'));
+const permitidos = new Set(plataforma);
 
 const aNumero = (txt) => Number(txt.replace(/[,\s]/g, ''));
 

@@ -2,39 +2,31 @@
 /**
  * Pie de página.
  *
- * Lista las páginas vigentes de cada idioma, agrupadas por línea de negocio.
- * Lo que redirige (las URL de la etapa anterior) no se enlaza: un enlace a un
- * reenvío es un clic perdido.
+ * Lista las páginas del sitio principal, las cuatro áreas de servicio (con su
+ * ancla), la plataforma para contadores —que solo existe en español y no está
+ * en el menú— y la página de empresa en LinkedIn.
  *
- * Arriba lleva la franja del patrón de la marca: es uno de los dos lugares
- * donde la marca la permite (el otro, los encabezados de sección).
+ * Arriba lleva la franja del patrón de la marca.
  */
 import Wordmark from './Wordmark.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { path, type Lang, type PageKey } from '../i18n/routes';
-import { common } from '../i18n';
+import { negocio } from '../config/negocio';
+import { common, t } from '../i18n';
 
 interface Props {
   lang: Lang;
   pageKey: PageKey;
 }
 
-const { lang } = Astro.props;
+const { lang, pageKey } = Astro.props;
 const c = common(lang);
+const areas = t(lang, 'services').areas;
+const servicios = path('services', lang);
 
-const columns: { heading: string; links: PageKey[] }[] =
-  lang === 'es'
-    ? [
-        { heading: c.footer.navHeading, links: ['services', 'expansion'] },
-        { heading: c.footer.advisorsHeading, links: ['advisors', 'pricing', 'platform'] },
-        { heading: c.footer.companyHeading, links: ['about', 'contact'] },
-      ]
-    : [
-        { heading: c.footer.navHeading, links: ['services'] },
-        { heading: c.footer.companyHeading, links: ['about', 'contact'] },
-      ];
-
-const legalLinks: { key: PageKey; label: string }[] = [
+const empresa: PageKey[] = ['approach', 'partnerships', 'about', 'contact'];
+const plataforma: PageKey[] = lang === 'es' ? ['advisors', 'pricing', 'platform'] : [];
+const legal: { key: PageKey; label: string }[] = [
   { key: 'privacy', label: c.footer.privacy },
   { key: 'terms', label: c.footer.terms },
 ];
@@ -47,57 +39,98 @@ const encabezado = 'text-[0.6875rem] font-semibold tracking-[0.16em] text-on-ink
 <footer class="on-ink bg-ink text-on-ink">
   <div aria-hidden="true" class="franja-marca"></div>
   <div class="container-page py-16 lg:py-20">
-    <div
-      class:list={[
-        'grid gap-12',
-        lang === 'es' ? 'sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]' : 'sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]',
-      ]}
-    >
+    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_1fr_1fr]">
       <div class="max-w-sm sm:col-span-2 lg:col-span-1">
         <a href={path('home', lang)} aria-label={`${c.brand.name} — ${c.nav.home}`} class="inline-block">
           <Wordmark tone="light" height={42} />
         </a>
         <p class="mt-6 text-sm leading-relaxed text-on-ink-muted">{c.footer.blurb}</p>
+        {
+          negocio.url_linkedin_empresa && (
+            <a
+              href={negocio.url_linkedin_empresa}
+              rel="noopener"
+              target="_blank"
+              class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-on-ink underline decoration-on-ink-muted/60 underline-offset-4 hover:decoration-on-ink"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4V9.75Z" />
+              </svg>
+              {c.footer.linkedin}
+            </a>
+          )
+        }
       </div>
 
-      {
-        columns.map((column) => (
-          <nav aria-label={column.heading}>
-            <h2 class={encabezado}>{column.heading}</h2>
-            <ul class="mt-5 space-y-3">
-              {column.links.map((key) => (
-                <li>
-                  <a href={path(key, lang)} class={enlace}>
-                    {label(key)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))
-      }
-
-      <nav aria-label={c.footer.legalHeading}>
-        <h2 class={encabezado}>{c.footer.legalHeading}</h2>
+      <nav aria-label={c.footer.servicesHeading}>
+        <h2 class={encabezado}>{c.footer.servicesHeading}</h2>
         <ul class="mt-5 space-y-3">
           {
-            legalLinks.map((link) => (
+            areas.map((area) => (
               <li>
-                <a href={path(link.key, lang)} class={enlace}>
-                  {link.label}
+                <a href={`${servicios}#${area.id}`} class={enlace}>
+                  {area.name}
                 </a>
               </li>
             ))
           }
         </ul>
       </nav>
+
+      <nav aria-label={c.footer.companyHeading}>
+        <h2 class={encabezado}>{c.footer.companyHeading}</h2>
+        <ul class="mt-5 space-y-3">
+          {
+            empresa.map((key) => (
+              <li>
+                <a href={path(key, lang)} class={enlace}>
+                  {label(key)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="space-y-10">
+        {
+          plataforma.length > 0 && (
+            <nav aria-label={c.footer.platformHeading}>
+              <h2 class={encabezado}>{c.footer.platformHeading}</h2>
+              <ul class="mt-5 space-y-3">
+                {plataforma.map((key) => (
+                  <li>
+                    <a href={path(key, lang)} class={enlace}>
+                      {label(key)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+        <nav aria-label={c.footer.legalHeading}>
+          <h2 class={encabezado}>{c.footer.legalHeading}</h2>
+          <ul class="mt-5 space-y-3">
+            {
+              legal.map((l) => (
+                <li>
+                  <a href={path(l.key, lang)} class={enlace}>
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
     </div>
 
     <div class="mt-14 border-t border-line-ink pt-8">
       <p class="max-w-3xl text-xs leading-relaxed text-on-ink-muted">{c.footer.disclaimer}</p>
       <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p class="text-xs text-on-ink-muted">{c.footer.copyright}</p>
-        <LanguageSwitcher lang={lang} tone="light" ubicacion="pie" />
+        <LanguageSwitcher lang={lang} pageKey={pageKey} tone="light" ubicacion="pie" />
       </div>
     </div>
   </div>

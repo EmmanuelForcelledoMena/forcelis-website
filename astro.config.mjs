@@ -2,7 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { NOINDEX_PAGES, allPaths } from './src/i18n/routes.ts';
+import { LANG_META, NOINDEX_PAGES, allPaths, isEquivalent, path } from './src/i18n/routes.ts';
+
+const paginas = allPaths();
 
 /** Rutas que no entran al sitemap porque se sirven con `noindex`. */
 const excluidas = allPaths()
@@ -12,26 +14,24 @@ const excluidas = allPaths()
 // En GitHub Pages no hay redirecciones de servidor (ver `redirects` abajo).
 const redirects = {
   // --- Español ------------------------------------------------------------
-  // La página de asesores se renombró con la nueva línea de negocio.
   '/es/contadores-y-consultores/': '/es/para-asesores/',
-  // Lo que vendían estas páginas ahora son los servicios de consultoría.
+  // Los servicios de la etapa anterior viven ahora dentro de las cuatro
+  // áreas de transformación.
+  '/es/estudio-de-expansion/': '/es/servicios/#operaciones',
+  '/es/diagnostico-empresarial/': '/es/servicios/',
   '/es/para-empresas/': '/es/servicios/',
   '/es/industrias/': '/es/servicios/',
   '/es/soluciones/': '/es/servicios/',
-  // El Diagnóstico Empresarial es hoy el Diagnóstico de Negocio.
-  '/es/diagnostico-empresarial/': '/es/servicios/#diagnostico',
 
   // --- Inglés -------------------------------------------------------------
-  // El inglés es la línea internacional: portada, Servicios, About y
-  // Contacto. Todo lo demás de la etapa anterior cae en la portada.
   '/en/accountants-and-advisors/': '/en/',
-  '/en/for-businesses/': '/en/',
-  '/en/business-diagnostic/': '/en/',
-  '/en/expansion-study/': '/en/',
+  '/en/for-businesses/': '/en/services/',
+  '/en/business-diagnostic/': '/en/services/',
+  '/en/expansion-study/': '/en/services/#operations',
   '/en/platform/': '/en/',
   '/en/pricing/': '/en/',
-  '/en/industries/': '/en/',
-  '/en/solutions/': '/en/',
+  '/en/industries/': '/en/services/',
+  '/en/solutions/': '/en/services/',
 };
 
 // El sitio se sirve desde el apex con dominio propio, no desde
@@ -42,8 +42,8 @@ export default defineConfig({
   site: 'https://forcelis-group.com',
   trailingSlash: 'always',
   i18n: {
-    defaultLocale: 'es',
-    locales: ['es', 'en'],
+    defaultLocale: 'en',
+    locales: ['en', 'es'],
     routing: {
       // Los dos idiomas llevan prefijo: /es/ y /en/. La URL es la única
       // fuente de verdad del idioma.
@@ -61,9 +61,10 @@ export default defineConfig({
   redirects,
   integrations: [
     sitemap({
-      // Sin `i18n`: el sitemap ya no agrupa páginas por idioma, porque casi
-      // ninguna es traducción de otra. Los `hreflang` que sí son ciertos
-      // (privacidad y términos) van en el `<head>` de cada página.
+      // Las páginas que existen en los dos idiomas se anuncian con sus
+      // alternativas (`xhtml:link`), igual que en el `<head>`. No se usa la
+      // opción `i18n` del plugin porque empareja por ruta idéntica, y aquí
+      // los slugs están traducidos (`/en/services/` ↔ `/es/servicios/`).
       // Fuera la raíz. `/` es una página de reenvío sin contenido propio, y
       // dejarla dentro producía DOS entradas `hreflang="en"` en cada grupo —la
       // raíz y `/en/`—, que es una anotación ambigua: ante dos candidatos para
@@ -75,6 +76,17 @@ export default defineConfig({
       // el sitemap una URL marcada `noindex` es una señal contradictoria, y
       // mantener dos listas a mano garantiza que acaben diciendo cosas
       // distintas.
+      serialize(item) {
+        const { pathname } = new URL(item.url);
+        const pagina = paginas.find((p) => p.path === pathname);
+        if (pagina && isEquivalent(pagina.key)) {
+          item.links = /** @type {const} */ (['en', 'es']).map((lang) => ({
+            lang: LANG_META[lang].hreflang,
+            url: new URL(path(pagina.key, lang), 'https://forcelis-group.com').href,
+          }));
+        }
+        return item;
+      },
       filter: (page) => {
         const { pathname } = new URL(page);
         if (pathname === '/') return false;

@@ -1,189 +1,135 @@
 ---
 /**
- * Servicios (consultoría México).
+ * Servicios (`/en/services/` y `/es/servicios/`).
  *
- * Orden: el recorrido —para que se entienda cómo encajan los seis— y después
- * las tarjetas: los dos diagnósticos destacados arriba, porque son la puerta de
- * entrada, y los otros cuatro debajo. Cada tarjeta lleva `id` para enlazarla
- * (`/es/servicios/#diagnostico`).
+ * Las cuatro áreas, cada una con su ancla (`#financial`, `#finanzas`…), su
+ * explicación, los retos que resuelve, la lista completa de servicios y una
+ * salida a la consulta. Un índice arriba permite saltar a cada una.
  *
- * Ningún importe se escribe aquí: salen de `negocio.ts` por `servicios.ts`.
+ * Sin precios: los servicios de transformación se cotizan por alcance.
  */
 import Base from '../../layouts/Base.astro';
 import Section from '../Section.astro';
-import SectionHeader from '../SectionHeader.astro';
 import Button from '../Button.astro';
 import PageHero from '../PageHero.astro';
-import Recorrido from '../Recorrido.astro';
 import Cta from '../Cta.astro';
-import Tag from '../Tag.astro';
-import { serviciosResueltos, type ServicioResuelto } from '../../i18n/servicios';
-import { agenda, contratarServicio } from '../../config/enlaces';
-import { path } from '../../i18n/routes';
-import { es } from '../../i18n';
+import { agenda, contacto, evaluacion, type Area } from '../../config/enlaces';
+import { path, type Lang } from '../../i18n/routes';
+import { t } from '../../i18n';
 
-const s = es('services');
-const lang = 'es';
-const servicios = serviciosResueltos();
-const porId = (id: ServicioResuelto['id']) => servicios.find((x) => x.id === id)!;
-const destacados = servicios.filter((x) => x.esPuertaDeEntrada);
-const otros = servicios.filter((x) => !x.esPuertaDeEntrada);
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = t(lang, 'services');
 const agendaHref = agenda(lang);
 
-const nodo = (id: ServicioResuelto['id']) => ({ label: porId(id).nombre, href: `#${id}` });
+// Área del formulario de contacto para cada bloque, en el mismo orden.
+const AREA_FORMULARIO: Area[] = ['financiera', 'operativa', 'datos', 'tecnologia'];
 ---
 
 <Base lang={lang} pageKey="services" title={s.meta.title} description={s.meta.description}>
   <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} intro={s.hero.subtitle}>
     <Fragment slot="actions">
       <Button href={agendaHref} size="lg">{s.labels.cta}</Button>
+      <Button href={evaluacion(lang)} variant="secondary" size="lg">{s.labels.assessment}</Button>
     </Fragment>
   </PageHero>
 
-  <!-- ============================================================= RECORRIDO -->
-  <Section tone="ground" size="compact">
-    <div class="reveal">
-      <SectionHeader eyebrow={s.journey.eyebrow} title={s.journey.title} intro={s.journey.intro} />
-    </div>
-    <Recorrido
-      class="reveal mt-10"
-      inicio={{ ...s.journey.start, href: agendaHref }}
-      opciones={[nodo('diagnostico'), nodo('expansion'), nodo('mercado')]}
-      ramaDesde={1}
-      rama={{ ...nodo('franquicia'), condicion: s.journey.branch }}
-      fin={{ ...s.journey.end, href: '#acompanamiento' }}
-      alt={s.journey.alt}
-    />
-  </Section>
-
-  <!-- ============================================================ DESTACADOS -->
-  <Section tone="panel">
-    <div class="reveal">
-      <SectionHeader title={s.featured.title} intro={s.featured.intro} />
-    </div>
-    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+  <!-- ================================================================ ÍNDICE -->
+  <nav aria-label={s.labels.onThisPage} class="border-b border-line bg-panel">
+    <ol class="container-page grid gap-px py-6 sm:grid-cols-2 lg:grid-cols-4">
       {
-        destacados.map((sv, i) => (
-          <article
-            id={sv.id}
-            class="reveal flex scroll-mt-28 flex-col rounded-card border-2 border-brand bg-panel p-7 lg:p-9"
-            data-reveal-delay={i * 70}
-          >
-            <Tag tone="brand" class="self-start">{s.labels.entryPoint}</Tag>
-            <h3 class="mt-5 text-2xl leading-snug font-medium tracking-[-0.01em] text-ink lg:text-[1.75rem]">
-              {sv.nombre}
-            </h3>
-            <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{sv.paraQuien}</p>
-
-            <dl class="mt-6 flex-1 divide-y divide-line border-t border-line">
-              <div class="py-3.5">
-                <dt class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.includes}</dt>
-                <dd class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{sv.incluye}</dd>
-              </div>
-              <div class="py-3.5">
-                <dt class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.deliverable}</dt>
-                <dd class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{sv.entregable}</dd>
-              </div>
-              <div class="flex items-baseline justify-between gap-4 py-3.5">
-                <dt class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.duration}</dt>
-                <dd class="text-[0.9375rem] font-medium text-ink">{sv.duracion}</dd>
-              </div>
-            </dl>
-
-            <div class="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 rounded-control bg-panel-alt px-5 py-4">
-              <div>
-                <p class="text-[0.6875rem] font-semibold tracking-[0.12em] text-brand-text uppercase">{s.labels.price}</p>
-                <p class="tnum mt-1 text-2xl font-semibold text-ink">{sv.precio} <span class="text-sm font-medium text-muted">MXN</span></p>
-              </div>
-              <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Button href={agendaHref}>{s.labels.cta}</Button>
-                <a
-                  href={contratarServicio(sv.id, lang)}
-                  class="text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
-                >
-                  {s.labels.write}
-                </a>
-              </div>
-            </div>
-          </article>
+        s.areas.map((area) => (
+          <li>
+            <a
+              href={`#${area.id}`}
+              class="flex h-full items-start gap-3 rounded-control px-3 py-3 transition-colors hover:bg-panel-alt"
+            >
+              <span class="tnum pt-0.5 text-xs font-semibold text-brand-text">{area.number}</span>
+              <span class="text-[0.9375rem] leading-snug font-medium text-ink">{area.name}</span>
+            </a>
+          </li>
         ))
       }
-    </div>
-  </Section>
+    </ol>
+  </nav>
 
-  <!-- ================================================================ OTROS -->
-  <Section tone="ground">
-    <div class="reveal">
-      <SectionHeader title={s.others.title} intro={s.others.intro} />
-    </div>
-    <div class="mt-12 grid gap-6 md:grid-cols-2">
-      {
-        otros.map((sv, i) => (
-          <article
-            id={sv.id}
-            class="reveal flex scroll-mt-28 flex-col rounded-card border border-line bg-panel p-7 lg:p-8"
-            data-reveal-delay={(i % 2) * 70}
-          >
-            <h3 class="text-xl leading-snug font-medium tracking-[-0.01em] text-ink lg:text-2xl">{sv.nombre}</h3>
-            <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{sv.paraQuien}</p>
+  <!-- ================================================================ ÁREAS -->
+  {
+    s.areas.map((area, i) => (
+      <Section tone={i % 2 === 0 ? 'ground' : 'panel'} id={area.id}>
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+          <div class="reveal">
+            <p class="tnum text-sm font-semibold text-brand-text">{area.number}</p>
+            <h2 class="mt-3 text-[1.875rem] leading-tight font-medium tracking-[-0.01em] text-ink lg:text-[2.5rem]">
+              {area.name}
+            </h2>
+            <p class="mt-4 text-lg font-medium text-ink">{area.short}</p>
+            <p class="mt-4 text-lg leading-relaxed text-muted">{area.description}</p>
 
-            <dl class="mt-6 flex-1 divide-y divide-line border-t border-line">
-              <div class="py-3.5">
-                <dt class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.includes}</dt>
-                <dd class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{sv.incluye}</dd>
-              </div>
-              <div class="py-3.5">
-                <dt class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.deliverable}</dt>
-                <dd class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{sv.entregable}</dd>
-              </div>
-              <div class="flex items-baseline justify-between gap-4 py-3.5">
-                <dt class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.duration}</dt>
-                <dd class="text-[0.9375rem] font-medium text-ink">{sv.duracion}</dd>
-              </div>
-            </dl>
-
-            <div class="mt-6 border-l-[3px] border-brand pl-4">
-              <p class="text-[0.6875rem] font-semibold tracking-[0.12em] text-brand-text uppercase">{s.labels.price}</p>
-              {
-                sv.tramos.length > 0 ? (
-                  <ul class="mt-2 space-y-1.5">
-                    {sv.tramos.map((tr) => (
-                      <li class="flex flex-wrap items-baseline justify-between gap-x-4">
-                        <span class="text-[0.9375rem] text-muted">{tr.etiqueta}</span>
-                        <span class="tnum text-lg font-semibold text-ink">
-                          {tr.importe}
-                          {tr.importe !== s.labels.quote && (
-                            <span class="ml-1 text-xs font-medium text-muted">{sv.unidad}</span>
-                          )}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p class="tnum mt-2 text-xl font-semibold text-ink">
-                    {sv.precio}
-                    {sv.unidad && <span class="ml-1.5 text-xs font-medium text-muted">{sv.unidad}</span>}
-                  </p>
-                )
-              }
-              {sv.nota && <p class="mt-3 text-sm leading-relaxed text-muted">{sv.nota}</p>}
+            <div class="mt-8 rounded-card border border-line bg-panel p-6">
+              <h3 class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.problems}</h3>
+              <ul class="mt-3 space-y-2.5">
+                {area.problems.map((p) => (
+                  <li class="flex gap-3 text-[0.9375rem] leading-snug text-ink">
+                    <span aria-hidden="true" class="mt-2 block h-[3px] w-3 shrink-0 rounded-full bg-brand" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div class="mt-7">
-              <Button href={contratarServicio(sv.id, lang)} variant="secondary">{s.labels.request}</Button>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button href={agendaHref}>{s.labels.cta}</Button>
+              <Button href={contacto('evaluacion', lang, { area: AREA_FORMULARIO[i] })} variant="secondary">
+                {s.labels.assessment}
+              </Button>
             </div>
-          </article>
-        ))
-      }
-    </div>
+          </div>
 
-    <p class="reveal mt-10 max-w-3xl text-sm leading-relaxed text-muted">{s.tax}</p>
-  </Section>
+          <div class="reveal lg:pt-14" data-reveal-delay="80">
+            <h3 class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.services}</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              {area.services.map((x) => (
+                <li class="flex items-start gap-3 py-3.5 text-[0.9375rem] text-ink">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="mt-0.5 shrink-0 text-brand">
+                    <path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+                  </svg>
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+    ))
+  }
+
+  <!-- ============================================================ CONEXIÓN -->
+  <section class="on-ink bg-ink text-on-ink">
+    <div class="container-page py-16 lg:py-20">
+      <div class="reveal max-w-3xl">
+        <p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-on-ink-muted uppercase">{s.together.eyebrow}</p>
+        <h2 class="mt-4 text-[1.75rem] leading-tight font-medium tracking-[-0.01em] text-on-ink lg:text-[2.25rem]">
+          {s.together.title}
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-on-ink-muted">{s.together.body}</p>
+        <a
+          href={path('approach', lang)}
+          class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-on-ink underline decoration-on-ink-muted/60 underline-offset-4 hover:decoration-on-ink"
+        >
+          {s.together.approach} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <Cta
     title={s.closing.title}
     body={s.closing.body}
     primary={{ href: agendaHref, label: s.closing.primary }}
-    secondary={{ href: path('expansion', lang), label: s.closing.secondary }}
+    secondary={{ href: evaluacion(lang), label: s.closing.secondary }}
   />
 </Base>

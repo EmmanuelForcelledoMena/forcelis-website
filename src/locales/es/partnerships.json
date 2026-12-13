@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "Alianzas estratégicas — Construimos valor a largo plazo | Forcelis Group",
+    "description": "En empresas seleccionadas con potencial de crecimiento, Forcelis puede combinar servicios profesionales y capacidades de transformación con una participación accionaria negociada. Se evalúa caso por caso."
+  },
+  "hero": {
+    "eyebrow": "Alianzas estratégicas",
+    "title": "Construimos valor a largo plazo.",
+    "subtitle": "En determinados proyectos, Forcelis puede establecer alianzas estratégicas con empresas que cuentan con potencial de crecimiento."
+  },
+  "how": {
+    "eyebrow": "Cómo funciona",
+    "title": "Nuestra contribución, alineada con el desarrollo de la empresa a largo plazo.",
+    "body": [
+      "Estas alianzas pueden combinar servicios profesionales, capacidades de transformación y participación accionaria negociada, alineando nuestra contribución con el desarrollo de la empresa a largo plazo.",
+      "En estos esquemas, Forcelis aporta servicios profesionales, capacidades de transformación, ejecución estratégica u otro valor acordado a cambio de una participación en la empresa."
+    ],
+    "note": "La mayoría de las empresas trabaja con Forcelis por proyecto o con servicios administrados. La participación accionaria nunca es una condición para trabajar con nosotros."
+  },
+  "fit": {
+    "eyebrow": "Para quién",
+    "title": "Empresas que podrían encajar en una alianza estratégica.",
+    "items": [
+      "Tienen un negocio viable y una trayectoria de operación",
+      "Tienen un potencial de crecimiento relevante",
+      "Necesitan una transformación financiera, operativa o digital",
+      "Tienen una oportunidad clara de aumentar el valor de la empresa",
+      "Están dispuestas a establecer una alianza estratégica transparente"
+    ]
+  },
+  "arrangements": {
+    "eyebrow": "Esquemas posibles",
+    "title": "Cada alianza se estructura de forma individual.",
+    "items": [
+      { "title": "Honorarios combinados con participación", "body": "Una parte del proyecto se paga con honorarios y otra con una participación en la empresa." },
+      { "title": "Servicios a cambio de participación", "body": "Una parte definida de los servicios acordados se intercambia por una participación en la empresa." },
+      { "title": "Participación por hitos", "body": "La participación se otorga solo cuando se cumplen hitos acordados." },
+      { "title": "Acuerdos de transformación a largo plazo", "body": "Un acuerdo de varios años que combina servicios, compromisos de ejecución y participación." }
+    ],
+    "note": "No publicamos porcentajes fijos de participación: las condiciones dependen de cada empresa, de su valuación y del valor que se aporta."
+  },
+  "process": {
+    "eyebrow": "El proceso",
+    "title": "Selectivo, negociado y documentado.",
+    "steps": [
+      { "title": "Conversación inicial", "body": "Entendemos el negocio, los objetivos de sus dueños y si una alianza podría tener sentido." },
+      { "title": "Evaluación estratégica", "body": "Evaluamos la situación financiera, operativa y tecnológica, y la oportunidad de aumentar el valor de la empresa." },
+      { "title": "Due diligence", "body": "Ambas partes revisan la información necesaria para tomar una decisión informada." },
+      { "title": "Valuación y estructura", "body": "Acordamos una valuación, el valor que aportará Forcelis y la estructura del esquema." },
+      { "title": "Acuerdos y aprobaciones", "body": "Documentación legal, revisión fiscal y las aprobaciones de los accionistas que se requieran." },
+      { "title": "Ejecución e hitos", "body": "Se entrega el trabajo acordado y el avance se mide contra los hitos del acuerdo." }
+    ]
+  },
+  "risks": {
+    "eyebrow": "Lo que hay que saber",
+    "title": "La participación accionaria es un compromiso de largo plazo para ambas partes.",
+    "items": [
+      "La participación accionaria no garantiza ingresos ni plusvalía.",
+      "La participación puede diluirse, tener restricciones, ser poco líquida o perder valor.",
+      "Los dividendos y los ingresos por una eventual venta no están garantizados.",
+      "Cada alianza está sujeta a due diligence, valuación, documentación legal, revisión fiscal y aprobación de los accionistas.",
+      "No todas las empresas califican y ninguna alianza está garantizada.",
+      "Cada parte debe obtener su propia asesoría legal y fiscal antes de firmar."
+    ]
+  },
+  "not": {
+    "title": "Lo que Forcelis no es",
+    "items": [
+      "No es un fondo de capital emprendedor ni de capital privado",
+      "No es un banco de inversión",
+      "No es una oferta de valores ni asesoría de inversión",
+      "No es un requisito: ningún cliente tiene que ceder participación para trabajar con nosotros"
+    ]
+  },
+  "closing": {
+    "title": "¿Tu empresa podría encajar?",
+    "body": "Cuéntanos sobre el negocio y lo que quieres construir. Cada oportunidad se evalúa de forma individual y confidencial.",
+    "primary": "Explora una alianza estratégica",
+    "secondary": "Agenda una consulta"
+  }
+}

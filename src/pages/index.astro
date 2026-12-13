@@ -2,38 +2,47 @@
 /**
  * Raíz del sitio.
  *
- * Lleva a `/es/`, la portada de la audiencia principal. La única excepción es
- * quien ya eligió el inglés con el selector (se guarda solo en ese clic,
- * nunca por deducción): esa persona vuelve a `/en/`. No se adivina por el
- * idioma del navegador: un dueño de negocio en México con Chrome en inglés
- * sigue siendo cliente de la línea en español.
+ * El sitio existe completo en inglés y en español, así que la raíz elige:
  *
- * Tres capas —meta refresh, script y enlace visible— porque cada una cubre el
- * fallo de la anterior.
+ *   1. El idioma que la persona eligió antes con el selector (se guarda solo
+ *      en ese clic, nunca por deducción).
+ *   2. Si no hay, el del navegador: español → `/es/`.
+ *   3. Si no, inglés, que es el `x-default` del sitio.
+ *
+ * Tres capas —script, meta refresh y enlaces visibles— porque cada una cubre el
+ * fallo de la anterior. La URL de cada página sigue mandando: esto solo pasa en
+ * `/`.
  */
-const destino = '/es/';
+const porDefecto = '/en/';
 ---
 
 <!doctype html>
-<html lang="es-MX">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Forcelis</title>
+    <title>Forcelis Group</title>
     <meta name="robots" content="noindex, follow" />
-    <script is:inline define:vars={{ destino }}>
-      let elegido = '';
-      try {
-        elegido = localStorage.getItem('forcelis-lang') || '';
-      } catch {
-        // Almacenamiento bloqueado: se va al destino por omisión.
-      }
-      window.location.replace(elegido === 'en' ? '/en/' : destino);
+    <script is:inline>
+      (() => {
+        let elegido = '';
+        try {
+          elegido = localStorage.getItem('forcelis-lang') || '';
+        } catch {
+          // Almacenamiento bloqueado: se decide por el navegador.
+        }
+        const navegador = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        const lang = elegido === 'es' || elegido === 'en' ? elegido : /^es\b/i.test(navegador) ? 'es' : 'en';
+        window.location.replace('/' + lang + '/');
+      })();
     </script>
-    <meta http-equiv="refresh" content={`1;url=${destino}`} />
-    <link rel="canonical" href="https://forcelis-group.com/es/" />
+    <meta http-equiv="refresh" content={`1;url=${porDefecto}`} />
+    <link rel="canonical" href="https://forcelis-group.com/en/" />
   </head>
   <body>
-    <p><a href={destino}>Ir a Forcelis</a> · <a href="/en/" lang="en">Forcelis in English</a></p>
+    <p>
+      <a href="/en/">Forcelis Group in English</a> ·
+      <a href="/es/" lang="es-MX">Forcelis Group en español</a>
+    </p>
   </body>
 </html>

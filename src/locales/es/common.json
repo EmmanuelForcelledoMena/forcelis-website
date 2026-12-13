@@ -1,21 +1,22 @@
 {
   "brand": {
     "name": "Forcelis Group",
-    "tagline": "Crecimiento y franquicias para pequeños negocios mexicanos"
+    "tagline": "Socios en Transformación Empresarial y Alianzas Estratégicas"
   },
   "skipToContent": "Ir al contenido principal",
   "nav": {
     "home": "Inicio",
     "services": "Servicios",
-    "expansion": "Estudio de Expansión",
-    "advisors": "Para asesores",
-    "pricing": "Precios",
-    "platform": "Plataforma",
+    "approach": "Nuestro enfoque",
+    "partnerships": "Alianzas estratégicas",
     "about": "Nosotros",
     "contact": "Contacto",
+    "advisors": "Para contadores",
+    "pricing": "Precios",
+    "platform": "Plataforma",
     "openMenu": "Abrir el menú de navegación",
     "closeMenu": "Cerrar el menú de navegación",
-    "cta": "Agenda una llamada",
+    "cta": "Agenda una consulta",
     "app": "Entrar",
     "mainLabel": "Navegación principal"
   },
@@ -23,19 +24,19 @@
     "label": "Idioma",
     "footerLabel": "Idioma, pie de página",
     "current": "Idioma actual: español",
-    "other": "English",
-    "note": "English: for companies entering Mexico"
+    "switchTo": "View this page in English"
   },
   "footer": {
-    "blurb": "Consultoría de crecimiento y franquicias para pequeños negocios mexicanos, con sus propias facturas. Y una plataforma de análisis para contadores y consultores.",
-    "navHeading": "Consultoría",
-    "advisorsHeading": "Para asesores",
+    "blurb": "Socio en transformación empresarial: capacidades financieras, operativas, de datos y de tecnología que trabajan juntas, y alianzas estratégicas selectivas con participación accionaria.",
+    "servicesHeading": "Servicios",
     "companyHeading": "Forcelis",
+    "platformHeading": "Plataforma para contadores",
     "legalHeading": "Legal",
     "privacy": "Aviso de privacidad",
     "terms": "Términos de servicio",
+    "linkedin": "LinkedIn",
     "copyright": "© 2026 Forcelis Group. Todos los derechos reservados.",
-    "disclaimer": "Forcelis presta servicios de análisis y consultoría, y ofrece una plataforma de análisis para asesores. No hace contabilidad, no presenta declaraciones, no emite opiniones fiscales y no sustituye el juicio de un contador público ni la asesoría legal de un abogado especializado en franquicias."
+    "disclaimer": "Forcelis presta servicios de transformación empresarial, consultoría y tecnología. No es un fondo de inversión ni un banco de inversión, no ofrece valores y no presta asesoría legal, fiscal ni de inversión. Tampoco lleva contabilidad ni presenta declaraciones. Cualquier participación accionaria se negocia caso por caso y está sujeta a due diligence, valuación, acuerdos legales y aprobación de los accionistas."
   },
   "labels": {
     "illustrative": "Datos ilustrativos",

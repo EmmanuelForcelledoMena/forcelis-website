@@ -1,49 +1,132 @@
 {
   "meta": {
-    "title": "Services — Mexico market entry, site selection and advisory | Forcelis",
-    "description": "Mexico Market Snapshot from USD 1,500, Market Entry Study, Site Selection and Nearshoring comparisons, and an Advisory Retainer during entry."
+    "title": "Services — Financial, Operational, Data & Digital Transformation | Forcelis Group",
+    "description": "Financial transformation and fractional CFO services, business and operational transformation, business intelligence and analytics, and IT and digital transformation, delivered as one coordinated engagement."
   },
   "hero": {
     "eyebrow": "Services",
-    "title": "Four ways to make the call on Mexico.",
-    "subtitle": "Every project is scoped to your sector and the regions you're considering. Start small with a snapshot, or go straight to a full study."
+    "title": "Integrated capabilities. One transformation partner.",
+    "subtitle": "Four areas of expertise that work together: financial, operational, data and technology. You get one coordinated team instead of four separate providers."
   },
   "labels": {
-    "includes": "What's included",
-    "timing": "Timing",
-    "price": "Price",
-    "from": "From",
-    "quote": "Quote",
-    "cta": "Book a call",
-    "write": "Ask for a quote"
+    "services": "What we do",
+    "problems": "Challenges it addresses",
+    "learnMore": "Learn more",
+    "cta": "Book a Consultation",
+    "assessment": "Request a Business Assessment",
+    "onThisPage": "Service areas"
   },
-  "items": {
-    "snapshot": {
-      "name": "Mexico Market Snapshot",
-      "includes": "A quick view of a sector or product: market size, competition and the most attractive regions.",
-      "timing": "1–2 weeks"
+  "areas": [
+    {
+      "id": "financial",
+      "number": "01",
+      "name": "Financial Transformation & Advisory",
+      "short": "Stronger cash flow, profitability and financial control, with the leadership to sustain it.",
+      "description": "We help you understand where the business makes and loses money, regain control of cash, and put the planning, controls and reporting in place that a growing company needs. When you need senior financial leadership without a full-time hire, we act as your CFO.",
+      "problems": [
+        "Cash flow is tight or hard to predict",
+        "Profitability is falling and the cause isn't clear",
+        "There is no reliable budget or forecast",
+        "The business has outgrown its financial management"
+      ],
+      "services": [
+        "Financial restructuring",
+        "Cash flow and liquidity management",
+        "Fractional CFO / CFO as a Service",
+        "Financial planning and analysis (FP&A)",
+        "Budgeting and forecasting",
+        "Profitability and cost optimization",
+        "Financial controls",
+        "Management reporting",
+        "Financial performance improvement",
+        "Business recovery planning"
+      ]
     },
-    "entry": {
-      "name": "Market Entry Study",
-      "includes": "A full study: demand by region, competition, channels, basic regulation, and a recommendation on where and how to enter.",
-      "timing": "3–6 weeks"
+    {
+      "id": "operations",
+      "number": "02",
+      "name": "Business & Operational Transformation",
+      "short": "Processes, structure and operating model redesigned to perform and to scale.",
+      "description": "We look at how work actually gets done — processes, inventory, supply chain, roles and decisions — and redesign what slows the business down. The goal is an organization that runs with less friction today and is ready to grow tomorrow.",
+      "problems": [
+        "Processes are slow, manual or depend on a few people",
+        "Inventory and supply chain tie up too much cash",
+        "The organization hasn't kept pace with growth",
+        "Growth or expansion plans lack a clear roadmap"
+      ],
+      "services": [
+        "Business process optimization",
+        "Operational restructuring",
+        "Supply chain and inventory improvement",
+        "Organizational professionalization",
+        "Operating model transformation",
+        "Performance management",
+        "Process redesign",
+        "Business growth planning",
+        "Operational efficiency programs"
+      ]
     },
-    "site": {
-      "name": "Site Selection / Nearshoring",
-      "includes": "A comparison of 3–5 Mexican cities on labor, suppliers, costs and infrastructure.",
-      "timing": "3–5 weeks"
+    {
+      "id": "data",
+      "number": "03",
+      "name": "Data, Analytics & Business Intelligence",
+      "short": "Reliable numbers and clear dashboards, so decisions rest on facts.",
+      "description": "We connect and reconcile the data your business already produces, define the indicators that matter, and build the reports, dashboards and forecasts your team will actually use.",
+      "problems": [
+        "Decisions are made without reliable information",
+        "Reports take days to prepare by hand",
+        "Systems disagree on the same numbers",
+        "Sales and demand are hard to forecast"
+      ],
+      "services": [
+        "Business intelligence solutions",
+        "Financial and commercial analytics",
+        "Sales forecasting",
+        "KPI design and performance dashboards",
+        "Data integration and reconciliation",
+        "Reporting automation",
+        "Predictive analytics",
+        "Profitability and performance analysis",
+        "Data-driven decision support"
+      ]
     },
-    "retainer": {
-      "name": "Advisory Retainer",
-      "includes": "Monthly support during entry: suppliers, partners and follow-up.",
-      "timing": "3-month minimum"
+    {
+      "id": "technology",
+      "number": "04",
+      "name": "IT & Digital Transformation",
+      "short": "Systems that talk to each other, automated workflows and modern technology.",
+      "description": "We define a practical digital roadmap and execute it: integrating your ERP and CRM, automating repetitive work, implementing or building software, and modernizing the infrastructure underneath.",
+      "problems": [
+        "Business systems don't communicate",
+        "Technology is slowing operations down",
+        "Teams re-type the same data in several places",
+        "Legacy processes block growth"
+      ],
+      "services": [
+        "Digital transformation strategy and execution",
+        "ERP and CRM integration",
+        "Business systems integration",
+        "Workflow automation",
+        "Software implementation",
+        "Custom software development",
+        "Legacy process modernization",
+        "Data architecture and infrastructure",
+        "Cloud and technology modernization",
+        "AI-enabled business solutions",
+        "Technology process optimization"
+      ]
     }
+  ],
+  "together": {
+    "eyebrow": "How the areas connect",
+    "title": "Most business problems don't fit in one box.",
+    "body": "A cash flow problem is often an inventory problem, which is often a systems problem. That is why the four areas are delivered as one engagement, with one plan and one point of contact, and why we start with an assessment of the whole business.",
+    "approach": "See how we work"
   },
-  "note": "All projects are scoped individually. We don't provide legal, tax or immigration advice; we work with local partners when needed.",
   "closing": {
-    "title": "Not sure which one fits?",
-    "body": "Tell me what you're evaluating in 20 minutes, and I'll tell you which study makes sense, or whether none does yet.",
-    "primary": "Book a call",
-    "secondary": "Write to us"
+    "title": "Not sure where to start?",
+    "body": "Tell us about the challenge in a consultation. If it makes sense, we'll propose a Business Assessment to define priorities before any larger engagement.",
+    "primary": "Book a Consultation",
+    "secondary": "Request a Business Assessment"
   }
 }

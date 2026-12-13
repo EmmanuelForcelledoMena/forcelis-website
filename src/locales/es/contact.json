@@ -1,86 +1,94 @@
 {
   "meta": {
-    "title": "Contacto — Platiquemos de tu negocio | Forcelis",
-    "description": "Veinte minutos, sin costo. Cuéntame qué quieres lograr y te digo con honestidad si puedo ayudarte."
+    "title": "Contacto — Agenda una consulta | Forcelis Group",
+    "description": "Agenda una consulta con Forcelis directamente en nuestro calendario, o envía una solicitud de reunión y te confirmamos el horario por correo."
   },
   "hero": {
     "eyebrow": "Contacto",
-    "title": "Platiquemos de tu negocio.",
-    "subtitle": "20 minutos, sin costo. Cuéntame qué quieres lograr y te digo con honestidad si puedo ayudarte."
+    "title": "Agenda una consulta.",
+    "subtitle": "Cuéntanos el reto que enfrenta tu empresa. Elige un horario en nuestro calendario o envíanos una solicitud y te confirmamos la reunión."
   },
-  "schedule": {
-    "title": "Lo más rápido: elige un horario",
-    "body": "Abre mi calendario, elige un horario de 20 minutos y hablamos. No necesitas preparar nada.",
-    "cta": "Agenda una llamada"
+  "booking": {
+    "eyebrow": "Opción 1",
+    "title": "Agenda directo en nuestro calendario",
+    "body": "Nuestra página de citas funciona con Google Calendar. Ahí ves los horarios realmente disponibles y Google te envía la confirmación al reservar.",
+    "steps": ["Elige una fecha", "Elige un horario", "Escribe tu nombre y tu correo de trabajo", "Confirma la cita"],
+    "cta": "Abrir el calendario de citas",
+    "note": "Se abre Google Calendar en una pestaña nueva."
   },
-  "formIntro": {
-    "title": "O escríbeme",
-    "body": "Si prefieres contarme antes por escrito, llena esto y te respondo en menos de un día hábil."
+  "request": {
+    "eyebrow": "Opción 2",
+    "title": "Envía una solicitud de reunión",
+    "body": "¿Prefieres contarnos antes un poco de contexto? Llena este formulario. La reunión queda sujeta a confirmación: te respondemos por correo en menos de un día hábil para acordar el horario."
   },
   "form": {
-    "legend": "Tu negocio",
-    "name": "Nombre",
-    "email": "Correo",
-    "emailPlaceholder": "nombre@negocio.com",
-    "company": "Negocio",
-    "sector": "Giro",
-    "sectorPlaceholder": "Comida, belleza, educación, comercio, servicios…",
-    "branches": "Número de sucursales",
-    "city": "Ciudad",
+    "legend": "Sobre ti y tu empresa",
+    "name": "Nombre completo",
+    "email": "Correo de trabajo",
+    "emailPlaceholder": "nombre@empresa.com",
+    "company": "Empresa",
+    "position": "Puesto",
     "country": "País",
-    "intent": "¿Qué te interesa?",
-    "intentHint": "Elige la más cercana. Si llegaste desde un botón, ya viene marcada.",
-    "planSelected": "Plan que te interesa: {plan}.",
-    "serviceSelected": "Servicio que te interesa: {service}.",
-    "intentOptions": {
-      "diagnostico": "Diagnóstico de Negocio",
-      "expansion": "Estudio de Expansión o franquicia",
-      "mercado": "Estudio de Mercado",
-      "asesor": "Soy contador o consultor: la plataforma",
-      "prueba": "Los 3 meses gratis del plan Profesional",
-      "otro": "Otra cosa: una sesión, acompañamiento…",
-      "internacional": "Entrar a México (empresa extranjera)"
+    "industry": "Industria",
+    "industryPlaceholder": "Manufactura, distribución, servicios…",
+    "challenge": "Principal reto del negocio",
+    "challengeHint": "Con una o dos frases basta.",
+    "area": "Servicio de interés",
+    "areaPlaceholder": "Elige un área",
+    "areaOptions": {
+      "financiera": "Transformación Financiera y Asesoría",
+      "operativa": "Transformación Empresarial y Operativa",
+      "datos": "Datos, Analítica e Inteligencia de Negocios",
+      "tecnologia": "Tecnología y Transformación Digital",
+      "alianza": "Alianza estratégica",
+      "evaluacion": "Evaluación empresarial",
+      "plataforma": "Plataforma Forcelis para contadores",
+      "otra": "Todavía no lo sé"
     },
-    "message": "¿Qué quieres lograr?",
-    "messageHint": "Con una o dos frases basta.",
-    "consent": "He leído el Aviso de Privacidad y autorizo a Forcelis a usar estos datos para responderme.",
+    "preferred": "Fecha u horario preferido",
+    "preferredHint": "Opcional. Por ejemplo: martes o miércoles por la mañana, hora de la Ciudad de México.",
+    "message": "Información adicional",
+    "optional": "Opcional",
+    "consent": "He leído el Aviso de Privacidad y autorizo a Forcelis a usar estos datos para responder a mi solicitud.",
     "consentLink": "Aviso de Privacidad",
-    "submit": "Enviar",
+    "submit": "Enviar solicitud",
     "submitting": "Enviando…",
-    "successTitle": "Mensaje enviado.",
-    "successBody": "Gracias. Te respondo al correo que me dejaste.",
-    "errorTitle": "No se pudo enviar el mensaje.",
+    "confirmNote": "Esto todavía no agenda la reunión: te confirmamos el horario por correo.",
+    "planSelected": "Plan que te interesa: {plan}.",
+    "successTitle": "Solicitud enviada.",
+    "successBody": "Gracias. Te respondemos al correo que nos dejaste para confirmar el horario.",
+    "errorTitle": "No se pudo enviar la solicitud.",
     "errorBody": "Algo falló en el camino. Vuelve a intentarlo en unos minutos o agenda directo en el calendario.",
     "unconfiguredTitle": "El formulario todavía no está conectado.",
     "unconfiguredBody": "Este sitio no tiene configurado un servicio de formularios, así que nada se entregaría. Mientras tanto, agenda directo en el calendario.",
     "errors": {
       "required": "Este campo es obligatorio.",
-      "intent": "Elige qué te interesa.",
-      "email": "Escribe un correo válido — por ejemplo, nombre@negocio.com",
+      "area": "Elige el servicio que te interesa.",
+      "email": "Escribe un correo válido — por ejemplo, nombre@empresa.com",
       "emailTypo": "¿Quisiste decir {suggestion}?",
       "emailTypoAction": "Usarlo",
       "minLength": "Escribe un poco más — al menos {min} caracteres.",
       "consent": "Acepta el Aviso de Privacidad para continuar.",
       "summaryOne": "Hay un campo por revisar.",
       "summaryMany": "Hay {n} campos por revisar.",
-      "tooFast": "Un momento: vuelve a pulsar Enviar en un par de segundos.",
-      "branches": "Escribe un número de 0 o más."
+      "tooFast": "Un momento: vuelve a pulsar Enviar en un par de segundos."
     }
   },
   "next": {
     "title": "Qué sigue",
     "steps": [
-      { "title": "Lo leo yo", "body": "No hay asistente ni regla de ruteo. Lo leo yo y te contesto yo." },
-      { "title": "20 minutos", "body": "Una llamada corta para entender tu negocio y lo que quieres lograr." },
-      { "title": "Una respuesta honesta", "body": "Te digo qué servicio tiene sentido, o que ninguno lo tiene." }
+      { "title": "Revisamos tu solicitud", "body": "La leemos nosotros y te respondemos en menos de un día hábil." },
+      { "title": "Consulta", "body": "Una conversación para entender la empresa y el reto." },
+      { "title": "Evaluación y propuesta", "body": "Si tiene sentido, una evaluación empresarial y una propuesta con alcance, entregables y honorarios." }
     ]
   },
   "assurance": {
     "title": "Antes de escribir",
     "items": [
-      { "title": "Sin credenciales", "body": "Nunca pido tu e.firma ni contraseñas del SAT o del banco." },
-      { "title": "Sin costo", "body": "La primera llamada no se cobra y no te compromete a nada." },
-      { "title": "Confidencial", "body": "Lo que me cuentes se queda entre nosotros, haya proyecto o no." }
+      { "title": "Sin compromiso", "body": "La primera consulta no te compromete a nada." },
+      { "title": "Confidencial", "body": "Lo que nos cuentes se queda entre nosotros, haya proyecto o no." },
+      { "title": "Sin credenciales", "body": "Nunca pedimos contraseñas ni accesos a tus sistemas por este formulario." }
     ]
-  }
+  },
+  "linkedin": "Forcelis Group en LinkedIn"
 }

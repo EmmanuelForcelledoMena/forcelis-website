@@ -1,12 +1,12 @@
 {
-  "updated": "Última actualización: noviembre de 2026",
+  "updated": "Última actualización: diciembre de 2026",
   "privacy": {
     "meta": {
       "title": "Aviso de Privacidad — Forcelis",
-      "description": "Cómo trata Forcelis los datos personales que recibe por este sitio, por la consultoría y por la plataforma para asesores."
+      "description": "Cómo trata Forcelis los datos personales que recibe por este sitio, por sus servicios y por la plataforma para contadores."
     },
     "title": "Aviso de Privacidad",
-    "intro": "Este aviso explica qué datos recibe Forcelis por este sitio web, para qué los usa y qué puedes hacer al respecto. La información de un proyecto de consultoría o de una cuenta de la plataforma se rige además por el contrato o los términos firmados para ese servicio.",
+    "intro": "Este aviso explica qué datos recibe Forcelis por este sitio web, para qué los usa y qué puedes hacer al respecto. La información de un proyecto, de una alianza estratégica o de una cuenta de la plataforma se rige además por el contrato o los términos firmados para ese servicio.",
     "sections": [
       {
         "title": "Quién es el responsable",
@@ -17,20 +17,20 @@
       {
         "title": "Qué se recaba en este sitio",
         "body": [
-          "Solo lo que escribes en el formulario de contacto: nombre, correo, nombre del negocio o de la empresa, giro o industria, número de sucursales, ciudad o país, el servicio que te interesa y tu mensaje. Si agendas una llamada, el calendario externo recibe los datos que tú captures ahí.",
+          "Solo lo que escribes en el formulario de contacto: nombre, correo de trabajo, empresa, puesto, país, industria, el principal reto del negocio, el servicio que te interesa, tu horario preferido para la reunión y la información adicional que quieras darnos. Si agendas en nuestro calendario, Google Calendar recibe los datos que tú captures ahí.",
           "El sitio no pide —y nunca debe usarse para enviar— tu e.firma, contraseñas del SAT o del banco, números de tarjeta o de cuenta, ni números de identificación oficial."
         ]
       },
       {
         "title": "Para qué se usa",
         "body": [
-          "Para responder tu solicitud, entender si Forcelis puede ayudarte y, si la pides, prepararte una propuesta. No se usa para nada más y no se vende ni se renta."
+          "Para responder tu solicitud, acordar la reunión, entender si Forcelis puede ayudarte y, si la pides, prepararte una propuesta. No se usa para nada más y no se vende ni se renta."
         ]
       },
       {
-        "title": "Datos de un proyecto o de la plataforma",
+        "title": "Datos de un proyecto, de una alianza o de la plataforma",
         "body": [
-          "En un proyecto de consultoría trabajamos con las facturas electrónicas (CFDI) y la información que nos entregas, solo para el análisis contratado. En la plataforma para asesores, cada empresa está aislada de las demás.",
+          "En un proyecto trabajamos con la información que nos entregas solo para el trabajo contratado. En la evaluación de una posible alianza estratégica, la información se trata como confidencial y se usa solo para esa evaluación. En la plataforma para contadores, cada empresa está aislada de las demás.",
           "Los datos de una empresa solo se usan en el benchmark anónimo si esa empresa lo autoriza por escrito. Esto aplica también a quienes usan la oferta de lanzamiento de la plataforma: la autorización para el benchmark se firma cliente por cliente, y sin ella ningún dato entra."
         ]
       },
@@ -72,21 +72,21 @@
   "terms": {
     "meta": {
       "title": "Términos de Servicio — Forcelis",
-      "description": "Términos que rigen el uso del sitio web de Forcelis, sus servicios de consultoría y la oferta de lanzamiento de la plataforma."
+      "description": "Términos que rigen el uso del sitio web de Forcelis, sus servicios, las alianzas estratégicas y la oferta de lanzamiento de la plataforma."
     },
     "title": "Términos de Servicio",
-    "intro": "Estos términos rigen el uso de este sitio web. Cada proyecto de consultoría y cada cuenta de la plataforma se rigen además por el contrato o los términos que se firman para ese servicio.",
+    "intro": "Estos términos rigen el uso de este sitio web. Cada proyecto, cada alianza estratégica y cada cuenta de la plataforma se rigen además por el contrato o los términos que se firman para ese servicio.",
     "sections": [
       {
         "title": "Propósito de este sitio",
         "body": [
-          "Este sitio describe los servicios de consultoría de Forcelis y su plataforma de análisis para asesores. Es informativo. Nada de lo aquí publicado constituye asesoría profesional sobre la cual debas actuar sin una conversación acerca de tu situación específica."
+          "Este sitio describe los servicios de transformación empresarial de Forcelis, sus alianzas estratégicas y su plataforma de análisis para contadores. Es informativo. Nada de lo aquí publicado constituye una oferta vinculante ni asesoría profesional sobre la cual debas actuar sin una conversación acerca de tu situación específica."
         ]
       },
       {
         "title": "Precios",
         "body": [
-          "Los precios publicados están en pesos mexicanos más IVA, salvo los de la línea internacional, que están en dólares estadounidenses. El alcance, el precio final y los plazos de cada servicio se confirman por escrito antes de empezar. Los servicios marcados como «Cotización» no tienen precio publicado."
+          "Los servicios de transformación empresarial no tienen precio publicado: el alcance, los honorarios y los plazos de cada proyecto o servicio administrado se confirman por escrito antes de empezar. Los únicos precios publicados son los de la plataforma para contadores, en pesos mexicanos más IVA."
         ]
       },
       {
@@ -98,6 +98,14 @@
         ]
       },
       {
+        "title": "Alianzas estratégicas con participación accionaria",
+        "body": [
+          "Lo que este sitio dice sobre alianzas estratégicas es informativo. No es una oferta de valores, una invitación a invertir ni asesoría de inversión, y Forcelis no es un fondo de inversión ni un banco de inversión.",
+          "Cada alianza se evalúa de forma individual y está sujeta a due diligence, valuación, documentación legal, revisión fiscal y aprobación de los accionistas. Ninguna empresa está obligada a ceder participación para contratar los servicios de Forcelis, y ninguna alianza está garantizada.",
+          "La participación accionaria no garantiza ingresos ni plusvalía; puede diluirse, tener restricciones, ser poco líquida o perder valor, y los dividendos y los ingresos por una eventual venta no están garantizados. Cada parte debe obtener su propia asesoría legal y fiscal."
+        ]
+      },
+      {
         "title": "Cifras ilustrativas",
         "body": [
           "Todo tablero, calificación y métrica que aparece en este sitio es ilustrativo y está etiquetado como tal. Las cifras no describen a ninguna empresa real y no deben usarse como referencia para ninguna decisión."
@@ -106,8 +114,8 @@
       {
         "title": "Alcance de lo que hace Forcelis",
         "body": [
-          "Forcelis presta servicios de análisis y consultoría, y ofrece una plataforma de análisis para asesores. No hace contabilidad, no presenta declaraciones, no emite opiniones fiscales y no sustituye el juicio de un contador público.",
-          "En los proyectos de franquicia, el contrato y la circular de oferta de franquicia los elabora un abogado aliado, cuyos honorarios se contratan aparte. Forcelis no presta asesoría legal."
+          "Forcelis presta servicios de transformación empresarial, consultoría y tecnología, y ofrece una plataforma de análisis para contadores. No lleva contabilidad, no presenta declaraciones, no emite opiniones fiscales y no sustituye el juicio de un contador público.",
+          "Forcelis no presta asesoría legal ni fiscal. Cuando un proyecto la requiere, la presta un despacho externo cuyos honorarios se contratan aparte."
         ]
       },
       {

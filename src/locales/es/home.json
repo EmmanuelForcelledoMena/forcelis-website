@@ -1,105 +1,81 @@
 {
   "meta": {
-    "title": "Forcelis — Crecimiento y franquicias para pequeños negocios mexicanos",
-    "description": "¿Tu negocio está listo para crecer o franquiciarse? Analizamos su rentabilidad real con tus facturas, estudiamos dónde conviene abrir y te acompañamos a crecer."
+    "title": "Forcelis Group | Transformación Empresarial y Digital",
+    "description": "Forcelis ayuda a las empresas a fortalecer sus finanzas, optimizar sus operaciones y acelerar su transformación digital mediante consultoría y soluciones integradas."
   },
   "hero": {
-    "eyebrow": "Crecimiento y franquicias para pequeños negocios mexicanos",
-    "titleLead": "¿Tu negocio está listo para crecer o franquiciarse?",
-    "titleAccent": "Te lo decimos con tus propios números.",
-    "subtitle": "Analizamos la rentabilidad real de tu negocio a partir de tus facturas, estudiamos dónde conviene abrir y te acompañamos a crecer: con sucursales propias o como franquicia.",
-    "primary": "Agenda una llamada de 20 minutos",
-    "secondary": "Conoce nuestros servicios"
+    "eyebrow": "Socios en Transformación Empresarial y Alianzas Estratégicas",
+    "title": "Transformamos empresas.",
+    "titleAccent": "Construimos valor a largo plazo.",
+    "subtitle": "Ayudamos a las empresas a fortalecer sus finanzas, optimizar sus operaciones y acelerar su transformación digital mediante capacidades financieras, operativas, analíticas y tecnológicas integradas.",
+    "primary": "Agenda una consulta",
+    "secondary": "Conoce nuestros servicios",
+    "phrase": "De los retos del negocio a una transformación medible."
   },
-  "preview": {
-    "title": "Así se ve un reporte",
-    "chart": "Ventas facturadas por mes",
-    "chartAlt": "Gráfica de línea con las ventas facturadas de doce meses, con tendencia al alza en el segundo semestre. Datos ilustrativos.",
-    "marginTitle": "Margen real por producto",
-    "rows": [
-      { "label": "Producto A", "value": 41 },
-      { "label": "Producto B", "value": 27 },
-      { "label": "Producto C", "value": 9 }
-    ],
-    "action": "Acción: revisar el precio del producto C, que vende mucho y deja poco."
-  },
-  "audience": {
-    "label": "Para quién es",
-    "body": "Para dueños de pequeños negocios que quieren ganar más y saber exactamente cuánto les deja cada producto, cliente y sucursal. Y para quienes ya tienen un negocio que funciona y se preguntan si pueden abrir otra sucursal o venderlo como franquicia.",
-    "items": ["Comida", "Belleza", "Educación", "Comercio", "Servicios"]
-  },
-  "problem": {
-    "eyebrow": "El problema",
-    "title": "Crecer a ciegas es la forma más rápida de poner en riesgo lo que ya funciona.",
-    "body": "Abrir una segunda sucursal o vender franquicias sin números claros arriesga el negocio que ya tienes. Muchos negocios crecen a ciegas: no saben cuánto deja realmente cada unidad, si el modelo funciona sin el dueño presente, ni en qué ciudad tiene sentido abrir."
-  },
-  "start": {
-    "eyebrow": "Dos formas de empezar",
-    "title": "Elige según lo que quieres resolver hoy.",
-    "from": "Desde",
-    "currency": "MXN",
-    "tax": "más IVA",
+  "challenges": {
+    "eyebrow": "Retos del negocio",
+    "title": "Tu empresa necesita soluciones que funcionen juntas.",
     "items": [
-      {
-        "id": "diagnostico",
-        "name": "Diagnóstico de Negocio",
-        "body": "Para ordenar tus números y ganar más.",
-        "cta": "Ver el Diagnóstico"
-      },
-      {
-        "id": "expansion",
-        "name": "Estudio de Expansión",
-        "body": "Para saber si puedes abrir otra sucursal o franquiciar, y dónde.",
-        "cta": "Ver el Estudio de Expansión"
-      }
-    ]
-  },
-  "how": {
-    "eyebrow": "Cómo trabajamos",
-    "title": "Tres pasos, en orden.",
-    "steps": [
-      {
-        "title": "Diagnóstico",
-        "body": "Analizamos tus facturas de 12 a 24 meses y, si quieres crecer, el mercado de las ciudades donde te interesa abrir."
-      },
-      {
-        "title": "Plan",
-        "body": "Te decimos qué arreglar, si eres franquiciable y cómo crecer: sucursal propia o franquicia. Si el negocio está listo, armamos el modelo de franquicia junto con un abogado aliado."
-      },
-      {
-        "title": "Acompañamiento",
-        "body": "Seguimos tus números cada mes para que cada nueva sucursal o franquicia sea tan rentable como la primera."
-      }
+      "El desempeño financiero va a la baja.",
+      "El flujo de efectivo y la rentabilidad son difíciles de controlar.",
+      "Las decisiones se toman sin información confiable.",
+      "Los procesos son ineficientes o demasiado manuales.",
+      "Los sistemas de la empresa no se comunican.",
+      "La tecnología frena la operación.",
+      "La empresa quiere crecer, pero le faltan las capacidades necesarias."
     ],
-    "cta": "Ver todos los servicios"
+    "closing": "Forcelis reúne la experiencia financiera, operativa y tecnológica que hace falta para resolver estos retos."
+  },
+  "services": {
+    "eyebrow": "Nuestros servicios",
+    "title": "Capacidades integradas. Un solo socio de transformación.",
+    "intro": "Cuatro áreas de experiencia, planeadas y ejecutadas juntas.",
+    "examples": "Ejemplos",
+    "addresses": "Resuelve",
+    "learnMore": "Ver más",
+    "all": "Ver todos los servicios"
   },
   "why": {
     "eyebrow": "Por qué Forcelis",
-    "title": "Tres cosas que no cambian.",
-    "items": [
-      {
-        "title": "Números reales, no estimaciones",
-        "body": "Trabajamos con tus facturas electrónicas (CFDI), no con lo que «más o menos» vende el negocio. Nunca pedimos tu e.firma ni contraseñas."
-      },
-      {
-        "title": "Dónde abrir, con datos",
-        "body": "Estudiamos cada ciudad candidata con información oficial del INEGI: competencia, población y actividad económica."
-      },
-      {
-        "title": "Honestidad",
-        "body": "Si tu negocio todavía no está listo para crecer, te lo decimos y te explicamos qué arreglar primero."
-      }
-    ]
+    "title": "Más que asesoría. Un socio en la ejecución.",
+    "cta": "Nuestro enfoque"
   },
-  "advisors": {
-    "eyebrow": "Para contadores y consultores",
-    "title": "¿Eres contador o consultor? Usa la misma herramienta con la que trabajamos.",
-    "offer": "{months} meses gratis del plan {plan}.",
-    "cta": "Conoce Forcelis para asesores"
+  "cycle": {
+    "cta": "Cómo funciona el ciclo"
+  },
+  "partnership": {
+    "eyebrow": "Alianzas estratégicas",
+    "title": "Construimos valor a largo plazo.",
+    "body": [
+      "En determinados proyectos, Forcelis puede establecer alianzas estratégicas con empresas que cuentan con potencial de crecimiento.",
+      "Estas alianzas pueden combinar servicios profesionales, capacidades de transformación y participación accionaria negociada, alineando nuestra contribución con el desarrollo de la empresa a largo plazo."
+    ],
+    "note": "Cada oportunidad se evalúa de forma individual y está sujeta a due diligence, valuación, acuerdos legales y aprobación de los accionistas. No todas las empresas califican, y la participación accionaria nunca es un requisito para trabajar con nosotros.",
+    "cta": "Explora una alianza estratégica",
+    "more": "Cómo funcionan las alianzas"
+  },
+  "industries": {
+    "eyebrow": "Industrias",
+    "title": "Para empresas establecidas con retos complejos.",
+    "items": [
+      "Manufactura",
+      "Distribución y mayoreo",
+      "Servicios empresariales",
+      "Empresas basadas en tecnología",
+      "Otras empresas establecidas con necesidades complejas de transformación"
+    ],
+    "note": "Nos enfocamos en empresas establecidas, pymes y empresas medianas, no en una sola industria."
+  },
+  "about": {
+    "eyebrow": "Sobre Forcelis",
+    "title": "Una forma distinta de transformar empresas.",
+    "body": "Creemos que una transformación de verdad requiere más que recomendaciones: requiere ejecución, responsabilidad y una visión de largo plazo.",
+    "cta": "Conoce Forcelis"
   },
   "closing": {
-    "title": "Descubre si tu negocio está listo para crecer.",
-    "body": "Una llamada de 20 minutos, sin costo, para entender tu negocio y decirte si un diagnóstico tiene sentido para ti.",
-    "primary": "Agenda una llamada"
+    "title": "Identifiquemos tu próxima oportunidad de crecimiento.",
+    "body": "Ya sea que tu empresa necesite mejorar sus finanzas, transformar su operación, contar con mejor inteligencia de negocios o modernizar su tecnología, Forcelis te ayuda a definir los siguientes pasos.",
+    "primary": "Agenda una consulta",
+    "secondary": "Solicita una evaluación empresarial"
   }
 }

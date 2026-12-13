@@ -1,54 +1,60 @@
 {
   "meta": {
-    "title": "About — Emmanuel Forcelledo, founder of Forcelis",
-    "description": "A Mexican economist (UNAM) who has worked in finance, planning, supply chain and data in Mexico, Canada and Japan, helping foreign companies decide where and how to enter Mexico."
+    "title": "About — A Different Approach to Business Transformation | Forcelis Group",
+    "description": "Forcelis Group helps businesses strengthen their performance and unlock growth by bringing together financial expertise, operational improvement, business intelligence and technology."
   },
   "hero": {
-    "eyebrow": "About",
-    "title": "Hi, I'm Emmanuel Forcelledo.",
-    "subtitle": "I help foreign companies make the call on Mexico before they invest: which market, which region, and how to enter."
+    "eyebrow": "About Forcelis",
+    "title": "A Different Approach to Business Transformation.",
+    "subtitle": "Meaningful transformation requires more than recommendations. It requires execution, accountability and long-term thinking."
   },
-  "bio": {
-    "title": "Where this comes from",
+  "company": {
+    "title": "Who we are",
     "paragraphs": [
-      "I'm a Mexican economist (UNAM) who has worked in finance, planning, supply chain and data in Mexico, Canada and Japan.",
-      "My research focused on why some Mexican regions grow and others don't. Forcelis helps foreign companies make that same call before they invest in Mexico."
+      "Forcelis Group was founded in Estonia in 2024 with a focus on helping businesses strengthen their performance and unlock growth.",
+      "Our approach brings together financial expertise, operational improvement, business intelligence and technology to address business challenges in an integrated way.",
+      "We believe meaningful transformation requires more than recommendations. It requires execution, accountability and long-term thinking."
+    ]
+  },
+  "capabilities": {
+    "title": "What we bring together",
+    "items": ["Financial expertise", "Operational improvement", "Business intelligence", "Technology"]
+  },
+  "founder": {
+    "eyebrow": "Founder",
+    "name": "Emmanuel Forcelledo",
+    "paragraphs": [
+      "Economist (UNAM) with experience in finance, financial planning, supply chain and data in Mexico, Canada and Japan.",
+      "His research focused on why some regions grow and others don't — the same question Forcelis applies to every business it works with."
     ],
     "languagesLabel": "Languages",
     "languages": "English, Spanish, Portuguese, Italian and Japanese.",
-    "photoAlt": "Emmanuel Forcelledo, founder of Forcelis"
+    "photoAlt": "Emmanuel Forcelledo, founder of Forcelis",
+    "linkedin": "LinkedIn profile"
   },
   "principles": {
-    "eyebrow": "How I work",
-    "title": "Three rules that don't bend.",
+    "eyebrow": "How we work",
+    "title": "Three principles that don't bend.",
     "items": [
       {
-        "title": "I never invent a number",
-        "body": "If something can't be measured with the data available, I say so. A figure that looks reasonable but isn't measured is worse than none, because you'll make a decision with it."
+        "title": "No invented numbers",
+        "body": "If something can't be measured with the information available, we say so."
       },
       {
         "title": "Every finding comes with an action",
-        "body": "An observation that doesn't change a decision isn't a deliverable. Each finding comes with what to do about it."
+        "body": "Each finding comes with what to do about it, who does it and by when."
       },
       {
-        "title": "If Mexico isn't the right move, I tell you",
-        "body": "A study can conclude that the timing, the region or the channel is wrong. That answer is worth more than an optimistic one."
+        "title": "Honest about fit",
+        "body": "If an engagement or a partnership isn't the right move for your business, we tell you."
       }
     ]
   },
-  "notUs": {
-    "title": "What Forcelis doesn't do",
-    "items": [
-      "No legal, tax or immigration advice. When a project needs it, we work with local partners.",
-      "No national averages dressed up as a recommendation: every conclusion is regional.",
-      "No invented market sizes: every figure is sourced and dated."
-    ]
-  },
-  "linkedin": "View my LinkedIn profile",
+  "linkedinCompany": "Follow Forcelis Group on LinkedIn",
   "closing": {
-    "title": "Thinking about Mexico?",
-    "body": "Let's talk for 20 minutes about what you're evaluating, and I'll tell you honestly whether a study makes sense.",
-    "primary": "Book a call",
-    "secondary": "See the services"
+    "title": "Let's talk about your business.",
+    "body": "Book a consultation to discuss the challenge you're facing and whether Forcelis is the right partner.",
+    "primary": "Book a Consultation",
+    "secondary": "Explore Our Services"
   }
 }
