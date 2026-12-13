@@ -18,7 +18,8 @@
         "title": "What this site collects",
         "body": [
           "Only what you type into the contact form: name, business email, company, position, country, industry, your main business challenge, the service you're interested in, your preferred meeting time and any additional information you choose to share. If you book through our calendar, Google Calendar receives the details you enter there.",
-          "The site does not ask for — and should never be used to send — tax portal credentials, bank passwords, card or account numbers, or official identification numbers."
+          "The site does not ask for — and should never be used to send — tax portal credentials, bank passwords, card or account numbers, or official identification numbers.",
+          "On the platform for accountants (available in Spanish), bulk download of invoices from Mexico's tax authority (SAT) is optional: if you use it, the company's e.firma (advanced electronic signature) is requested in the same operation, used only to communicate with the SAT for that download, and not stored anywhere. The SAT portal password (CIEC) is never requested."
         ]
       },
       {

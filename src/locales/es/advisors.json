@@ -106,11 +106,11 @@
     "items": [
       {
         "q": "¿Necesitan mis credenciales del SAT?",
-        "a": "No. Subes los XML que ya descargas cada mes. No existe un campo para la e.firma ni para la contraseña del portal fiscal en ninguna parte del producto, y no va a existir."
+        "a": "No para empezar: puedes subir los XML que ya descargas cada mes. Si prefieres que Forcelis los descargue del SAT por ti, la descarga masiva te pide la e.firma de la empresa en ese momento: se usa solo para esa descarga y no se guarda en ninguna parte. La contraseña del portal del SAT (CIEC) nunca se pide."
       },
       {
         "q": "¿Mis clientes ven la marca Forcelis?",
-        "a": "Todavía no podemos confirmarlo: la entrega con la marca del asesor está en verificación. En la llamada de arranque te mostramos cómo salen hoy los entregables."
+        "a": "Desde el plan Profesional, no: el diagnóstico, el tablero y el reporte en Word salen con tu nombre, tu color y tu logotipo. Forcelis solo aparece en el pie, como la plataforma que lo genera."
       },
       {
         "q": "¿Forcelis le va a vender contabilidad a mis clientes?",

@@ -18,7 +18,8 @@
         "title": "Qué se recaba en este sitio",
         "body": [
           "Solo lo que escribes en el formulario de contacto: nombre, correo de trabajo, empresa, puesto, país, industria, el principal reto del negocio, el servicio que te interesa, tu horario preferido para la reunión y la información adicional que quieras darnos. Si agendas en nuestro calendario, Google Calendar recibe los datos que tú captures ahí.",
-          "El sitio no pide —y nunca debe usarse para enviar— tu e.firma, contraseñas del SAT o del banco, números de tarjeta o de cuenta, ni números de identificación oficial."
+          "El sitio no pide —y nunca debe usarse para enviar— tu e.firma, contraseñas del SAT o del banco, números de tarjeta o de cuenta, ni números de identificación oficial.",
+          "En la plataforma para contadores, la descarga masiva del SAT es opcional: si la usas, la e.firma de la empresa se pide en la misma operación, se usa solo para comunicarse con el SAT en esa descarga y no se almacena en ninguna parte. La contraseña del portal del SAT (CIEC) nunca se pide."
         ]
       },
       {

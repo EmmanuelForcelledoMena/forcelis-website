@@ -80,9 +80,10 @@ const filas: { label: string; valor: (id: Id) => string; muted?: boolean; fuerte
     label: p.compare.rows.brand,
     valor: (id) => {
       const marca = planPorId(id).marca_propia;
-      // La marca del asesor no está verificada en el producto: donde la
-      // configuración la marca como incluida se publica «Por confirmar».
-      return marca === null ? p.compare.agreed : marca ? p.compare.toConfirm : p.labels.no;
+      // La marca del asesor existe en el producto (`app/marca.py` y
+      // `tests/test_comercial_marca.py` de la plataforma, confirmado el 2026-12-13):
+      // nombre, color y logotipo del despacho en el tablero y en el reporte.
+      return marca === null ? p.compare.agreed : marca ? p.labels.yes : p.labels.no;
     },
   },
   { label: p.compare.rows.fairUse, valor: valorUso },

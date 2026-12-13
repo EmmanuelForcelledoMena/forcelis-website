@@ -2,7 +2,7 @@
 /**
  * Barra de navegación.
  *
- * El menú (`NAV_PAGES` en `routes.ts`) y UN botón: «Book a Consultation» /
+ * El menú (`navPages` en `routes.ts`) y UN botón: «Book a Consultation» /
  * «Agenda una consulta». El sitio pide una sola cosa; dos botones del mismo
  * peso no piden ninguna.
  *
@@ -16,7 +16,7 @@
  */
 import Wordmark from './Wordmark.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { NAV_PAGES, path, type Lang, type PageKey } from '../i18n/routes';
+import { navPages, path, type Lang, type PageKey } from '../i18n/routes';
 import { negocio } from '../config/negocio';
 import { agenda, esExterno } from '../config/enlaces';
 import { common } from '../i18n';
@@ -29,7 +29,7 @@ interface Props {
 const { lang, pageKey } = Astro.props;
 const c = common(lang);
 
-const items = NAV_PAGES.map((key) => ({
+const items = navPages(lang).map((key) => ({
   key,
   href: path(key, lang),
   label: c.nav[key as keyof typeof c.nav] as string,

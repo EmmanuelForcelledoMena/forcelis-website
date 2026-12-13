@@ -11,7 +11,7 @@ La transformación empresarial se publicó con tu autorización, con estas decis
 
 | Decisión | Cómo quedó |
 |---|---|
-| **Plataforma para contadores** | Publicada, fuera del menú y enlazada desde el pie en español, con su oferta de 3 meses gratis |
+| **Plataforma para contadores** | **Resuelto el 2026-12-13:** en el menú en español («Para contadores»), con su oferta de 3 meses gratis; en inglés no existe |
 | **Ofertas anteriores** (paquetes con precio para pequeños negocios y entrada a México en dólares) | Retiradas; sus URL redirigen a Servicios |
 | **«Fundada en Estonia en 2024»** | Publicada en Nosotros, como pedía el encargo. Confirma que el año es correcto |
 
@@ -22,7 +22,6 @@ La transformación empresarial se publicó con tu autorización, con estas decis
 | **Foto del fundador** | Nosotros y About se muestran sin foto, solo con el texto | `src/assets/equipo/emmanuel.jpg` (retrato 4:5, unos 1200×1500). Aparece sola en las dos páginas |
 | **LinkedIn personal del fundador** | No se enlaza (la página de empresa sí: `url_linkedin_empresa`) | `url_linkedin` en `src/config/negocio.ts` |
 | **Correo de contacto del negocio** | No se publica ningún correo; el contacto es por el calendario y el formulario | Variable `PUBLIC_CONTACT_EMAIL` en GitHub (Settings → Secrets and variables → Actions → Variables) + descomentar su línea en `.github/workflows/deploy.yml`. Que sea de rol (`contacto@…`), no personal |
-| **Entregables con la marca del asesor** | Precios y Para asesores dicen «por confirmar» y la pregunta frecuente dice que está en verificación | Confirmar si el producto ya lo hace. Si sí: cambiar los textos «por confirmar» en `src/locales/es/pricing.json` y la respuesta en `src/locales/es/advisors.json` |
 | **Licencias de Futura y Gotham** | Se usan Jost y Montserrat, sus sustitutos libres; las pilas ya ponen Futura y Gotham primero | Si compras las licencias web: poner los `.woff2` en `public/fonts/` y declarar sus `@font-face` en `src/styles/global.css`. Para que el logotipo use Futura, apuntar `FUENTE_LOGO` en `scripts/build-brand.mjs` a su archivo y correr `npm run build:brand` |
 | **Enlace de agenda** | Ya está puesto (Google Calendar) | `url_agenda` en `src/config/negocio.ts`, por si cambia |
 | **Fotos de cabecera** (opcional) | Las cabeceras oscuras llevan el símbolo de la marca; las claras, la franja del patrón | `src/assets/heroes/<pagina>.jpg` (ver su README). Solo fotos propias o con licencia, nunca datos inventados |

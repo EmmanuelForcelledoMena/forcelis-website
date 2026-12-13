@@ -45,8 +45,8 @@
       },
       {
         "label": "Segura",
-        "title": "Sin credenciales del portal fiscal ni del banco.",
-        "body": "No existe un campo para la e.firma ni para la contraseña del portal fiscal en ninguna parte del producto, y no va a existir. La ingesta es por archivos que el propio cliente descarga de sus sistemas. Una credencial que nunca tienes es una credencial que no puedes perder."
+        "title": "Tu e.firma se usa y no se guarda.",
+        "body": "La forma normal de cargar información son los archivos que el propio cliente descarga de sus sistemas. Si eliges la descarga masiva del SAT, la e.firma se pide en la misma operación, se usa solo para esa descarga y no se guarda: ni en la base de datos, ni en archivos, ni en la bitácora. La contraseña del portal del SAT (CIEC) y las claves del banco nunca se piden."
       },
       {
         "label": "Honesta",

@@ -96,7 +96,7 @@
   "card": {
     "perMonth": "al mes",
     "tax": "Más IVA",
-    "ownBrand": "Entregables con tu marca (por confirmar)",
+    "ownBrand": "Entregables con tu marca",
     "noBrand": "Para tu propia empresa, sin marca de asesor",
     "extra": "Empresas adicionales: {price} al mes cada una",
     "extraNoPrice": "Admite empresas adicionales",

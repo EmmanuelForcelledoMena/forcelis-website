@@ -7,9 +7,10 @@
  * audiencia internacional, español adaptado al mercado mexicano— y cada una es
  * la traducción de la otra: entre ellas se anuncia `hreflang`.
  *
- * Aparte, solo en español, sigue publicada la plataforma de análisis para
- * contadores (`/es/para-asesores/`, `/es/precios/`, `/es/plataforma/`). No está
- * en el menú; se llega desde el pie.
+ * Aparte, solo en español, la plataforma de análisis para contadores
+ * (`/es/para-asesores/`, `/es/precios/`, `/es/plataforma/`). Desde el
+ * 2026-12-13 está en el menú en español («Para contadores»); en inglés no
+ * existe y no se anuncia.
  *
  * El mapa de slugs es PARCIAL: `path()` falla en la build si se le pide una
  * página que no existe en ese idioma.
@@ -86,10 +87,19 @@ export function otherLangs(lang: Lang): Lang[] {
 }
 
 /**
- * Menú principal, igual en los dos idiomas. El botón «Book a Consultation» /
- * «Agenda una consulta» no está aquí: lo pinta `Nav.astro` siempre.
+ * Menú principal. El botón «Book a Consultation» / «Agenda una consulta» no está
+ * aquí: lo pinta `Nav.astro` siempre. En español lleva además la plataforma para
+ * contadores, que solo existe en español (decisión del dueño, 2026-12-13).
  */
-export const NAV_PAGES: PageKey[] = ['home', 'services', 'approach', 'partnerships', 'about', 'contact'];
+export const NAV_PAGES_BY_LANG: Record<Lang, PageKey[]> = {
+  en: ['home', 'services', 'approach', 'partnerships', 'about', 'contact'],
+  es: ['home', 'services', 'advisors', 'approach', 'partnerships', 'about', 'contact'],
+};
+
+/** El menú de un idioma. Solo incluye páginas que existen en ese idioma. */
+export function navPages(lang: Lang): PageKey[] {
+  return NAV_PAGES_BY_LANG[lang].filter((key) => hasPage(key, lang));
+}
 
 /** Páginas de la plataforma para contadores (estilo oscuro, solo español). */
 export const ADVISOR_PAGES: PageKey[] = ['advisors', 'pricing', 'platform'];
