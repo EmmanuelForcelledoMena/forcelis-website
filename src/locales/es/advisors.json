@@ -44,7 +44,7 @@
     "title": "Todo esto está construido y funcionando hoy.",
     "intro": "No es una hoja de ruta. Son las capacidades que están en el producto ahora mismo.",
     "items": [
-      "Ingesta de CFDI: emitidos, recibidos, complementos de pago, nómina y retenciones",
+      "Ingesta de CFDI: emitidos, recibidos, complementos de pago y retenciones (la nómina no se carga, por privacidad)",
       "Catálogo gerencial: el mismo artículo es el mismo artículo entre proveedores y periodos",
       "Motor de dispersión de precios",
       "Motor de concentración y fuga de clientes",
@@ -54,10 +54,12 @@
       "Cobranza real, medida desde los complementos de pago",
       "Estado de resultados gerencial, comparable periodo contra periodo",
       "Tableros interactivos con filtros y detalle",
-      "Entregables en Word, HTML y Excel",
+      "Entregables en Word, HTML y Excel, con el resumen que escribes tú",
+      "Borrador del mes hasta el impuesto a pagar: IVA y, en personas físicas, ISR RESICO",
+      "DIOT lista para la carga masiva del SAT",
       "Multi-empresa en una sola cuenta",
       "Cuentas con segundo factor de autenticación",
-      "Nunca credenciales del SAT ni del banco"
+      "Nunca guarda credenciales del SAT ni del banco"
     ],
     "platform": "Cómo funciona la plataforma por dentro"
   },
@@ -114,7 +116,7 @@
       },
       {
         "q": "¿Forcelis le va a vender contabilidad a mis clientes?",
-        "a": "No. Forcelis no hace contabilidad ni declaraciones. La relación con tu cliente es tuya."
+        "a": "No. Forcelis no le vende contabilidad ni declaraciones a tus clientes: la relación es tuya. La plataforma trabaja encima del sistema contable que ya usas, y el libro contable que incluye es opcional y es una herramienta para ti."
       },
       {
         "q": "¿Qué pasa con los datos de mis clientes?",
