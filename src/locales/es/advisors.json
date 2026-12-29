@@ -108,7 +108,7 @@
     "items": [
       {
         "q": "¿Necesitan mis credenciales del SAT?",
-        "a": "No para empezar: puedes subir los XML que ya descargas cada mes. Si prefieres que Forcelis los descargue del SAT por ti, la descarga masiva te pide la e.firma de la empresa en ese momento: se usa solo para esa descarga y no se guarda en ninguna parte. La contraseña del portal del SAT (CIEC) nunca se pide."
+        "a": "No. Subes los XML que ya descargas cada mes. La descarga directa desde el SAT está en preparación y todavía no se ofrece. Cuando esté disponible será opcional: pedirá la e.firma de la empresa en ese momento, la usará solo para esa descarga y no la guardará en ninguna parte. La contraseña del portal del SAT (CIEC) nunca se pide."
       },
       {
         "q": "¿Mis clientes ven la marca Forcelis?",

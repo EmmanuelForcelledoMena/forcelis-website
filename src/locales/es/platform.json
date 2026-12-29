@@ -45,8 +45,8 @@
       },
       {
         "label": "Segura",
-        "title": "Tu e.firma se usa y no se guarda.",
-        "body": "La forma normal de cargar información son los archivos que el propio cliente descarga de sus sistemas. Si eliges la descarga masiva del SAT, la e.firma se pide en la misma operación, se usa solo para esa descarga y no se guarda: ni en la base de datos, ni en archivos, ni en la bitácora. La contraseña del portal del SAT (CIEC) y las claves del banco nunca se piden."
+        "title": "No se piden tu e.firma ni tus claves del banco.",
+        "body": "Hoy la información entra con los archivos que el propio cliente descarga de sus sistemas. La descarga directa desde el SAT está en preparación: todavía no está disponible. Cuando lo esté será opcional: la e.firma se pedirá en la misma operación, se usará solo para esa descarga y no se guardará, ni en la base de datos, ni en archivos, ni en la bitácora. La contraseña del portal del SAT (CIEC) y las claves del banco nunca se piden."
       },
       {
         "label": "Honesta",
