@@ -11,8 +11,9 @@
  *   límites      qué no es, junto a lo que viene
  *
  * REGLA: en «Qué puedes ver» y «Qué archivos lee» solo entra lo que ya existe
- * en el producto; lo que está en preparación va en «Lo que viene». Antes de
- * mover algo de lista, compruébalo en el repositorio de la plataforma.
+ * en el producto y se puede ofrecer; lo que todavía no, va en «Lo que viene»
+ * con la comprobación que le falta (`status`). Antes de mover algo de lista,
+ * compruébalo en el repositorio de la plataforma.
  */
 import Base from '../../layouts/Base.astro';
 import Section from '../Section.astro';
@@ -212,7 +213,7 @@ type Icono = 'financial' | 'managed' | 'advisory' | 'supply' | 'operational' | '
                   <h3 class="text-lg font-medium text-ink">{item.title}</h3>
                   <!-- La etiqueta va en cada entrada: quien llega desde un
                        buscador la lee junto al título. -->
-                  <Tag>{c.labels.inDevelopment}</Tag>
+                  <Tag>{item.status}</Tag>
                 </div>
                 <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>
               </li>

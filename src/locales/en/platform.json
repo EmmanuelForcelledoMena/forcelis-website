@@ -118,23 +118,27 @@
   },
   "roadmap": {
     "title": "What's next",
-    "intro": "Not offered yet. It's here so you know where the product is going, not so you count on it today.",
+    "intro": "Already built, but not offered yet: each feature opens once it passes the check it still needs.",
     "items": [
       {
         "title": "Direct download from the SAT",
-        "body": "Bring in e-invoices without downloading them one by one from the portal. It will be optional."
+        "status": "In testing",
+        "body": "Bring in e-invoices without downloading them one by one from the portal. It will open once we have checked it with real downloads. It will be optional."
       },
       {
         "title": "Connection to online accounting systems",
-        "body": "Bring in sales invoices from the system you already use, without exporting files."
+        "status": "In testing",
+        "body": "Bring in sales invoices from the system you already use, without exporting files. It will open, system by system, once we have checked it with real accounts."
       },
       {
         "title": "Ledger with proposed entries",
+        "status": "Under review",
         "body": "Draft journal entries from e-invoices, for the accountant to review and approve. It will be offered once a certified public accountant has reviewed it."
       },
       {
         "title": "Comparison with your sector",
-        "body": "Your indicators against public INEGI data and an anonymous benchmark, in groups of at least 3 companies and with signed authorization from each one."
+        "status": "Gathering companies",
+        "body": "Your indicators against an anonymous benchmark, in groups of at least 3 companies and with signed authorization from each one. It will switch on when there are enough companies similar to yours."
       }
     ]
   },

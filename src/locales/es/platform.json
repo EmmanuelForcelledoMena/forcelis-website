@@ -118,23 +118,27 @@
   },
   "roadmap": {
     "title": "Lo que viene",
-    "intro": "Todavía no se ofrece. Está aquí para que sepas hacia dónde va el producto, no para que cuentes con ello hoy.",
+    "intro": "Ya está construido, pero todavía no se ofrece: cada función se abre cuando pasa la comprobación que le falta.",
     "items": [
       {
         "title": "Descarga directa desde el SAT",
-        "body": "Traer los CFDI sin bajarlos uno por uno del portal. Será opcional."
+        "status": "En pruebas",
+        "body": "Traer los CFDI sin bajarlos uno por uno del portal. Se abrirá cuando la hayamos comprobado con descargas reales. Será opcional."
       },
       {
         "title": "Conexión con sistemas contables en línea",
-        "body": "Traer las facturas de venta desde el sistema que ya usas, sin exportar archivos."
+        "status": "En pruebas",
+        "body": "Traer las facturas de venta desde el sistema que ya usas, sin exportar archivos. Se abrirá, sistema por sistema, cuando la hayamos comprobado con cuentas reales."
       },
       {
         "title": "Libro contable con pólizas propuestas",
+        "status": "En revisión",
         "body": "Pólizas en borrador a partir de los CFDI, para que el contador las revise y apruebe. Se ofrecerá cuando lo haya revisado un contador público."
       },
       {
         "title": "Comparación contra tu sector",
-        "body": "Tus indicadores contra datos públicos del INEGI y contra un benchmark anónimo, en grupos de al menos 3 empresas y con la autorización firmada de cada una."
+        "status": "Reuniendo empresas",
+        "body": "Tus indicadores contra un benchmark anónimo, en grupos de al menos 3 empresas y con la autorización firmada de cada una. Se activará cuando haya suficientes empresas parecidas a la tuya."
       }
     ]
   },
