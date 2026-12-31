@@ -1,13 +1,13 @@
 {
   "brand": {
     "name": "Forcelis Group",
-    "tagline": "Business Transformation & Strategic Equity Partners"
+    "tagline": "Financial control platform and services"
   },
   "skipToContent": "Skip to main content",
   "nav": {
     "home": "Home",
     "services": "Services",
-    "approach": "Our Approach",
+    "approach": "How we work",
     "partnerships": "Strategic Partnerships",
     "about": "About",
     "contact": "Contact",
@@ -16,7 +16,7 @@
     "platform": "Platform",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
-    "cta": "Book a Consultation",
+    "cta": "Request access",
     "app": "Sign in",
     "mainLabel": "Main navigation"
   },
@@ -27,7 +27,7 @@
     "switchTo": "Ver esta página en español"
   },
   "footer": {
-    "blurb": "Business transformation partner: financial, operational, data and technology capabilities working together, and selective strategic equity partnerships.",
+    "blurb": "Financial control platform and services. We turn a company's e-invoices, payments and accounting into clear reports and better decisions.",
     "servicesHeading": "Services",
     "companyHeading": "Forcelis",
     "platformHeading": "Platform",
@@ -36,7 +36,7 @@
     "terms": "Terms of service",
     "linkedin": "LinkedIn",
     "copyright": "© 2026 Forcelis Group. All rights reserved.",
-    "disclaimer": "Forcelis provides business transformation, consulting and technology services. It is not an investment fund or an investment bank, does not offer securities and does not provide legal, tax or investment advice. Any equity participation is negotiated case by case and subject to due diligence, valuation, legal agreements and shareholder approval."
+    "disclaimer": "Forcelis offers a financial analysis platform and provides consulting and technology services. It does not do bookkeeping or file tax returns, and does not provide legal, tax or investment advice. It is not an investment fund or an investment bank and does not offer securities. Any equity participation is negotiated case by case and subject to due diligence, valuation, legal agreements and shareholder approval."
   },
   "labels": {
     "illustrative": "Illustrative data",

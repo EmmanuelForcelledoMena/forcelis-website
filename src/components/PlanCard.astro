@@ -95,7 +95,7 @@ if (cotizado) {
 
 <article
   class:list={[
-    'relative flex flex-col rounded-card border bg-panel p-7',
+    'relative flex flex-col rounded-card border bg-panel p-6',
     destacado ? 'border-2 border-brand' : 'border-line',
     className,
   ]}
@@ -103,16 +103,18 @@ if (cotizado) {
   <!-- La etiqueta va en la misma línea que el nombre: encima, empujaba el
        precio de esta tarjeta más abajo que el de sus vecinas. -->
   <div class="flex items-center justify-between gap-3">
-    <h3 class="text-sm font-medium tracking-[0.14em] text-ink uppercase">{nombre}</h3>
+    <h3 class="text-xl font-medium text-ink">{nombre}</h3>
     {
       destacado && (
-        <p class="rounded-md bg-brand px-2 py-0.5 text-[0.625rem] font-semibold tracking-[0.1em] text-white uppercase">
+        <p class="shrink-0 rounded-md bg-brand px-2 py-1 text-[0.6875rem] leading-none font-semibold text-white">
           {typeof destacado === 'string' ? destacado : labels.recommended}
         </p>
       )
     }
   </div>
-  <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{paraQuien}</p>
+  <!-- Dos líneas reservadas cuando van cuatro en fila: con una sola, el precio de
+       esa tarjeta quedaba más arriba que el de sus vecinas. -->
+  <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted xl:min-h-[3.05rem]">{paraQuien}</p>
 
   {
     mostrar && (

@@ -25,22 +25,26 @@ const noindex = isNoindex(pageKey);
 
 const site = Astro.site ?? new URL('https://forcelis-group.com');
 const canonical = new URL(path(pageKey, lang), site).href;
-const ogImage = new URL('/og-image.png', site).href;
+// Una por idioma: lleva escrita la frase de la marca. El `?v=` obliga a las
+// redes a pedirla de nuevo cuando cambia; la guardan durante semanas.
+const ogImage = new URL(lang === 'es' ? '/og-image.png?v=2' : '/og-image-en.png?v=2', site).href;
 
 // hreflang entre las versiones de una página que existe en los dos idiomas.
-// La plataforma para contadores solo existe en español y no lleva alternativas.
+// La página para contadores y los precios solo existen en español y no llevan
+// alternativas.
 const equivalente = isEquivalent(pageKey);
 const alternates: { hreflang: string; href: string }[] = equivalente
   ? LANGS.map((l) => ({ hreflang: LANG_META[l].hreflang, href: new URL(path(pageKey, l), site).href }))
   : [];
 
-// Datos estructurados: la organización y su servicio profesional. Solo lo que
+// Datos estructurados: la organización, la plataforma y los servicios. Solo lo que
 // es cierto y se puede comprobar en el propio sitio —nombre, URL, logotipo,
 // LinkedIn, descripción y tipos de servicio—; nada de direcciones, teléfonos,
 // valoraciones ni oficinas.
 const logoUrl = new URL('/brand/logo-horizontal.svg', site).href;
 const sameAs = negocio.url_linkedin_empresa ? [negocio.url_linkedin_empresa] : [];
-const servicios = t(lang, 'services').areas.map((a) => a.name);
+const servicios = t(lang, 'services').offers.map((o) => o.name);
+const producto = t(lang, 'platform');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -64,6 +68,18 @@ const jsonLd = {
       provider: { '@id': new URL('/#organization', site).href },
       serviceType: servicios,
       knowsLanguage: ['en', 'es', 'pt', 'it', 'ja'],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': new URL('/#platform', site).href,
+      name: 'Forcelis',
+      url: new URL(path('platform', lang), site).href,
+      description: producto.meta.description,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      inLanguage: 'es-MX',
+      areaServed: 'MX',
+      publisher: { '@id': new URL('/#organization', site).href },
     },
   ],
 };
@@ -105,7 +121,7 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Forcelis" />
+    <meta property="og:image:alt" content={`Forcelis — ${c.brand.tagline}`} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

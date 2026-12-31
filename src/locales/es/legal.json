@@ -3,7 +3,7 @@
   "privacy": {
     "meta": {
       "title": "Aviso de Privacidad — Forcelis",
-      "description": "Cómo trata Forcelis los datos personales que recibe por este sitio, por sus servicios y por la plataforma para contadores."
+      "description": "Cómo trata Forcelis los datos personales que recibe por este sitio, por sus servicios y por la plataforma de Forcelis."
     },
     "title": "Aviso de Privacidad",
     "intro": "Este aviso explica qué datos recibe Forcelis por este sitio web, para qué los usa y qué puedes hacer al respecto. La información de un proyecto, de una alianza estratégica o de una cuenta de la plataforma se rige además por el contrato o los términos firmados para ese servicio.",
@@ -19,7 +19,7 @@
         "body": [
           "Solo lo que escribes en el formulario de contacto: nombre, correo de trabajo, empresa, puesto, país, industria, el principal reto del negocio, el servicio que te interesa, tu horario preferido para la reunión y la información adicional que quieras darnos. Si agendas en nuestro calendario, Google Calendar recibe los datos que tú captures ahí.",
           "El sitio no pide —y nunca debe usarse para enviar— tu e.firma, contraseñas del SAT o del banco, números de tarjeta o de cuenta, ni números de identificación oficial.",
-          "En la plataforma para contadores, la descarga directa desde el SAT está en preparación y todavía no se ofrece. Cuando esté disponible será opcional: la e.firma de la empresa se pedirá en la misma operación, se usará solo para comunicarse con el SAT en esa descarga y no se almacenará en ninguna parte. La contraseña del portal del SAT (CIEC) nunca se pide."
+          "En la plataforma de Forcelis, la descarga directa desde el SAT está en preparación y todavía no se ofrece. Cuando esté disponible será opcional: la e.firma de la empresa se pedirá en la misma operación, se usará solo para comunicarse con el SAT en esa descarga y no se almacenará en ninguna parte. La contraseña del portal del SAT (CIEC) nunca se pide."
         ]
       },
       {
@@ -31,7 +31,7 @@
       {
         "title": "Datos de un proyecto, de una alianza o de la plataforma",
         "body": [
-          "En un proyecto trabajamos con la información que nos entregas solo para el trabajo contratado. En la evaluación de una posible alianza estratégica, la información se trata como confidencial y se usa solo para esa evaluación. En la plataforma para contadores, cada empresa está aislada de las demás.",
+          "En un proyecto trabajamos con la información que nos entregas solo para el trabajo contratado. En la evaluación de una posible alianza estratégica, la información se trata como confidencial y se usa solo para esa evaluación. En la plataforma de Forcelis, cada empresa está aislada de las demás.",
           "Los datos de una empresa solo se usan en el benchmark anónimo si esa empresa lo autoriza por escrito. Esto aplica también a quienes usan la oferta de lanzamiento de la plataforma: la autorización para el benchmark se firma cliente por cliente, y sin ella ningún dato entra."
         ]
       },
@@ -81,13 +81,13 @@
       {
         "title": "Propósito de este sitio",
         "body": [
-          "Este sitio describe los servicios de transformación empresarial de Forcelis, sus alianzas estratégicas y su plataforma de análisis para contadores. Es informativo. Nada de lo aquí publicado constituye una oferta vinculante ni asesoría profesional sobre la cual debas actuar sin una conversación acerca de tu situación específica."
+          "Este sitio describe la plataforma de análisis financiero de Forcelis, sus servicios y sus alianzas estratégicas. Es informativo. Nada de lo aquí publicado constituye una oferta vinculante ni asesoría profesional sobre la cual debas actuar sin una conversación acerca de tu situación específica."
         ]
       },
       {
         "title": "Precios",
         "body": [
-          "Los servicios de transformación empresarial no tienen precio publicado: el alcance, los honorarios y los plazos de cada proyecto o servicio administrado se confirman por escrito antes de empezar. Los únicos precios publicados son los de la plataforma para contadores, en pesos mexicanos más IVA."
+          "Los servicios (diagnóstico, servicio mensual y proyectos) no tienen precio publicado: el alcance, los honorarios y los plazos de cada diagnóstico, proyecto o servicio mensual se confirman por escrito antes de empezar. Los únicos precios publicados son los de la plataforma de Forcelis, en pesos mexicanos más IVA."
         ]
       },
       {
@@ -115,7 +115,7 @@
       {
         "title": "Alcance de lo que hace Forcelis",
         "body": [
-          "Forcelis presta servicios de transformación empresarial, consultoría y tecnología, y ofrece una plataforma de análisis para contadores. No lleva contabilidad, no presenta declaraciones, no emite opiniones fiscales y no sustituye el juicio de un contador público.",
+          "Forcelis ofrece una plataforma de análisis financiero para contadores y empresas, y presta servicios de consultoría y tecnología. No lleva contabilidad, no presenta declaraciones, no emite opiniones fiscales y no sustituye el juicio de un contador público.",
           "Forcelis no presta asesoría legal ni fiscal. Cuando un proyecto la requiere, la presta un despacho externo cuyos honorarios se contratan aparte."
         ]
       },

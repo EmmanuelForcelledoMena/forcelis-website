@@ -2,13 +2,12 @@
 /**
  * Para asesores (`/es/para-asesores/`): la línea de la plataforma.
  *
- * Es la herramienta con la que trabaja la consultoría de Forcelis, ofrecida a
- * contadores y consultores. Lleva el estilo oscuro y tecnológico que la marca
- * permite para esta audiencia.
+ * La misma plataforma, contada desde el despacho: qué le entrega a cada cliente
+ * y cuánto le deja. Lo que hace por dentro está en su página.
  *
  * Orden: titular → la oferta de lanzamiento (arriba, destacada) → para quién →
  * cómo funciona → qué incluye (solo lo construido) → calculadora → planes →
- * cómo se conecta con la consultoría → preguntas → cierre.
+ * cómo referir un cliente a los servicios → preguntas → cierre.
  *
  * Toda cifra —meses gratis, cupo, planes— sale de `negocio.ts`.
  */
@@ -166,7 +165,7 @@ const preguntas = a.faq.items.map((item) => ({ q: item.q, a: oferta(item.a) }));
               nombre={p.plans[id].name}
               paraQuien={p.plans[id].for}
               resumen={p.plans[id].summary}
-              cta={id === o.plan ? oferta(a.hero.primary) : p.card.request}
+              cta={id === o.plan ? p.card.offerCta : p.card.request}
               href={id === o.plan ? prueba : solicitarPlan(id, lang)}
               labels={etiquetasPlan}
               lang={lang}

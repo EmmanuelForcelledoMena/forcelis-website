@@ -2,28 +2,34 @@
 /**
  * Portada (`/en/` y `/es/`).
  *
- * En los primeros segundos la persona tiene que entender qué hace Forcelis,
- * qué problemas resuelve, cómo ayuda y cómo agendar. Por eso el encabezado
- * lleva, además del titular, las cuatro áreas de servicio a la vista, y el
- * botón de agenda aparece arriba, a media página y al final.
+ * Tiene que contestar cuatro preguntas, en este orden: qué hace Forcelis, cuál
+ * de sus ofertas es para mí, qué me da exactamente y cuánto cuesta.
  *
- * Orden (el del encargo): encabezado → retos → servicios → por qué Forcelis →
- * ciclo de transformación → alianzas estratégicas → modelos de trabajo →
- * industrias → sobre Forcelis → cierre.
+ *   cabecera      qué es, con una muestra del producto al lado
+ *   ofertas       las dos formas de trabajar (plataforma o servicios) y, abajo,
+ *                 un atajo por situación para quien no sabe cuál le toca
+ *   preguntas     qué responde la plataforma, con su tablero
+ *   cómo          tres pasos
+ *   confianza     por qué se le puede creer a los números
+ *   planes        precios y oferta de lanzamiento
+ *   dudas, cierre
  *
- * La sección de alianzas es importante pero no domina: una banda de tamaño
- * medio, con la advertencia de que se evalúa caso por caso.
+ * Toda cifra de dinero o de la oferta sale de `negocio.ts`.
  */
 import Base from '../../layouts/Base.astro';
 import Section from '../Section.astro';
 import SectionHeader from '../SectionHeader.astro';
 import Button from '../Button.astro';
 import PageHero from '../PageHero.astro';
+import FindingsPanel from '../FindingsPanel.astro';
+import DashboardPreview from '../DashboardPreview.astro';
+import ProcessSteps from '../ProcessSteps.astro';
+import FaqList from '../FaqList.astro';
 import Cta from '../Cta.astro';
-import Wordmark from '../Wordmark.astro';
-import { agenda, alianza, evaluacion } from '../../config/enlaces';
-import { path, type Lang } from '../../i18n/routes';
-import { t } from '../../i18n';
+import { acceso, agenda, pedirPrueba } from '../../config/enlaces';
+import { negocio, plan as planPorId, precio } from '../../config/negocio';
+import { hasPage, path, type Lang } from '../../i18n/routes';
+import { common, es, t } from '../../i18n';
 
 interface Props {
   lang: Lang;
@@ -31,16 +37,45 @@ interface Props {
 
 const { lang } = Astro.props;
 const h = t(lang, 'home');
+const p = t(lang, 'platform');
 const s = t(lang, 'services');
-const a = t(lang, 'approach');
-const agendaHref = agenda(lang);
+const c = common(lang);
+const mostrar = negocio.mostrar_precios;
+const o = negocio.oferta_lanzamiento;
+// Los nombres de los planes son nombres propios: no se traducen.
+const nombres = es('pricing').plans;
+
+const plataforma = path('platform', lang);
 const servicios = path('services', lang);
+// Los precios solo existen en español; desde el inglés se enlazan avisándolo.
+const precios = path('pricing', 'es');
+const idioma = lang === 'en' ? { hreflang: 'es-MX' } : {};
+const [diagnostico, mensual, proyectos] = s.offers.map((x) => `${servicios}#${x.id}`);
+
+const destino: Record<string, string> = {
+  advisors: hasPage('advisors', lang) ? path('advisors', lang) : plataforma,
+  individual: lang === 'es' ? `${precios}#planes` : plataforma,
+  diagnostico: diagnostico!,
+  mensual: mensual!,
+  proyectos: proyectos!,
+};
+
+const oferta = (texto: string) =>
+  texto
+    .replaceAll('{months}', String(o.meses_gratis))
+    .replaceAll('{plan}', nombres[o.plan].name)
+    .replaceAll('{n}', String(o.cupo));
+
+const planes = (['individual', 'profesional', 'despacho', 'firma'] as const).map((id) => ({
+  ...planPorId(id),
+  nombre: nombres[id].name,
+}));
+const desde = precio(planPorId('individual').precio as number, lang);
 const link =
-  'inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4 transition-colors';
+  'inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink';
 ---
 
 <Base lang={lang} pageKey="home" title={h.meta.title} description={h.meta.description}>
-  <!-- ================================================================== HERO -->
   <PageHero
     tone="dark"
     size="tall"
@@ -49,123 +84,84 @@ const link =
     title={h.hero.title}
     titleAccent={h.hero.titleAccent}
     intro={h.hero.subtitle}
+    note={h.hero.note}
   >
     <Fragment slot="actions">
-      <Button href={agendaHref} variant="onInk" size="lg">{h.hero.primary}</Button>
+      <Button href={acceso(lang)} variant="onInk" size="lg">{h.hero.primary}</Button>
       <Button href={servicios} variant="onInkGhost" size="lg">{h.hero.secondary}</Button>
     </Fragment>
-
-    <!-- Las cuatro áreas, a la vista desde el primer pantallazo. -->
-    <nav
-      aria-label={s.labels.onThisPage}
-      class="reveal hidden rounded-card border border-line-ink bg-ink-soft p-6 lg:block"
-      data-reveal-delay="200"
-    >
-      <p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-on-ink-muted uppercase">{h.services.eyebrow}</p>
-      <ol class="mt-4 divide-y divide-line-ink">
-        {
-          s.areas.map((area) => (
-            <li>
-              <a href={`${servicios}#${area.id}`} class="group flex items-start gap-4 py-4">
-                <span class="tnum pt-0.5 text-xs font-semibold text-on-ink-muted">{area.number}</span>
-                <span>
-                  <span class="block text-[0.9375rem] font-medium text-on-ink group-hover:underline group-hover:underline-offset-4">
-                    {area.name}
-                  </span>
-                  <span class="mt-1 block text-[0.8125rem] leading-snug text-on-ink-muted">{area.short}</span>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="mt-2 border-t border-line-ink pt-4 text-sm text-on-ink-muted">{h.hero.phrase}</p>
-    </nav>
+    <FindingsPanel {...h.panel} illustrativeLabel={c.labels.illustrative} />
   </PageHero>
 
-  <!-- ================================================================ RETOS -->
-  <Section tone="ground">
+  <!-- ============================================================== OFERTAS -->
+  <Section tone="ground" id="ofertas">
     <div class="reveal">
-      <SectionHeader eyebrow={h.challenges.eyebrow} title={h.challenges.title} />
+      <SectionHeader title={h.offers.title} intro={h.offers.intro} />
     </div>
-    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        h.challenges.items.map((reto, i) => (
-          <li class="reveal flex gap-4 rounded-card border border-line bg-panel p-5" data-reveal-delay={(i % 4) * 60}>
-            <span aria-hidden="true" class="mt-2 block h-[3px] w-4 shrink-0 rounded-full bg-brand" />
-            <span class="text-[0.9375rem] leading-snug font-medium text-ink">{reto}</span>
-          </li>
-        ))
-      }
-      <!-- La frase de cierre ocupa la octava celda: completa la rejilla y se lee
-           como la respuesta a los siete retos. -->
-      <li class="reveal flex items-center rounded-card bg-ink p-5 sm:col-span-2 lg:col-span-1" data-reveal-delay="180">
-        <span class="text-[0.9375rem] leading-snug font-medium text-on-ink">{h.challenges.closing}</span>
-      </li>
-    </ul>
-  </Section>
 
-  <!-- ============================================================ SERVICIOS -->
-  <Section tone="panel">
-    <div class="reveal grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-      <SectionHeader eyebrow={h.services.eyebrow} title={h.services.title} intro={h.services.intro} />
-      <Button href={servicios} variant="secondary">{h.services.all}</Button>
-    </div>
-    <div class="mt-12 grid gap-6 md:grid-cols-2">
-      {
-        s.areas.map((area, i) => (
-          <article class="reveal flex flex-col rounded-card border border-line bg-panel p-7 lg:p-8" data-reveal-delay={(i % 2) * 70}>
-            <span class="tnum text-sm font-semibold text-brand-text">{area.number}</span>
-            <h3 class="mt-3 text-xl leading-snug font-medium tracking-[-0.01em] text-ink lg:text-2xl">{area.name}</h3>
-            <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{area.short}</p>
-            <div class="mt-6 grid flex-1 gap-6 border-t border-line pt-5 sm:grid-cols-2">
-              <div>
-                <p class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{h.services.examples}</p>
-                <ul class="mt-2.5 space-y-1.5 text-sm text-ink">
-                  {area.services.slice(0, 4).map((x) => (
-                    <li class="flex gap-2.5">
-                      <span aria-hidden="true" class="mt-2 block h-[2px] w-2.5 shrink-0 bg-brand" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{h.services.addresses}</p>
-                <ul class="mt-2.5 space-y-1.5 text-sm text-muted">
-                  {area.problems.slice(0, 3).map((x) => <li>{x}</li>)}
-                </ul>
-              </div>
-            </div>
-            <a href={`${servicios}#${area.id}`} class={`${link} mt-6 self-start text-ink decoration-line-strong hover:decoration-ink`}>
-              {h.services.learnMore}
-              <span class="sr-only">: {area.name}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </article>
-        ))
-      }
-    </div>
-  </Section>
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      <article class="on-ink reveal flex flex-col rounded-card bg-ink p-7 text-on-ink lg:p-10">
+        <p class="text-sm font-medium text-on-ink-muted">{h.offers.platform.label}</p>
+        <h3 class="mt-2 text-[1.75rem] leading-tight font-medium lg:text-[2.25rem]">{h.offers.platform.title}</h3>
+        <p class="mt-4 text-[1.0625rem] leading-relaxed text-on-ink-muted">{h.offers.platform.body}</p>
+        <ul class="mt-7 flex-1 divide-y divide-line-ink border-t border-line-ink">
+          {
+            h.offers.platform.points.map((punto) => (
+              <li class="flex items-start gap-3 py-4 text-[0.9375rem] leading-snug">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="mt-0.5 shrink-0 text-on-ink-muted">
+                  <path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+                </svg>
+                {punto}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="border-t border-line-ink pt-5 text-[0.9375rem] font-semibold">
+          {mostrar ? h.offers.platform.price.replace('{price}', desde) : h.offers.platform.priceHidden}
+        </p>
+        <Button href={plataforma} variant="onInk" class="mt-6 self-start">{h.offers.platform.cta}</Button>
+      </article>
 
-  <!-- ============================================================= POR QUÉ -->
-  <Section tone="ground">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-      <div class="reveal">
-        <SectionHeader eyebrow={h.why.eyebrow} title={h.why.title} />
-        <div class="mt-6 space-y-4">
-          {a.why.body.map((p) => <p class="text-lg leading-relaxed text-muted">{p}</p>)}
-        </div>
-        <a href={path('approach', lang)} class={`${link} mt-6 text-ink decoration-line-strong hover:decoration-ink`}>
-          {h.why.cta} <span aria-hidden="true">→</span>
-        </a>
-      </div>
-      <ul class="grid gap-4 self-center">
+      <article class="reveal flex flex-col rounded-card border border-line bg-panel p-7 lg:p-10" data-reveal-delay="80">
+        <p class="text-sm font-medium text-brand-text">{h.offers.services.label}</p>
+        <h3 class="mt-2 text-[1.75rem] leading-tight font-medium text-ink lg:text-[2.25rem]">{h.offers.services.title}</h3>
+        <p class="mt-4 text-[1.0625rem] leading-relaxed text-muted">{h.offers.services.body}</p>
+        <ul class="mt-7 flex-1 divide-y divide-line border-t border-line">
+          {
+            h.offers.services.items.map((item) => (
+              <li>
+                <a href={destino[item.id]} class="group block py-4">
+                  <span class="flex items-baseline justify-between gap-4">
+                    <span class="font-medium text-ink group-hover:underline group-hover:underline-offset-4">{item.name}</span>
+                    <span class="shrink-0 text-[0.8125rem] text-muted">{item.when}</span>
+                  </span>
+                  <span class="mt-1 block text-[0.9375rem] leading-snug text-muted">{item.body}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="border-t border-line pt-5 text-[0.9375rem] font-semibold text-ink">{h.offers.services.price}</p>
+        <Button href={servicios} variant="secondary" class="mt-6 self-start">{h.offers.services.cta}</Button>
+      </article>
+    </div>
+
+    <!-- Atajo por situación: quien no sabe cuál le toca se busca en la columna
+         izquierda, no en los nombres de los productos. -->
+    <div class="mt-16 grid gap-6 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+      <h3 class="reveal text-2xl font-medium text-ink lg:text-3xl">{h.guide.title}</h3>
+      <ul class="reveal divide-y divide-line border-y border-line" data-reveal-delay="60">
         {
-          a.why.pillars.map((p, i) => (
-            <li class="reveal rounded-card border border-line bg-panel p-6" data-reveal-delay={i * 70}>
-              <h3 class="text-lg font-medium text-ink">{p.title}</h3>
-              <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{p.body}</p>
+          h.guide.items.map((item) => (
+            <li>
+              <a
+                href={destino[item.to]}
+                class="group grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[1fr_minmax(0,17rem)_1rem] sm:items-center"
+              >
+                <span class="font-medium text-ink">{item.need}</span>
+                <span class="text-[0.9375rem] text-brand-text group-hover:underline group-hover:underline-offset-4">{item.answer}</span>
+                <span aria-hidden="true" class="hidden text-ink transition-transform group-hover:translate-x-1 sm:block">→</span>
+              </a>
             </li>
           ))
         }
@@ -173,108 +169,111 @@ const link =
     </div>
   </Section>
 
-  <!-- ================================================================ CICLO -->
+  <!-- ============================================================ PREGUNTAS -->
   <Section tone="panel">
-    <div class="reveal">
-      <SectionHeader eyebrow={a.cycle.eyebrow} title={a.cycle.title} intro={a.cycle.intro} />
-    </div>
-    <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        a.cycle.steps.map((step, i) => (
-          <li class="reveal rounded-card border border-line bg-panel p-6" data-reveal-delay={(i % 3) * 60}>
-            <div class="flex items-baseline gap-3">
-              <span class="tnum text-2xl leading-none font-semibold text-brand-text">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="text-lg font-medium text-ink">{step.title}</h3>
-            </div>
-            <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{step.short}</p>
-          </li>
-        ))
-      }
-    </ol>
-    <a href={path('approach', lang)} class={`reveal ${link} mt-10 text-ink decoration-line-strong hover:decoration-ink`}>
-      {h.cycle.cta} <span aria-hidden="true">→</span>
-    </a>
-  </Section>
-
-  <!-- ============================================================= ALIANZAS -->
-  <section class="on-ink relative overflow-hidden bg-ink text-on-ink" aria-labelledby="alianzas">
-    <div aria-hidden="true" class="pointer-events-none absolute top-1/2 right-[-3rem] hidden -translate-y-1/2 md:block">
-      <Wordmark symbolOnly height={300} />
-    </div>
-    <div class="container-page relative py-16 lg:py-20">
-      <div class="reveal max-w-2xl">
-        <p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-on-ink-muted uppercase">{h.partnership.eyebrow}</p>
-        <h2 id="alianzas" class="mt-4 text-[1.875rem] leading-tight font-medium tracking-[-0.01em] text-on-ink lg:text-[2.5rem]">
-          {h.partnership.title}
-        </h2>
-        <div class="mt-5 space-y-4">
-          {h.partnership.body.map((p) => <p class="text-lg leading-relaxed text-on-ink-muted">{p}</p>)}
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+      <div>
+        <div class="reveal">
+          <SectionHeader eyebrow={h.questions.eyebrow} title={h.questions.title} />
         </div>
-        <p class="mt-6 border-l-2 border-on-ink-muted/60 pl-4 text-sm leading-relaxed text-on-ink-muted">{h.partnership.note}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-          <Button href={alianza(lang)} variant="onInk">{h.partnership.cta}</Button>
-          <a href={path('partnerships', lang)} class={`${link} text-on-ink decoration-on-ink-muted/60 hover:decoration-on-ink`}>
-            {h.partnership.more} <span aria-hidden="true">→</span>
-          </a>
-        </div>
+        <dl class="reveal mt-8 divide-y divide-arena/60 border-y border-arena/60" data-reveal-delay="60">
+          {
+            h.questions.items.map((item) => (
+              <div class="py-4">
+                <dt class="text-lg leading-snug font-medium text-ink">{item.q}</dt>
+                <dd class="mt-1 text-[0.9375rem] leading-relaxed text-muted">{item.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a href={plataforma} class={`${link} mt-7`}>{h.questions.cta} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="reveal self-center" data-reveal-delay="120">
+        <DashboardPreview
+          lang={lang}
+          compact
+          title={p.dashboard.title}
+          period={p.dashboard.period}
+          metrics={p.dashboard.metrics}
+          chartTitle={p.dashboard.chartTitle}
+          seriesLabels={p.dashboard.chartSeries}
+          chartAlt={p.dashboard.chartAlt}
+          illustrativeLabel={c.labels.illustrative}
+        />
       </div>
     </div>
-  </section>
+  </Section>
 
-  <!-- ============================================================== MODELOS -->
-  <Section tone="ground">
+  <!-- ================================================================= CÓMO -->
+  <Section tone="ink" size="compact">
     <div class="reveal">
-      <SectionHeader eyebrow={a.models.eyebrow} title={a.models.title} intro={a.models.intro} />
+      <SectionHeader title={h.how.title} tone="light" />
     </div>
-    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ProcessSteps items={h.how.steps} columns={3} tone="light" class="mt-12" />
+  </Section>
+
+  <!-- ============================================================ CONFIANZA -->
+  <Section tone="ground" size="compact">
+    <div class="reveal">
+      <SectionHeader title={h.trust.title} />
+    </div>
+    <ul class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
       {
-        a.models.items.map((m, i) => (
-          <li class="reveal flex flex-col rounded-card border border-line bg-panel p-6" data-reveal-delay={i * 60}>
-            <span aria-hidden="true" class:list={['block h-1 w-8 rounded-full', m.id === 'equity' ? 'bg-vino' : 'bg-brand']} />
-            <h3 class="mt-4 text-lg leading-snug font-medium text-ink">{m.title}</h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{m.short}</p>
+        h.trust.items.map((item, i) => (
+          <li class="reveal border-t-2 border-brand pt-5" data-reveal-delay={i * 60}>
+            <h3 class="text-lg leading-snug font-medium text-ink">{item.title}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>
           </li>
         ))
       }
     </ul>
   </Section>
 
-  <!-- ============================================================ INDUSTRIAS -->
-  <section class="border-y border-line bg-panel">
-    <div class="container-page grid gap-6 py-12 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16 lg:py-14">
-      <div class="reveal">
-        <p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-brand-text uppercase">{h.industries.eyebrow}</p>
-        <h2 class="mt-3 text-xl leading-snug font-medium text-ink lg:text-2xl">{h.industries.title}</h2>
-      </div>
-      <div class="reveal self-center" data-reveal-delay="80">
-        <ul class="flex flex-wrap gap-2">
-          {
-            h.industries.items.map((item) => (
-              <li class="rounded-full border border-line bg-ground px-4 py-2 text-sm font-medium text-ink">{item}</li>
-            ))
-          }
-        </ul>
-        <p class="mt-4 text-sm text-muted">{h.industries.note}</p>
-      </div>
+  <!-- =============================================================== PLANES -->
+  <Section tone="panel" size="compact" id="planes">
+    <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeader title={mostrar ? h.plans.title : h.plans.titleHidden} intro={h.plans.intro} />
+      <a href={precios} {...idioma} class={`${link} shrink-0`}>{h.plans.cta} <span aria-hidden="true">→</span></a>
     </div>
-  </section>
-
-  <!-- ================================================================ SOBRE -->
-  <Section tone="ground" size="compact">
-    <div class="reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
-      <div class="max-w-3xl">
-        <p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-brand-text uppercase">{h.about.eyebrow}</p>
-        <h2 class="mt-4 text-[1.75rem] leading-tight font-medium tracking-[-0.01em] text-ink lg:text-[2.25rem]">{h.about.title}</h2>
-        <p class="mt-4 text-lg leading-relaxed text-muted">{h.about.body}</p>
+    <ul class="reveal mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line grid-cols-2 lg:grid-cols-4" data-reveal-delay="60">
+      {
+        planes.map((pl) => (
+          <li class="bg-panel p-5 sm:p-6">
+            <h3 class="text-lg font-medium text-ink">{pl.nombre}</h3>
+            <p class="mt-1 text-[0.9375rem] text-muted">
+              {pl.empresas} {pl.empresas === 1 ? h.plans.company : h.plans.companies}
+            </p>
+            {mostrar && (
+              <p class="mt-5">
+                <span class="tnum block font-display text-[1.75rem] leading-none font-medium text-ink sm:text-[2rem]">{precio(pl.precio as number, lang)}</span>
+                <span class="mt-1.5 block text-xs text-muted">{h.plans.perMonth}</span>
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="reveal mt-6 flex flex-col gap-5 rounded-card border-2 border-brand bg-panel p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8" data-reveal-delay="80">
+      <div>
+        <h3 class="text-xl font-medium text-brand lg:text-2xl">{oferta(h.plans.offerTitle)}</h3>
+        <p class="mt-1.5 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">{oferta(h.plans.offerBody)}</p>
       </div>
-      <Button href={path('about', lang)} variant="secondary">{h.about.cta}</Button>
+      <Button href={pedirPrueba(lang)} class="shrink-0">{oferta(h.plans.offerCta)}</Button>
+    </div>
+  </Section>
+
+  <!-- ================================================================ DUDAS -->
+  <Section tone="ground" size="compact">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+      <h2 class="reveal text-[2rem] leading-[1.1] font-medium text-ink lg:text-[2.5rem]">{h.faq.title}</h2>
+      <FaqList items={h.faq.items} class="reveal" />
     </div>
   </Section>
 
   <Cta
     title={h.closing.title}
     body={h.closing.body}
-    primary={{ href: agendaHref, label: h.closing.primary }}
-    secondary={{ href: evaluacion(lang), label: h.closing.secondary }}
+    primary={{ href: acceso(lang), label: h.closing.primary }}
+    secondary={{ href: agenda(lang), label: h.closing.secondary }}
   />
 </Base>

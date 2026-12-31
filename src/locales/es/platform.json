@@ -1,37 +1,96 @@
 {
   "meta": {
-    "title": "Plataforma — La capa de inteligencia detrás de tu negocio",
-    "description": "Importa CFDI, complementos de pago, contabilidad electrónica del SAT y estados de cuenta (beta) y conviértelos en reportes y hallazgos."
+    "title": "Plataforma Forcelis — Análisis financiero desde tus CFDI y tu contabilidad",
+    "description": "Sube tus CFDI, complementos de pago, contabilidad electrónica y estados de cuenta (beta). Recibe rentabilidad, cobranza, clientes, costos y conciliación en Word, Excel y tablero."
   },
   "hero": {
-    "eyebrow": "Plataforma Forcelis · Para asesores",
-    "title": "La capa de inteligencia detrás de tu negocio.",
-    "subtitle": "Tus comprobantes y tu contabilidad ya registran lo que pasó. Forcelis los importa, estructura la información y la convierte en inteligencia accionable."
+    "eyebrow": "Plataforma Forcelis",
+    "title": "Sube tus facturas.",
+    "titleAccent": "Recibe el análisis de la empresa.",
+    "subtitle": "La plataforma lee los archivos que ya descargas, calcula los indicadores que importan y prepara reportes listos para compartir. Trabaja encima de tu sistema contable; no lo reemplaza.",
+    "primary": "Solicita acceso",
+    "secondary": "Ver planes y precios",
+    "note": "Acceso por solicitud. Te damos de alta y, si quieres, te acompañamos en el arranque."
   },
-  "architecture": {
-    "title": "Cómo encaja todo",
-    "intro": "No se reemplaza nada. Importas archivos que ya descargas, y la plataforma trabaja encima de ellos.",
-    "sourcesLabel": "Lo que importas",
-    "sources": [
-      "CFDI",
-      "Complementos de pago",
-      "Contabilidad electrónica del SAT",
-      "Bancos (beta)"
+  "modules": {
+    "title": "Qué puedes ver.",
+    "intro": "Todo lo de esta sección está construido y viene en todos los planes.",
+    "items": [
+      {
+        "icon": "financial",
+        "title": "Rentabilidad",
+        "body": "Cuánto gana la empresa y qué lo movió.",
+        "points": ["Estado de resultados gerencial", "Margen bruto contra periodos anteriores", "Presupuesto contra lo real"]
+      },
+      {
+        "icon": "managed",
+        "title": "Cobranza",
+        "body": "Cuánto tardan en pagarte y cuánto te deben.",
+        "points": ["Días de cobro medidos con complementos de pago", "Antigüedad de saldos por cobrar y por pagar", "Cartera vencida"]
+      },
+      {
+        "icon": "advisory",
+        "title": "Clientes y ventas",
+        "body": "De quién dependes y quién dejó de comprar.",
+        "points": ["Concentración de ingresos", "Clientes en fuga", "Pronóstico de ventas"]
+      },
+      {
+        "icon": "supply",
+        "title": "Precios y costos",
+        "body": "Qué insumo subió y dónde pagas de más.",
+        "points": ["Insumos contra la inflación", "Precios distintos por el mismo artículo", "Concentración de proveedores"]
+      },
+      {
+        "icon": "operational",
+        "title": "Conciliación",
+        "body": "Qué no cuadra entre tus documentos.",
+        "points": ["CFDI contra la contabilidad", "CFDI contra el banco (beta)", "Duplicados y cancelados"]
+      },
+      {
+        "icon": "accounting",
+        "title": "Apoyo al cierre fiscal",
+        "body": "Borradores para que el contador los revise.",
+        "points": ["IVA del mes", "ISR RESICO de personas físicas", "Archivo de la DIOT"]
+      }
+    ]
+  },
+  "deliverables": {
+    "title": "Lo que recibes",
+    "body": "Un informe en Word, un tablero interactivo que se abre en cualquier navegador y los datos en Excel. Desde el plan Profesional salen con el nombre, el color y el logotipo de tu despacho."
+  },
+  "inputs": {
+    "title": "Qué archivos lee.",
+    "intro": "Son los que ya descargas del SAT, de tu sistema contable y de tu banco.",
+    "columns": { "source": "Información", "format": "Formato" },
+    "beta": "Beta",
+    "items": [
+      { "source": "CFDI emitidos, recibidos y de retenciones", "format": "XML o ZIP", "beta": false },
+      { "source": "Complementos de pago", "format": "XML o ZIP", "beta": false },
+      { "source": "Contabilidad: catálogo, balanza y pólizas", "format": "XML del SAT, Excel o CSV", "beta": false },
+      { "source": "Reporte de inventario", "format": "Excel o CSV", "beta": false },
+      { "source": "Estados de cuenta bancarios", "format": "Excel, CSV, TXT u OFX", "beta": true }
     ],
-    "platformLabel": "Forcelis",
-    "steps": [
-      "Importar",
-      "Normalizar",
-      "Analizar",
-      "Explicar"
-    ],
-    "outcomeLabel": "Decisiones de negocio",
-    "outcomeSub": "Hallazgos, prioridades y acciones recomendadas",
-    "diagramAlt": "Diagrama: cuatro fuentes de información —CFDI, complementos de pago, contabilidad electrónica del SAT y bancos, esta última en beta— entran a Forcelis, que importa, normaliza, analiza y explica los datos, y produce decisiones de negocio."
+    "note": "La nómina no se carga, por privacidad."
+  },
+  "audience": {
+    "title": "Para quién es.",
+    "items": [
+      {
+        "id": "advisors",
+        "title": "Contadores, despachos y consultores",
+        "body": "Llevas varias empresas en una sola cuenta y entregas a cada cliente un reporte con tu marca.",
+        "cta": "Forcelis para contadores"
+      },
+      {
+        "id": "company",
+        "title": "Empresas",
+        "body": "Ves tu propia empresa cada mes, sin esperar a que alguien arme el reporte a mano.",
+        "cta": "Solicitar el plan Individual"
+      }
+    ]
   },
   "principles": {
-    "title": "Cuatro decisiones que definen el producto",
-    "intro": "Restricciones de ingeniería, no promesas de mercadotecnia. Cada una cierra un atajo que habría sido más fácil tomar.",
+    "title": "Cuatro decisiones que definen el producto.",
     "items": [
       {
         "label": "Determinista",
@@ -57,117 +116,36 @@
     "technicalLabel": "Enfoque técnico",
     "technicalMeta": "Cómo se garantiza cada principio"
   },
-  "status": {
-    "title": "Qué funciona hoy",
-    "intro": "Todo lo que está en esta sección está construido y funcionando. Lo que viene está abajo, marcado como hoja de ruta.",
-    "steps": [
+  "roadmap": {
+    "title": "Lo que viene",
+    "intro": "Todavía no se ofrece. Está aquí para que sepas hacia dónde va el producto, no para que cuentes con ello hoy.",
+    "items": [
       {
-        "title": "Importar datos",
-        "body": "Archivos que ya descargas: CFDI, complementos de pago, contabilidad electrónica del SAT y, en beta, estados de cuenta bancarios."
+        "title": "Descarga directa desde el SAT",
+        "body": "Traer los CFDI sin bajarlos uno por uno del portal. Será opcional."
       },
       {
-        "title": "Estandarizar",
-        "body": "Conceptos y productos agrupados en un solo catálogo gerencial estable."
+        "title": "Conexión con sistemas contables en línea",
+        "body": "Traer las facturas de venta desde el sistema que ya usas, sin exportar archivos."
       },
       {
-        "title": "Analizar",
-        "body": "Cinco motores probados: margen, concentración, inflación de insumos, cobranza, pronóstico."
+        "title": "Libro contable con pólizas propuestas",
+        "body": "Pólizas en borrador a partir de los CFDI, para que el contador las revise y apruebe. Se ofrecerá cuando lo haya revisado un contador público."
       },
-      {
-        "title": "Identificar hallazgos",
-        "body": "Qué se movió, por qué y cuánto vale — planteado con la acción que implica."
-      },
-      {
-        "title": "Entregar resultados",
-        "body": "Informe, tablero interactivo y Excel: los formatos que un área de finanzas ya usa."
-      }
-    ],
-    "capabilitiesLabel": "Ver capacidades técnicas",
-    "capabilitiesMeta": "9 capacidades, todas en uso",
-    "todayLabel": "Disponible hoy",
-    "futureLabel": "En desarrollo",
-    "today": [
-      {
-        "title": "Multi-empresa en una sola cuenta",
-        "body": "Un contador, despacho o consultor administra decenas de empresas desde una sola cuenta."
-      },
-      {
-        "title": "Ingesta de CFDI",
-        "body": "Comprobantes emitidos y recibidos, complementos de pago, nómina y retenciones, cargados como archivos. Aguanta el desorden que traen los datos reales: duplicados, XML corruptos, unidades no normalizables."
-      },
-      {
-        "title": "Normalización y curación gerencial",
-        "body": "Conceptos y productos agrupados en un catálogo gerencial estable, para que el mismo artículo sea el mismo artículo entre proveedores y entre periodos."
-      },
-      {
-        "title": "Cinco motores de análisis",
-        "body": "Dispersión de precios, concentración y fuga de clientes, inflación de insumos, pulso del negocio y pronóstico — cada uno probado contra escenarios de respuesta conocida."
-      },
-      {
-        "title": "Cobranza real",
-        "body": "La cobranza se mide desde los complementos de pago, no se supone por la fecha de la factura, con antigüedad de saldos por cobrar y por pagar y un porcentaje de cobertura declarado."
-      },
-      {
-        "title": "Estado de resultados gerencial",
-        "body": "Resultados reexpresados con histórico, comparables periodo contra periodo y conciliados contra los comprobantes que los sustentan."
-      },
-      {
-        "title": "Tableros interactivos",
-        "body": "Gráficas, filtros y detalle, dibujados por un motor propio para que el producto funcione con una conexión lenta."
-      },
-      {
-        "title": "Cuentas, acceso y segundo factor",
-        "body": "Cuentas de usuario funcionales con segundo factor basado en tiempo, secretos cifrados en reposo y códigos de recuperación de un solo uso."
-      },
-      {
-        "title": "Entregables",
-        "body": "Reporte en Word, tablero HTML autocontenido y exporte a Excel — los formatos que un área de finanzas ya hace circular."
-      }
-    ],
-    "future": [
       {
         "title": "Comparación contra tu sector",
-        "body": "Compararte contra tu sector con datos públicos de INEGI, y no solo contra tu propio histórico."
-      },
-      {
-        "title": "Benchmark anónimo",
-        "body": "Un benchmark construido con CFDI, que solo se publica en grupos de al menos 3 empresas y con la autorización firmada de cada una."
+        "body": "Tus indicadores contra datos públicos del INEGI y contra un benchmark anónimo, en grupos de al menos 3 empresas y con la autorización firmada de cada una."
       }
-    ],
-    "roadmapIntro": "Construido o en curso, pero todavía no se ofrece. Está aquí para que sepas hacia dónde va el producto, no para que cuentes con ello hoy."
+    ]
   },
   "dashboard": {
     "title": "Desempeño del negocio",
     "period": "Últimos 12 meses",
     "metrics": [
-      {
-        "label": "Ingresos",
-        "value": "184.2M",
-        "unit": "MXN",
-        "delta": "+8.4%",
-        "tone": "up"
-      },
-      {
-        "label": "Margen bruto",
-        "value": "31.6",
-        "unit": "%",
-        "delta": "−1.2 pp",
-        "tone": "down"
-      },
-      {
-        "label": "Días de cartera (DSO)",
-        "value": "47",
-        "unit": "días",
-        "delta": "+6",
-        "tone": "down"
-      },
-      {
-        "label": "Concentración en 5 clientes",
-        "value": "42",
-        "unit": "%",
-        "delta": "+3 pp",
-        "tone": "down"
-      }
+      { "label": "Ingresos", "value": "184.2M", "unit": "MXN", "delta": "+8.4%", "tone": "up" },
+      { "label": "Margen bruto", "value": "31.6", "unit": "%", "delta": "−1.2 pp", "tone": "down" },
+      { "label": "Días de cartera (DSO)", "value": "47", "unit": "días", "delta": "+6", "tone": "down" },
+      { "label": "Concentración en 5 clientes", "value": "42", "unit": "%", "delta": "+3 pp", "tone": "down" }
     ],
     "chartTitle": "Ingresos y margen bruto por mes",
     "chartSeries": {
@@ -177,18 +155,39 @@
     "chartAlt": "Gráfica ilustrativa: los ingresos mensuales suben a lo largo del año mientras el margen bruto baja del 33.4 al 29.2 por ciento."
   },
   "boundaries": {
-    "title": "Qué no es la plataforma",
+    "title": "Qué no es",
     "items": [
       "No es un ERP y no opera tu negocio.",
-      "No sustituye tu sistema contable ni a tu contador: trabaja encima de él.",
-      "No emite opiniones fiscales ni determina posiciones fiscales.",
-      "No requiere acceso a tu portal fiscal ni a tu banco."
+      "No sustituye tu sistema contable ni a tu contador.",
+      "No emite opiniones fiscales ni presenta declaraciones.",
+      "No necesita acceso a tu portal fiscal ni a tu banco."
+    ]
+  },
+  "faq": {
+    "title": "Preguntas sobre la plataforma",
+    "items": [
+      {
+        "q": "¿Funciona con mi sistema contable?",
+        "a": "Sí, si exporta la contabilidad electrónica del SAT (catálogo, balanza y pólizas) en XML, Excel o CSV. Forcelis lee esos archivos: no se conecta a tu sistema ni lo modifica."
+      },
+      {
+        "q": "¿Puedo empezar solo con mis CFDI?",
+        "a": "Sí. Con los CFDI y sus complementos de pago ya ves ventas, compras, márgenes, cobranza, clientes y costos. La contabilidad y el banco agregan la conciliación."
+      },
+      {
+        "q": "¿Cuánto histórico conviene subir?",
+        "a": "Doce meses permiten comparar periodos. Con veinticuatro, la comparación contra el año anterior es confiable."
+      },
+      {
+        "q": "¿Quién ve mi información?",
+        "a": "Las personas que tú invites a la cuenta de esa empresa. Cada empresa está aislada de las demás y puedes activar un segundo factor de autenticación."
+      }
     ]
   },
   "closing": {
-    "title": "Pruébala contra tus propios números.",
-    "body": "Mira los planes y la oferta de lanzamiento, o conoce cómo la usan contadores y consultores con sus clientes.",
-    "primary": "Ver planes y precios",
-    "secondary": "Forcelis para asesores"
+    "title": "Pruébala con tus propios números.",
+    "body": "Cuéntanos cuántas empresas llevas y te respondemos en menos de un día hábil con los pasos para entrar.",
+    "primary": "Solicita acceso",
+    "secondary": "Ver planes y precios"
   }
 }

@@ -65,8 +65,8 @@ for (const file of COMPARTIDOS) {
 // Frases que solo existen en la plantilla de un idioma. Si aparecen en una
 // página del otro, algo se coló.
 const DELATORAS = {
-  es: ['Book a Consultation', 'Skip to main content', 'Privacy notice', 'Terms of service', 'Our Approach'],
-  en: ['Agenda una consulta', 'Ir al contenido principal', 'Aviso de privacidad', 'Nuestro enfoque', 'Servicios'],
+  es: ['Book a Consultation', 'Request access', 'Skip to main content', 'Privacy notice', 'Terms of service', 'How we work'],
+  en: ['Agenda una consulta', 'Solicita acceso', 'Ir al contenido principal', 'Aviso de privacidad', 'Cómo trabajamos', 'Servicios'],
 };
 
 if (existsSync('dist')) {

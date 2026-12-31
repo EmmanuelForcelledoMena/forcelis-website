@@ -15,21 +15,18 @@ const excluidas = allPaths()
 const redirects = {
   // --- Español ------------------------------------------------------------
   '/es/contadores-y-consultores/': '/es/para-asesores/',
-  // Los servicios de la etapa anterior viven ahora dentro de las cuatro
-  // áreas de transformación.
   '/es/estudio-de-expansion/': '/es/servicios/#operaciones',
-  '/es/diagnostico-empresarial/': '/es/servicios/',
+  '/es/diagnostico-empresarial/': '/es/servicios/#diagnostico',
   '/es/para-empresas/': '/es/servicios/',
   '/es/industrias/': '/es/servicios/',
   '/es/soluciones/': '/es/servicios/',
 
   // --- Inglés -------------------------------------------------------------
-  '/en/accountants-and-advisors/': '/en/',
+  '/en/accountants-and-advisors/': '/en/platform/',
   '/en/for-businesses/': '/en/services/',
-  '/en/business-diagnostic/': '/en/services/',
+  '/en/business-diagnostic/': '/en/services/#assessment',
   '/en/expansion-study/': '/en/services/#operations',
-  '/en/platform/': '/en/',
-  '/en/pricing/': '/en/',
+  '/en/pricing/': '/en/platform/',
   '/en/industries/': '/en/services/',
   '/en/solutions/': '/en/services/',
 };

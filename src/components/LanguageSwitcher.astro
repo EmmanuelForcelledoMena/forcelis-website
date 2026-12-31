@@ -4,7 +4,7 @@
  *
  * Traduce la PÁGINA ACTUAL: quien lee `/en/our-approach/` y cambia a español
  * llega a `/es/nuestro-enfoque/`. Si la página no existe en el otro idioma (la
- * plataforma para contadores solo está en español), lleva a la portada.
+ * de contadores y los precios solo están en español), lleva a la plataforma.
  *
  * Sin banderas: una bandera es un país, no un idioma.
  */
@@ -26,7 +26,7 @@ interface Props {
 const { lang, pageKey, tone = 'ink', ubicacion = 'cabecera', class: className = '' } = Astro.props;
 const c = common(lang);
 const otro = otherLangs(lang)[0];
-const destino = hasPage(pageKey, otro) ? path(pageKey, otro) : path('home', otro);
+const destino = hasPage(pageKey, otro) ? path(pageKey, otro) : path('platform', otro);
 
 const activeColor = tone === 'light' ? 'text-on-ink' : 'text-ink';
 const idleColor = tone === 'light' ? 'text-on-ink-muted hover:text-on-ink' : 'text-muted hover:text-ink';

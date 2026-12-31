@@ -1,24 +1,29 @@
 {
   "meta": {
-    "title": "About — A Different Approach to Business Transformation | Forcelis Group",
-    "description": "Forcelis Group helps businesses strengthen their performance and unlock growth by bringing together financial expertise, operational improvement, business intelligence and technology."
+    "title": "About — Who is behind Forcelis",
+    "description": "Forcelis Group builds a financial control platform and provides assessments, monthly financial leadership and projects for companies."
   },
   "hero": {
     "eyebrow": "About Forcelis",
-    "title": "A Different Approach to Business Transformation.",
-    "subtitle": "Meaningful transformation requires more than recommendations. It requires execution, accountability and long-term thinking."
+    "title": "Numbers your business can actually decide with.",
+    "subtitle": "We build a financial control platform and work with companies that need more than a report."
   },
   "company": {
     "title": "Who we are",
     "paragraphs": [
-      "Forcelis Group was founded in Estonia in 2024 with a focus on helping businesses strengthen their performance and unlock growth.",
-      "Our approach brings together financial expertise, operational improvement, business intelligence and technology to address business challenges in an integrated way.",
-      "We believe meaningful transformation requires more than recommendations. It requires execution, accountability and long-term thinking."
+      "Forcelis Group was founded in Estonia in 2024 with one goal: helping companies understand their performance and grow.",
+      "In Mexico, every invoice, payment and accounting entry is already recorded. It is rarely used for anything beyond compliance. We built the platform to turn that information into answers: how much the business earns, who owes it money, what got more expensive and what doesn't match.",
+      "Some companies move forward on their own with that, and others need a team. The assessment, the monthly service and the projects are for them."
     ]
   },
   "capabilities": {
-    "title": "What we bring together",
-    "items": ["Financial expertise", "Operational improvement", "Business intelligence", "Technology"]
+    "title": "What we do",
+    "items": [
+      "Financial control platform",
+      "Business Assessment",
+      "Monthly service",
+      "Projects"
+    ]
   },
   "founder": {
     "eyebrow": "Founder",
@@ -53,8 +58,8 @@
   "linkedinCompany": "Follow Forcelis Group on LinkedIn",
   "closing": {
     "title": "Let's talk about your business.",
-    "body": "Book a consultation to discuss the challenge you're facing and whether Forcelis is the right partner.",
+    "body": "Book a consultation to talk about what you need, or see the platform first.",
     "primary": "Book a Consultation",
-    "secondary": "Explore Our Services"
+    "secondary": "See the platform"
   }
 }

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Nuestro enfoque — El ciclo de transformación Forcelis | Forcelis Group",
-    "description": "Cómo trabaja Forcelis: evaluar, diseñar, integrar, ejecutar, medir y escalar. Proyectos, servicios administrados, esquemas por desempeño y alianzas estratégicas."
+    "title": "Cómo trabajamos — El ciclo Forcelis, de la revisión a la ejecución | Forcelis",
+    "description": "Cómo trabaja Forcelis en sus servicios: evaluar, diseñar, integrar, ejecutar, medir y escalar, con entregables, responsables y fechas acordados."
   },
   "hero": {
-    "eyebrow": "Nuestro enfoque",
-    "title": "Más que asesoría.",
-    "titleAccent": "Un socio en la ejecución.",
-    "subtitle": "Conectamos estrategia, finanzas, operación, datos y tecnología en un solo proyecto coordinado, desde identificar el problema hasta medir el resultado."
+    "eyebrow": "Cómo trabajamos",
+    "title": "Más que recomendaciones.",
+    "titleAccent": "Nos quedamos hasta que funciona.",
+    "subtitle": "Así trabajamos en un diagnóstico, en el servicio mensual y en los proyectos: finanzas, operación, datos y tecnología en un solo plan, del problema al resultado medido."
   },
   "why": {
     "eyebrow": "Por qué Forcelis",
@@ -33,13 +33,13 @@
   },
   "cycle": {
     "eyebrow": "Cómo trabajamos",
-    "title": "El ciclo de transformación Forcelis",
-    "intro": "Seis etapas, en orden. No todos los proyectos necesitan las seis; la evaluación nos dice por dónde empezar.",
+    "title": "El ciclo Forcelis",
+    "intro": "Seis etapas, en orden. No todos los proyectos necesitan las seis; el diagnóstico nos dice por dónde empezar.",
     "steps": [
       {
         "title": "Evaluar",
         "short": "Entender la situación financiera, operativa y tecnológica de la empresa.",
-        "body": "Revisamos estados financieros, flujo de efectivo, procesos, sistemas y datos para entender dónde está la empresa y qué la está frenando."
+        "body": "Revisamos estados financieros, flujo de efectivo, procesos, sistemas y datos. Si la empresa factura en México, la plataforma Forcelis hace buena parte de esa lectura desde sus CFDI."
       },
       {
         "title": "Diseñar",
@@ -63,39 +63,55 @@
       },
       {
         "title": "Escalar",
-        "short": "Seguir mejorando con servicios recurrentes, nuevos proyectos o alianzas estratégicas.",
-        "body": "Con las mejoras en marcha, podemos continuar con servicios administrados, un nuevo proyecto o, en empresas seleccionadas, una alianza estratégica."
+        "short": "Seguir mejorando con el servicio mensual, nuevos proyectos o la plataforma.",
+        "body": "Con las mejoras en marcha, puedes seguir por tu cuenta en la plataforma, con el servicio mensual, con un nuevo proyecto o, en empresas seleccionadas, con una alianza estratégica."
       }
     ]
   },
   "models": {
-    "eyebrow": "Modelos de trabajo",
-    "title": "Cuatro formas de trabajar con Forcelis.",
-    "intro": "El modelo depende del problema, del horizonte de tiempo y de cómo prefieras compartir la responsabilidad.",
+    "eyebrow": "Formas de contratar",
+    "title": "Cuatro esquemas para contratar un servicio.",
+    "intro": "La plataforma se contrata por suscripción. Los servicios, según el problema, el plazo y cómo prefieras compartir la responsabilidad.",
     "items": [
       {
         "id": "project",
         "title": "Proyectos",
         "short": "Proyectos definidos, con objetivos, entregables y honorarios claros.",
-        "points": ["Alcance y entregables definidos", "Calendario acordado", "Honorarios fijos o por proyecto"]
+        "points": [
+          "Alcance y entregables definidos",
+          "Calendario acordado",
+          "Honorarios fijos o por proyecto"
+        ]
       },
       {
         "id": "managed",
-        "title": "Servicios administrados",
+        "title": "Servicio mensual",
         "short": "Capacidades profesionales y tecnológicas continuas, cada mes.",
-        "points": ["CFO externo, FP&A y reportes", "Inteligencia de negocios y analítica", "Soporte continuo de tecnología y automatización"]
+        "points": [
+          "Nivel de servicio definido, no horas",
+          "CFO externo, planeación y reportes",
+          "Análisis de datos y tecnología de forma continua"
+        ]
       },
       {
         "id": "performance",
         "title": "Esquemas por desempeño",
         "short": "Acuerdos con métricas de desempeño definidas, un punto de partida medido y condiciones contractuales.",
-        "points": ["Punto de partida medido antes de empezar", "Métricas definidas en el contrato", "Condiciones acordadas por escrito"]
+        "points": [
+          "Punto de partida medido antes de empezar",
+          "Métricas definidas en el contrato",
+          "Condiciones acordadas por escrito"
+        ]
       },
       {
         "id": "equity",
         "title": "Alianzas estratégicas con participación accionaria",
         "short": "Esquemas selectivos que combinan servicios acordados con una posible participación en la empresa.",
-        "points": ["Solo para empresas seleccionadas", "Se negocian caso por caso", "Sujetas a due diligence y acuerdos legales"]
+        "points": [
+          "Solo para empresas seleccionadas",
+          "Se negocian caso por caso",
+          "Sujetas a due diligence y acuerdos legales"
+        ]
       }
     ],
     "equityLink": "Cómo funcionan las alianzas estratégicas"
@@ -120,8 +136,8 @@
   },
   "closing": {
     "title": "Veamos dónde está tu empresa.",
-    "body": "Una consulta es el primer paso. A partir de ahí, una evaluación empresarial define las prioridades y el modelo de trabajo adecuado.",
+    "body": "Una consulta es el primer paso. A partir de ahí, un diagnóstico define las prioridades y el esquema adecuado.",
     "primary": "Agenda una consulta",
-    "secondary": "Solicita una evaluación empresarial"
+    "secondary": "Solicita un diagnóstico"
   }
 }

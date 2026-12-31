@@ -1,26 +1,83 @@
 {
   "meta": {
-    "title": "Services — Financial, Operational, Data & Digital Transformation | Forcelis Group",
-    "description": "Financial transformation and fractional CFO services, business and operational transformation, business intelligence and analytics, and IT and digital transformation, delivered as one coordinated engagement."
+    "title": "Services — Business Assessment, monthly service and projects | Forcelis",
+    "description": "Three Forcelis services with a defined scope and deliverables: a Business Assessment, a monthly service with fractional financial leadership, and projects in finance, operations, data and technology."
   },
   "hero": {
     "eyebrow": "Services",
-    "title": "Integrated capabilities. One transformation partner.",
-    "subtitle": "Four areas of expertise that work together: financial, operational, data and technology. You get one coordinated team instead of four separate providers."
+    "title": "When you'd rather have us do it with you.",
+    "subtitle": "Three services with a defined scope and deliverables. Most companies start with the assessment and continue only if it makes sense."
   },
   "labels": {
     "services": "What we do",
-    "problems": "Challenges it addresses",
-    "learnMore": "Learn more",
+    "problems": "What it solves",
     "cta": "Book a Consultation",
-    "assessment": "Request a Business Assessment",
-    "onThisPage": "Service areas"
+    "assessment": "Request an assessment",
+    "onThisPage": "Services on this page",
+    "for": "Who it's for",
+    "get": "What you get",
+    "pay": "How you pay"
+  },
+  "offers": [
+    {
+      "id": "assessment",
+      "tipo": "evaluacion",
+      "name": "Business Assessment",
+      "when": "One time",
+      "short": "Where the business stands, what holds it back and what comes first.",
+      "for": "Companies that know something is off, or that want to grow, and need clarity before spending.",
+      "get": [
+        "A six-chapter report: summary, financial analysis, operational analysis, risks, opportunities and actions",
+        "Priorities in order, each with what to do, who does it and by when",
+        "A starting point to continue on your own or with us"
+      ],
+      "pay": "One-time fee, based on company size",
+      "cta": "Request an assessment"
+    },
+    {
+      "id": "monthly",
+      "tipo": "mensual",
+      "name": "Monthly service",
+      "when": "Every month",
+      "short": "Reporting, planning and financial leadership without a full-time hire.",
+      "for": "Companies that already need a finance director, but not a finance director's salary.",
+      "get": [
+        "A management report each month, with what changed and what to do",
+        "Budget, forecast and cash flow kept up to date",
+        "A fractional CFO for the important decisions"
+      ],
+      "pay": "Fixed monthly fee by service level, not by the hour",
+      "cta": "Request the monthly service"
+    },
+    {
+      "id": "projects",
+      "tipo": "consulta",
+      "name": "Projects",
+      "when": "By scope",
+      "short": "Specific changes in finance, operations, data or technology, until they are up and running.",
+      "for": "Companies with a defined problem that want it implemented, not just recommendations.",
+      "get": [
+        "Agreed scope, deliverables, owners and dates",
+        "Implementation alongside your team",
+        "Results measured against a baseline"
+      ],
+      "pay": "Project fee, set before work starts",
+      "cta": "Book a Consultation"
+    }
+  ],
+  "projects": {
+    "title": "Projects cover four areas.",
+    "intro": "Few problems fit in just one: a cash problem is often an inventory problem, and that is often a systems problem. That's why there is one plan and one person responsible."
+  },
+  "platform": {
+    "title": "The platform also works inside our services.",
+    "body": "For companies that invoice in Mexico, we use the Forcelis platform in the assessment and in each month's reports. If you later want to continue on your own, you subscribe to a plan and that's it.",
+    "cta": "See the platform"
   },
   "areas": [
     {
       "id": "financial",
-      "number": "01",
-      "name": "Financial Transformation & Advisory",
+      "name": "Finance",
       "short": "Stronger cash flow, profitability and financial control, with the leadership to sustain it.",
       "description": "We help you understand where the business makes and loses money, regain control of cash, and put the planning, controls and reporting in place that a growing company needs. When you need senior financial leadership without a full-time hire, we act as your CFO.",
       "problems": [
@@ -44,8 +101,7 @@
     },
     {
       "id": "operations",
-      "number": "02",
-      "name": "Business & Operational Transformation",
+      "name": "Operations and processes",
       "short": "Processes, structure and operating model redesigned to perform and to scale.",
       "description": "We look at how work actually gets done — processes, inventory, supply chain, roles and decisions — and redesign what slows the business down. The goal is an organization that runs with less friction today and is ready to grow tomorrow.",
       "problems": [
@@ -68,8 +124,7 @@
     },
     {
       "id": "data",
-      "number": "03",
-      "name": "Data, Analytics & Business Intelligence",
+      "name": "Data and reporting",
       "short": "Reliable numbers and clear dashboards, so decisions rest on facts.",
       "description": "We connect and reconcile the data your business already produces, define the indicators that matter, and build the reports, dashboards and forecasts your team will actually use.",
       "problems": [
@@ -92,8 +147,7 @@
     },
     {
       "id": "technology",
-      "number": "04",
-      "name": "IT & Digital Transformation",
+      "name": "Technology and automation",
       "short": "Systems that talk to each other, automated workflows and modern technology.",
       "description": "We define a practical digital roadmap and execute it: integrating your ERP and CRM, automating repetitive work, implementing or building software, and modernizing the infrastructure underneath.",
       "problems": [
@@ -117,16 +171,16 @@
       ]
     }
   ],
-  "together": {
-    "eyebrow": "How the areas connect",
-    "title": "Most business problems don't fit in one box.",
-    "body": "A cash flow problem is often an inventory problem, which is often a systems problem. That is why the four areas are delivered as one engagement, with one plan and one point of contact, and why we start with an assessment of the whole business.",
-    "approach": "See how we work"
+  "partnership": {
+    "title": "Strategic partnerships, in selected cases.",
+    "body": "With some companies that have growth potential, we can combine services with a negotiated equity stake. Each case is evaluated individually and is subject to due diligence, valuation, legal agreements and shareholder approval. It is never a requirement to work with us.",
+    "cta": "How partnerships work"
   },
+  "approach": "How we work",
   "closing": {
-    "title": "Not sure where to start?",
-    "body": "Tell us about the challenge in a consultation. If it makes sense, we'll propose a Business Assessment to define priorities before any larger engagement.",
+    "title": "Not sure which one you need?",
+    "body": "Tell us what's going on in the business. In a consultation we'll tell you whether an assessment, a project or just the platform makes sense.",
     "primary": "Book a Consultation",
-    "secondary": "Request a Business Assessment"
+    "secondary": "Request an assessment"
   }
 }

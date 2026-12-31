@@ -1,13 +1,13 @@
 {
   "brand": {
     "name": "Forcelis Group",
-    "tagline": "Socios en Transformación Empresarial y Alianzas Estratégicas"
+    "tagline": "Plataforma y servicios de control financiero"
   },
   "skipToContent": "Ir al contenido principal",
   "nav": {
     "home": "Inicio",
     "services": "Servicios",
-    "approach": "Nuestro enfoque",
+    "approach": "Cómo trabajamos",
     "partnerships": "Alianzas estratégicas",
     "about": "Nosotros",
     "contact": "Contacto",
@@ -16,7 +16,7 @@
     "platform": "Plataforma",
     "openMenu": "Abrir el menú de navegación",
     "closeMenu": "Cerrar el menú de navegación",
-    "cta": "Agenda una consulta",
+    "cta": "Solicita acceso",
     "app": "Entrar",
     "mainLabel": "Navegación principal"
   },
@@ -27,16 +27,16 @@
     "switchTo": "View this page in English"
   },
   "footer": {
-    "blurb": "Socio en transformación empresarial: capacidades financieras, operativas, de datos y de tecnología que trabajan juntas, y alianzas estratégicas selectivas con participación accionaria.",
+    "blurb": "Plataforma y servicios de control financiero. Convertimos los CFDI, los pagos y la contabilidad de una empresa en reportes claros y en decisiones.",
     "servicesHeading": "Servicios",
     "companyHeading": "Forcelis",
-    "platformHeading": "Plataforma para contadores",
+    "platformHeading": "Plataforma",
     "legalHeading": "Legal",
     "privacy": "Aviso de privacidad",
     "terms": "Términos de servicio",
     "linkedin": "LinkedIn",
     "copyright": "© 2026 Forcelis Group. Todos los derechos reservados.",
-    "disclaimer": "Forcelis presta servicios de transformación empresarial, consultoría y tecnología. No es un fondo de inversión ni un banco de inversión, no ofrece valores y no presta asesoría legal, fiscal ni de inversión. Tampoco lleva contabilidad ni presenta declaraciones. Cualquier participación accionaria se negocia caso por caso y está sujeta a due diligence, valuación, acuerdos legales y aprobación de los accionistas."
+    "disclaimer": "Forcelis ofrece una plataforma de análisis financiero y presta servicios de consultoría y tecnología. No lleva contabilidad ni presenta declaraciones, y no presta asesoría legal, fiscal ni de inversión. No es un fondo de inversión ni un banco de inversión y no ofrece valores. Cualquier participación accionaria se negocia caso por caso y está sujeta a due diligence, valuación, acuerdos legales y aprobación de los accionistas."
   },
   "labels": {
     "illustrative": "Datos ilustrativos",

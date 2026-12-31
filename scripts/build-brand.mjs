@@ -34,7 +34,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
-import opentype from 'opentype.js';
+import { anchoTexto, cargar, texto } from './trazos.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -71,10 +71,6 @@ const barras = (mono) =>
 const FUENTE_LOGO = join(root, 'node_modules/@fontsource/jost/files/jost-latin-500-normal.woff');
 const CAJA = { x: 97.76, y: 20.26, w: 154.6, h: 25.18 };
 
-const cargar = (file) => {
-  const buf = readFileSync(file);
-  return opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
-};
 const jost = cargar(FUENTE_LOGO);
 
 /**
@@ -96,15 +92,6 @@ function textoEnCaja(font, texto, caja) {
 
 const logo = textoEnCaja(jost, 'FORCELIS', CAJA);
 const LOGO_W = +(CAJA.x + CAJA.w).toFixed(2);
-
-/** Texto suelto a trazos (para la tarjeta social), alineado por la izquierda. */
-function texto(font, str, x, baseline, size, tracking = 0) {
-  return font.getPath(str, x, baseline, size, { tracking }).toPathData(2);
-}
-function anchoTexto(font, str, size, tracking = 0) {
-  const b = font.getPath(str, 0, 0, size, { tracking }).getBoundingBox();
-  return b.x2 - b.x1;
-}
 
 // --- Archivos SVG de marca ---------------------------------------------------
 const cabecera = (w, h, titulo) =>
@@ -210,35 +197,57 @@ writeFileSync(join(root, 'public/favicon.ico'), Buffer.concat([header, dir, ...p
 const touch = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" fill="${NEGRO}"/><g transform="translate(${(90 - SIMBOLO_W * 0.55).toFixed(2)} ${(90 - SIMBOLO_H * 0.55).toFixed(2)}) scale(1.1)">${barras()}</g></svg>`;
 await sharp(Buffer.from(touch)).png({ compressionLevel: 9 }).toFile(join(root, 'public/apple-touch-icon.png'));
 
-// --- Tarjeta para redes (og-image) ------------------------------------------
+// --- Tarjetas para redes (og-image) -----------------------------------------
 // Fondo negro, logotipo en blanco con el símbolo en sus colores (como el botón
-// negro de la hoja de marca), una franja del patrón abajo y el dominio. Sin
-// frase: la misma imagen sirve para la página en español y en inglés.
+// negro de la hoja de marca), qué hace Forcelis, el dominio y una franja del
+// patrón abajo. Una por idioma, porque lleva la frase de la marca: es lo que ve
+// quien recibe un enlace por WhatsApp o LinkedIn antes de abrirlo. La frase se
+// lee del diccionario (`brand.tagline`) para que no haya dos versiones.
 const OG_W = 1200;
 const OG_H = 630;
-const escala = 3.2;
-const logoAncho = LOGO_W * escala;
-const logoX = (OG_W - logoAncho) / 2;
-const logoY = 150;
-const dominio = 'forcelis-group.com';
-const jost400 = cargar(join(root, 'node_modules/@fontsource/jost/files/jost-latin-400-normal.woff'));
-const domSize = 28;
-const domTracking = 80;
-const domX = logoX + CAJA.x * escala;
+const escala = 2.7;
+const logoX = 96;
+const logoY = 96;
 const franja = 44;
+const jost400 = cargar(join(root, 'node_modules/@fontsource/jost/files/jost-latin-400-normal.woff'));
 
-const og = `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}" viewBox="0 0 ${OG_W} ${OG_H}">
+/** Parte la frase en líneas que quepan en `max`. */
+function lineas(font, str, size, max) {
+  const salida = [];
+  let actual = '';
+  for (const palabra of str.split(' ')) {
+    const prueba = actual ? `${actual} ${palabra}` : palabra;
+    if (actual && anchoTexto(font, prueba, size) > max) {
+      salida.push(actual);
+      actual = palabra;
+    } else actual = prueba;
+  }
+  return [...salida, actual];
+}
+
+for (const [idioma, archivo] of [
+  ['es', 'og-image.png'],
+  ['en', 'og-image-en.png'],
+]) {
+  const { brand } = JSON.parse(readFileSync(join(root, `src/locales/${idioma}/common.json`), 'utf8'));
+  const cuerpo = 58;
+  const frase = lineas(jost400, brand.tagline, cuerpo, 760)
+    .map((l, i) => `<path fill="${BLANCO}" d="${texto(jost400, l, logoX, 428 + i * cuerpo * 1.15, cuerpo)}"/>`)
+    .join('');
+  const og = `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}" viewBox="0 0 ${OG_W} ${OG_H}">
   <defs>
     <pattern id="p" patternUnits="userSpaceOnUse" width="${PATRON_W / 2}" height="${PATRON_H / 2}">
       <g transform="scale(0.5)">${patron}</g>
     </pattern>
   </defs>
   <rect width="${OG_W}" height="${OG_H}" fill="${NEGRO}"/>
-  <g transform="translate(${logoX.toFixed(2)} ${logoY}) scale(${escala})">${barras()}<path fill="${BLANCO}" d="${logo.d}"/></g>
-  <path fill="${ARENA}" d="${texto(jost400, dominio, domX, logoY + 66 * escala, domSize, domTracking)}"/>
+  <g transform="translate(${logoX} ${logoY}) scale(${escala})">${barras()}<path fill="${BLANCO}" d="${logo.d}"/></g>
+  ${frase}
+  <path fill="${ARENA}" d="${texto(jost400, 'forcelis-group.com', OG_W - logoX - anchoTexto(jost400, 'forcelis-group.com', 28, 40), logoY + 18, 28, 40)}"/>
   <rect y="${OG_H - franja}" width="${OG_W}" height="${franja}" fill="url(#p)"/>
 </svg>`;
-await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(join(root, 'public/og-image.png'));
+  await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(join(root, 'public', archivo));
+}
 
 console.log(
   `marca: logotipo Jost 500 a ${logo.size.toFixed(2)} u, interletrado ${logo.tracking.toFixed(0)}/1000 em; ` +

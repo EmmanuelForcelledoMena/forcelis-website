@@ -1,24 +1,29 @@
 {
   "meta": {
-    "title": "Nosotros — Una forma distinta de transformar empresas | Forcelis Group",
-    "description": "Forcelis Group ayuda a las empresas a fortalecer su desempeño y crecer, uniendo experiencia financiera, mejora operativa, inteligencia de negocios y tecnología."
+    "title": "Nosotros — Quién está detrás de Forcelis",
+    "description": "Forcelis Group desarrolla una plataforma de control financiero y presta servicios de diagnóstico, dirección financiera mensual y proyectos para empresas."
   },
   "hero": {
     "eyebrow": "Sobre Forcelis",
-    "title": "Una forma distinta de transformar empresas.",
-    "subtitle": "Una transformación de verdad requiere más que recomendaciones: requiere ejecución, responsabilidad y una visión de largo plazo."
+    "title": "Que los números de tu empresa sirvan para decidir.",
+    "subtitle": "Desarrollamos una plataforma de control financiero y trabajamos con las empresas que necesitan algo más que un reporte."
   },
   "company": {
     "title": "Quiénes somos",
     "paragraphs": [
-      "Forcelis Group se fundó en Estonia en 2024 con un objetivo: ayudar a las empresas a fortalecer su desempeño y a crecer.",
-      "Nuestro enfoque une experiencia financiera, mejora operativa, inteligencia de negocios y tecnología para resolver los retos de la empresa de forma integrada.",
-      "Creemos que una transformación de verdad requiere más que recomendaciones: requiere ejecución, responsabilidad y una visión de largo plazo."
+      "Forcelis Group se fundó en Estonia en 2024 con un objetivo: ayudar a las empresas a entender su desempeño y a crecer.",
+      "En México, cada factura, pago y póliza ya queda registrada. Casi nunca se usa para algo más que cumplir. Construimos la plataforma para convertir esa información en respuestas: cuánto gana la empresa, quién le debe, qué se encareció y qué no cuadra.",
+      "Hay empresas que con eso avanzan solas y otras que necesitan un equipo. Para ellas están el diagnóstico, el servicio mensual y los proyectos."
     ]
   },
   "capabilities": {
-    "title": "Lo que reunimos",
-    "items": ["Experiencia financiera", "Mejora operativa", "Inteligencia de negocios", "Tecnología"]
+    "title": "Lo que hacemos",
+    "items": [
+      "Plataforma de control financiero",
+      "Diagnóstico empresarial",
+      "Servicio mensual",
+      "Proyectos"
+    ]
   },
   "founder": {
     "eyebrow": "Fundador",
@@ -53,8 +58,8 @@
   "linkedinCompany": "Sigue a Forcelis Group en LinkedIn",
   "closing": {
     "title": "Platiquemos de tu empresa.",
-    "body": "Agenda una consulta para hablar del reto que enfrentas y de si Forcelis es el socio adecuado.",
+    "body": "Agenda una consulta para hablar de lo que necesitas, o conoce primero la plataforma.",
     "primary": "Agenda una consulta",
-    "secondary": "Conoce nuestros servicios"
+    "secondary": "Conocer la plataforma"
   }
 }

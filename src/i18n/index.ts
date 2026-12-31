@@ -10,7 +10,7 @@
  *    una clave, no compila. `npm run i18n:check` vigila además el largo de las
  *    listas.
  *
- *  - SOLO ESPAÑOL: la plataforma para contadores. Se piden con `es(ns)`.
+ *  - SOLO ESPAÑOL: la página para contadores y los precios. Se piden con `es(ns)`.
  */
 import type { Lang } from './routes';
 
@@ -23,6 +23,7 @@ import enAbout from '../locales/en/about.json';
 import enContact from '../locales/en/contact.json';
 import enThanks from '../locales/en/thanks.json';
 import enLegal from '../locales/en/legal.json';
+import enPlatform from '../locales/en/platform.json';
 
 import esCommon from '../locales/es/common.json';
 import esHome from '../locales/es/home.json';
@@ -47,6 +48,7 @@ const EN = {
   contact: enContact,
   thanks: enThanks,
   legal: enLegal,
+  platform: enPlatform,
 };
 
 type Paralelos = typeof EN;
@@ -63,12 +65,12 @@ const ES: Paralelos = {
   contact: esContact,
   thanks: esThanks,
   legal: esLegal,
+  platform: esPlatform,
 };
 
 const SOLO_ES = {
   advisors: esAdvisors,
   pricing: esPricing,
-  platform: esPlatform,
 };
 
 /** Diccionario de una página paralela en un idioma: `t(lang, 'home').hero.title`. */

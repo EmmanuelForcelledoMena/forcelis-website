@@ -1,25 +1,22 @@
 {
   "meta": {
-    "title": "Contact — Book a Business Consultation | Forcelis Group",
-    "description": "Book a consultation with Forcelis directly in our calendar, or send a meeting request and we'll confirm a time by email."
+    "title": "Contact — Request access or book a consultation | Forcelis",
+    "description": "Request access to the Forcelis platform, ask for an assessment or book a consultation. We reply within one business day."
   },
   "hero": {
     "eyebrow": "Contact",
-    "title": "Book a Business Consultation.",
-    "subtitle": "Tell us about the challenge your business is facing. Choose a time in our calendar, or send a request and we'll confirm a meeting with you."
+    "title": "What do you need?",
+    "subtitle": "Request access to the platform or tell us about your business. We reply within one business day."
   },
   "booking": {
-    "eyebrow": "Option 1",
-    "title": "Book directly in our calendar",
-    "body": "Our booking page runs on Google Calendar. You'll see the times actually available and get a confirmation from Google when you book.",
-    "steps": ["Select a date", "Select a time", "Enter your name and business email", "Confirm the appointment"],
-    "cta": "Open the booking calendar",
+    "title": "Prefer to talk it through?",
+    "body": "Choose a time in our calendar and Google sends you the confirmation.",
+    "cta": "Open the calendar",
     "note": "Opens Google Calendar in a new tab."
   },
   "request": {
-    "eyebrow": "Option 2",
-    "title": "Send a meeting request",
-    "body": "Prefer to share some context first? Fill in this form. The meeting is subject to confirmation: we'll reply by email within one business day to agree on a time."
+    "title": "Send your request",
+    "body": "It takes a minute. We'll reply by email with the next step."
   },
   "form": {
     "legend": "About you and your company",
@@ -31,18 +28,19 @@
     "country": "Country",
     "industry": "Industry",
     "industryPlaceholder": "Manufacturing, distribution, services…",
-    "challenge": "Main business challenge",
-    "challengeHint": "A sentence or two is enough.",
-    "area": "Service of interest",
-    "areaPlaceholder": "Select an area",
+    "challenge": "How can we help?",
+    "challengeHint": "A sentence or two is enough. If it's about the platform, tell us how many companies you manage.",
+    "area": "What are you interested in?",
+    "areaPlaceholder": "Choose an option",
     "areaOptions": {
-      "financiera": "Financial Transformation & Advisory",
-      "operativa": "Business & Operational Transformation",
-      "datos": "Data, Analytics & Business Intelligence",
-      "tecnologia": "IT & Digital Transformation",
-      "alianza": "Strategic Equity Partnership",
+      "plataforma": "Access to the platform",
       "evaluacion": "Business Assessment",
-      "plataforma": "Forcelis platform for accountants",
+      "mensual": "Monthly service",
+      "financiera": "Finance project",
+      "operativa": "Operations project",
+      "datos": "Data project",
+      "tecnologia": "Technology project",
+      "alianza": "Strategic partnership",
       "otra": "Not sure yet"
     },
     "preferred": "Preferred meeting date or time",
@@ -53,17 +51,17 @@
     "consentLink": "Privacy Notice",
     "submit": "Send request",
     "submitting": "Sending…",
-    "confirmNote": "This doesn't book a meeting yet: we'll confirm the time with you by email.",
+    "confirmNote": "If you ask for a meeting, we'll confirm the time by email.",
     "planSelected": "Plan you're interested in: {plan}.",
     "successTitle": "Request sent.",
-    "successBody": "Thank you. We'll reply to the email you left to confirm a time.",
+    "successBody": "Thank you. We'll reply to the email you left.",
     "errorTitle": "The request couldn't be sent.",
     "errorBody": "Something went wrong on the way. Try again in a few minutes, or book directly in the calendar.",
     "unconfiguredTitle": "The form isn't connected yet.",
     "unconfiguredBody": "This site has no form service configured, so nothing would be delivered. In the meantime, book directly in the calendar.",
     "errors": {
       "required": "This field is required.",
-      "area": "Select the service you're interested in.",
+      "area": "Choose what you're interested in.",
       "email": "Enter a valid email — for example, name@company.com",
       "emailTypo": "Did you mean {suggestion}?",
       "emailTypoAction": "Use it",
@@ -72,22 +70,54 @@
       "summaryOne": "One field needs your attention.",
       "summaryMany": "{n} fields need your attention.",
       "tooFast": "One moment: press Send again in a couple of seconds."
+    },
+    "more": "Add more context",
+    "areaGroups": {
+      "platform": "Platform",
+      "services": "Services",
+      "projects": "Projects",
+      "other": "Other topics"
+    },
+    "requested": {
+      "prueba": "You're requesting the free platform months for advisors.",
+      "acceso": "You're requesting access to the platform.",
+      "evaluacion": "You're requesting a Business Assessment.",
+      "mensual": "You're requesting the monthly service.",
+      "alianza": "You'd like to explore a strategic partnership."
     }
   },
   "next": {
     "title": "What happens next",
     "steps": [
-      { "title": "We review your request", "body": "We read it ourselves and reply within one business day." },
-      { "title": "Consultation", "body": "A conversation to understand the business and the challenge." },
-      { "title": "Assessment and proposal", "body": "If it makes sense, a Business Assessment and a proposal with scope, deliverables and fees." }
+      {
+        "title": "We read your request",
+        "body": "We read it ourselves, not an automated system."
+      },
+      {
+        "title": "We reply by email",
+        "body": "Within one business day. For the platform, with the steps to get in; for a service, with a proposed time to talk."
+      },
+      {
+        "title": "We start",
+        "body": "With your account active, or with the scope and fees in writing."
+      }
     ]
   },
   "assurance": {
     "title": "Before you write",
     "items": [
-      { "title": "No obligation", "body": "The first consultation commits you to nothing." },
-      { "title": "Confidential", "body": "What you share stays between us, whether or not there's an engagement." },
-      { "title": "No credentials", "body": "We never ask for passwords or access to your systems through this form." }
+      {
+        "title": "No obligation",
+        "body": "The first consultation commits you to nothing."
+      },
+      {
+        "title": "Confidential",
+        "body": "What you share stays between us, whether or not there's an engagement."
+      },
+      {
+        "title": "No credentials",
+        "body": "We never ask for passwords or access to your systems through this form."
+      }
     ]
   },
   "linkedin": "Forcelis Group on LinkedIn"

@@ -1,0 +1,56 @@
+---
+/**
+ * Lo que entrega la plataforma, en pequeño: tres hallazgos con su cifra y su
+ * acción. Va en la cabecera de la portada para que se entienda qué es el
+ * producto antes de leer nada más.
+ *
+ * Los tres salen de reglas que existen en el producto (compresión de margen,
+ * insumos por encima de la inflación, cartera vencida). Las cifras son
+ * inventadas, van etiquetadas como tales y cuadran con el tablero de
+ * `DashboardPreview`: de 32.6% de margen en el primer semestre a 30.6% en el
+ * segundo hay −2.1 puntos.
+ */
+interface Props {
+  title: string;
+  company: string;
+  actionLabel: string;
+  items: readonly { title: string; figure: string; action: string }[];
+  footer: string;
+  illustrativeLabel: string;
+}
+
+const { title, company, actionLabel, items, footer, illustrativeLabel } = Astro.props;
+---
+
+<figure
+  class="reveal overflow-hidden rounded-card bg-panel text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]"
+  data-reveal-delay="160"
+>
+  <figcaption class="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
+    <div>
+      <p class="text-sm font-semibold">{title}</p>
+      <p class="mt-0.5 text-xs text-muted">{company}</p>
+    </div>
+    <span
+      class="shrink-0 rounded-md border border-line-strong px-2 py-1 text-[0.625rem] font-medium tracking-[0.08em] text-muted uppercase"
+    >
+      {illustrativeLabel}
+    </span>
+  </figcaption>
+  <ul class="divide-y divide-line">
+    {
+      items.map((item) => (
+        <li class="px-5 py-4 sm:px-6">
+          <div class="flex items-baseline justify-between gap-5">
+            <p class="text-[0.9375rem] leading-snug font-medium">{item.title}</p>
+            <p class="tnum shrink-0 font-display text-xl leading-none font-medium text-brand-text">{item.figure}</p>
+          </div>
+          <p class="mt-2 text-[0.8125rem] leading-relaxed text-muted">
+            <span class="font-semibold text-ink">{actionLabel}:</span> {item.action}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="border-t border-line bg-panel-alt px-5 py-3 text-xs text-muted sm:px-6">{footer}</p>
+</figure>

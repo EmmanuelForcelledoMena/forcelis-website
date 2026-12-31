@@ -1,26 +1,83 @@
 {
   "meta": {
-    "title": "Servicios — Transformación financiera, operativa, de datos y digital | Forcelis Group",
-    "description": "Transformación financiera y CFO externo, transformación empresarial y operativa, inteligencia de negocios y analítica, y tecnología y transformación digital, en un solo proyecto coordinado."
+    "title": "Servicios — Diagnóstico, servicio mensual y proyectos | Forcelis",
+    "description": "Tres servicios de Forcelis con alcance y entregables definidos: diagnóstico empresarial, servicio mensual con dirección financiera externa, y proyectos de finanzas, operación, datos y tecnología."
   },
   "hero": {
     "eyebrow": "Servicios",
-    "title": "Capacidades integradas. Un solo socio de transformación.",
-    "subtitle": "Cuatro áreas que trabajan juntas: finanzas, operación, datos y tecnología. En lugar de coordinar a cuatro proveedores, trabajas con un solo equipo."
+    "title": "Cuando prefieres que lo hagamos contigo.",
+    "subtitle": "Tres servicios con alcance y entregables definidos. Lo normal es empezar por el diagnóstico y seguir solo si te conviene."
   },
   "labels": {
     "services": "Qué hacemos",
     "problems": "Qué resuelve",
-    "learnMore": "Ver más",
     "cta": "Agenda una consulta",
-    "assessment": "Solicita una evaluación empresarial",
-    "onThisPage": "Áreas de servicio"
+    "assessment": "Solicita un diagnóstico",
+    "onThisPage": "Servicios en esta página",
+    "for": "Para quién",
+    "get": "Qué recibes",
+    "pay": "Cómo se paga"
+  },
+  "offers": [
+    {
+      "id": "diagnostico",
+      "tipo": "evaluacion",
+      "name": "Diagnóstico empresarial",
+      "when": "Una vez",
+      "short": "Dónde está la empresa, qué la frena y qué va primero.",
+      "for": "Empresas que saben que algo no va bien, o que quieren crecer, y necesitan claridad antes de gastar.",
+      "get": [
+        "Informe en seis capítulos: resumen, análisis financiero, análisis operativo, riesgos, oportunidades y acciones",
+        "Prioridades en orden, cada una con qué hacer, quién lo hace y para cuándo",
+        "La base para seguir por tu cuenta o con nosotros"
+      ],
+      "pay": "Pago único, según el tamaño de la empresa",
+      "cta": "Solicita un diagnóstico"
+    },
+    {
+      "id": "mensual",
+      "tipo": "mensual",
+      "name": "Servicio mensual",
+      "when": "Cada mes",
+      "short": "Reportes, planeación y dirección financiera sin contratar un puesto de tiempo completo.",
+      "for": "Empresas que ya necesitan un director financiero, pero no un sueldo de director financiero.",
+      "get": [
+        "Reporte gerencial del mes, con lo que cambió y qué hacer",
+        "Presupuesto, pronóstico y flujo de efectivo al día",
+        "CFO externo para las decisiones importantes"
+      ],
+      "pay": "Mensualidad fija por nivel de servicio, no por horas",
+      "cta": "Solicita el servicio mensual"
+    },
+    {
+      "id": "proyectos",
+      "tipo": "consulta",
+      "name": "Proyectos",
+      "when": "Por alcance",
+      "short": "Cambios concretos en finanzas, operación, datos o tecnología, hasta dejarlos funcionando.",
+      "for": "Empresas con un problema definido y que quieren implementarlo, no solo recibir recomendaciones.",
+      "get": [
+        "Alcance, entregables, responsables y fechas acordados",
+        "Implementación junto con tu equipo",
+        "Medición contra un punto de partida"
+      ],
+      "pay": "Honorarios por proyecto, fijados antes de empezar",
+      "cta": "Agenda una consulta"
+    }
+  ],
+  "projects": {
+    "title": "Los proyectos cubren cuatro áreas.",
+    "intro": "Casi ningún problema cabe en una sola: uno de efectivo suele ser de inventario, y ese, de sistemas. Por eso hay un solo plan y un solo responsable."
+  },
+  "platform": {
+    "title": "La plataforma también trabaja en los servicios.",
+    "body": "Para empresas que facturan en México, usamos la plataforma Forcelis en el diagnóstico y en los reportes de cada mes. Si después quieres seguir por tu cuenta, contratas un plan y listo.",
+    "cta": "Conocer la plataforma"
   },
   "areas": [
     {
       "id": "finanzas",
-      "number": "01",
-      "name": "Transformación Financiera y Asesoría",
+      "name": "Finanzas",
       "short": "Flujo de efectivo, rentabilidad y control financiero más sólidos, con la dirección para sostenerlos.",
       "description": "Te ayudamos a entender dónde gana y dónde pierde dinero la empresa, a recuperar el control del efectivo y a poner en marcha la planeación, los controles y los reportes que necesita una empresa en crecimiento. Cuando necesitas dirección financiera sin contratar a alguien de tiempo completo, actuamos como tu CFO externo.",
       "problems": [
@@ -44,8 +101,7 @@
     },
     {
       "id": "operaciones",
-      "number": "02",
-      "name": "Transformación Empresarial y Operativa",
+      "name": "Operación y procesos",
       "short": "Procesos, estructura y modelo operativo rediseñados para rendir y para crecer.",
       "description": "Revisamos cómo se trabaja de verdad —procesos, inventario, cadena de suministro, roles y decisiones— y rediseñamos lo que frena a la empresa. El objetivo es una organización que hoy opere con menos fricción y mañana esté lista para crecer.",
       "problems": [
@@ -68,8 +124,7 @@
     },
     {
       "id": "datos",
-      "number": "03",
-      "name": "Datos, Analítica e Inteligencia de Negocios",
+      "name": "Datos y reportes",
       "short": "Números confiables y tableros claros, para decidir con hechos.",
       "description": "Conectamos y conciliamos los datos que tu empresa ya genera, definimos los indicadores que importan y construimos los reportes, tableros y pronósticos que tu equipo de verdad va a usar.",
       "problems": [
@@ -92,8 +147,7 @@
     },
     {
       "id": "tecnologia",
-      "number": "04",
-      "name": "Tecnología y Transformación Digital",
+      "name": "Tecnología y automatización",
       "short": "Sistemas que se comunican, flujos automatizados y tecnología moderna.",
       "description": "Definimos una ruta digital práctica y la ejecutamos: integramos tu ERP y tu CRM, automatizamos el trabajo repetitivo, implementamos o desarrollamos software y modernizamos la infraestructura que lo sostiene.",
       "problems": [
@@ -117,16 +171,16 @@
       ]
     }
   ],
-  "together": {
-    "eyebrow": "Cómo se conectan las áreas",
-    "title": "Casi ningún problema de negocio cabe en una sola caja.",
-    "body": "Un problema de flujo de efectivo suele ser un problema de inventario, que a su vez suele ser un problema de sistemas. Por eso las cuatro áreas se entregan como un solo proyecto, con un plan y un responsable, y por eso empezamos con una evaluación de toda la empresa.",
-    "approach": "Conoce cómo trabajamos"
+  "partnership": {
+    "title": "Alianzas estratégicas, en casos seleccionados.",
+    "body": "Con algunas empresas con potencial de crecimiento podemos combinar servicios con una participación accionaria negociada. Se evalúa caso por caso, está sujeta a due diligence, valuación, acuerdos legales y aprobación de los accionistas, y nunca es un requisito para trabajar con nosotros.",
+    "cta": "Cómo funcionan las alianzas"
   },
+  "approach": "Cómo trabajamos",
   "closing": {
-    "title": "¿No sabes por dónde empezar?",
-    "body": "Cuéntanos el reto en una consulta. Si tiene sentido, te proponemos una evaluación empresarial para definir prioridades antes de cualquier proyecto más grande.",
+    "title": "¿No sabes cuál necesitas?",
+    "body": "Cuéntanos qué está pasando en la empresa. En una consulta te decimos si conviene un diagnóstico, un proyecto o solo la plataforma.",
     "primary": "Agenda una consulta",
-    "secondary": "Solicita una evaluación empresarial"
+    "secondary": "Solicita un diagnóstico"
   }
 }

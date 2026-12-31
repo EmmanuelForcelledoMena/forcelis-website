@@ -16,29 +16,28 @@ import { path, type Lang } from '../i18n/routes';
  * Tipos de solicitud. Son los mismos en los dos idiomas: son identificadores,
  * no texto.
  *
- *   consulta    agendar una consulta (la acción principal del sitio)
- *   evaluacion  pedir un Business Assessment / evaluación empresarial
+ *   consulta    agendar una consulta (servicios y proyectos)
+ *   evaluacion  pedir un diagnóstico empresarial / Business Assessment
+ *   mensual     pedir el servicio mensual
  *   alianza     explorar una alianza estratégica
- *   asesor      contador o consultor interesado en la plataforma (solo ES)
- *   prueba      los meses gratis de la plataforma (solo ES)
+ *   acceso      pedir acceso a la plataforma (la acción principal del sitio)
+ *   asesor      pedir un plan de la plataforma para un despacho (solo ES)
+ *   prueba      los meses gratis de la plataforma para asesores
  */
-export const TIPOS = ['consulta', 'evaluacion', 'alianza', 'asesor', 'prueba'] as const;
+export const TIPOS = ['consulta', 'evaluacion', 'mensual', 'alianza', 'acceso', 'asesor', 'prueba'] as const;
 export type Tipo = (typeof TIPOS)[number];
 
 /**
- * Áreas de interés del formulario. Las cuatro áreas de servicio, más la alianza
- * estratégica, la evaluación y, solo en español, la plataforma.
+ * Lo que ofrece el formulario, agrupado como se vende: la plataforma, los
+ * servicios, los proyectos por área y lo demás.
  */
-export const AREAS = [
-  'financiera',
-  'operativa',
-  'datos',
-  'tecnologia',
-  'alianza',
-  'evaluacion',
-  'plataforma',
-  'otra',
-] as const;
+export const GRUPOS_AREAS = {
+  platform: ['plataforma'],
+  services: ['evaluacion', 'mensual'],
+  projects: ['financiera', 'operativa', 'datos', 'tecnologia'],
+  other: ['alianza', 'otra'],
+} as const;
+export const AREAS = Object.values(GRUPOS_AREAS).flat();
 export type Area = (typeof AREAS)[number];
 
 /** Planes de la plataforma que se pueden pedir desde una tarjeta (`?plan=`). */
@@ -53,7 +52,8 @@ export function contacto(tipo: Tipo, lang: Lang, extra?: { plan?: Plan['id']; ar
   const q = new URLSearchParams({ tipo });
   if (extra?.plan) q.set('plan', extra.plan);
   if (extra?.area) q.set('area', extra.area);
-  return `${path('contact', lang)}?${q.toString()}`;
+  // `#solicitud`: quien ya eligió aterriza en el formulario, no en la cabecera.
+  return `${path('contact', lang)}?${q.toString()}#solicitud`;
 }
 
 /** «Agenda una consulta»: la agenda si hay liga; si no, el formulario. */
@@ -61,7 +61,12 @@ export function agenda(lang: Lang, tipo: Tipo = 'consulta'): string {
   return negocio.url_agenda || contacto(tipo, lang);
 }
 
-/** «Solicita una evaluación empresarial». */
+/** «Solicita acceso» a la plataforma: la acción principal del sitio. */
+export function acceso(lang: Lang): string {
+  return contacto('acceso', lang);
+}
+
+/** «Solicita un diagnóstico». */
 export function evaluacion(lang: Lang): string {
   return contacto('evaluacion', lang);
 }
@@ -73,12 +78,13 @@ export function alianza(lang: Lang): string {
 
 /** Solicitar un plan de la plataforma desde su tarjeta. */
 export function solicitarPlan(plan: Plan['id'], lang: Lang): string {
-  return contacto('asesor', lang, { plan });
+  // Individual es para el dueño de una empresa; los demás, para un asesor.
+  return contacto(plan === 'individual' ? 'acceso' : 'asesor', lang, { plan });
 }
 
 /** «Quiero mis 3 meses gratis». */
-export function pedirPrueba(): string {
-  return contacto('prueba', 'es');
+export function pedirPrueba(lang: Lang = 'es'): string {
+  return contacto('prueba', lang);
 }
 
 /** Si la liga sale del sitio, el enlace necesita `rel` y `target` propios. */

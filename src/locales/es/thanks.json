@@ -4,14 +4,16 @@
     "description": "Recibimos tu solicitud."
   },
   "title": "Gracias. Te respondemos en menos de un día hábil.",
-  "body": "Leemos cada solicitud nosotros mismos. Tu reunión no queda agendada hasta que te confirmemos el horario por correo.",
+  "body": "Leemos cada solicitud nosotros mismos. Si pediste una reunión, no queda agendada hasta que te confirmemos el horario por correo.",
   "scheduleCta": "¿Prefieres agendar ya? Abre el calendario",
   "types": {
     "consulta": "Te respondemos para confirmar el horario de tu consulta.",
-    "evaluacion": "Te respondemos con cómo funcionaría una evaluación empresarial para tu empresa y lo que necesitaríamos de tu lado.",
+    "evaluacion": "Te respondemos con cómo funcionaría un diagnóstico para tu empresa y qué información necesitaríamos.",
     "alianza": "Te respondemos para acordar una primera conversación, confidencial, sobre una posible alianza estratégica.",
-    "asesor": "Te respondemos con cómo se vería la plataforma para tus clientes.",
-    "prueba": "Te respondemos con los pasos para activar tus meses gratis de la plataforma."
+    "asesor": "Te respondemos con los pasos para activar tu plan.",
+    "prueba": "Te respondemos con los pasos para activar tus meses gratis de la plataforma.",
+    "acceso": "Te respondemos con los pasos para entrar a la plataforma.",
+    "mensual": "Te respondemos para acordar una consulta sobre el servicio mensual."
   },
   "backHome": "Volver al inicio"
 }

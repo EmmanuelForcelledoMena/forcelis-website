@@ -3,29 +3,40 @@
 Sitio de **Forcelis**, estático y publicado en GitHub Pages sobre el dominio
 `forcelis-group.com`.
 
-Forcelis se presenta como **Business Transformation & Strategic Equity
-Partners / Socios en Transformación Empresarial y Alianzas Estratégicas**:
-servicios financieros, operativos, de datos y de tecnología para empresas
-establecidas, y alianzas estratégicas selectivas con participación accionaria.
+Forcelis es una **plataforma y servicios de control financiero**
+(*Financial control platform and services*). El sitio explica dos formas de
+trabajar, siempre en este orden:
 
-| Página | Inglés | Español |
+1. **Plataforma** — «lo haces tú». Suscripción mensual por número de empresas,
+   para contadores, despachos, consultores y empresas que facturan en México.
+2. **Servicios** — «lo hacemos contigo». Diagnóstico empresarial (una vez),
+   servicio mensual y proyectos. Se cotizan por alcance.
+
+Las alianzas estratégicas con participación accionaria siguen existiendo como
+caso selectivo: se enlazan desde Servicios y el pie, no desde el menú.
+
+| Página | Español | Inglés |
 |---|---|---|
-| Inicio | `/en/` | `/es/` |
-| Servicios | `/en/services/` | `/es/servicios/` |
-| Nuestro enfoque | `/en/our-approach/` | `/es/nuestro-enfoque/` |
-| Alianzas estratégicas | `/en/strategic-partnerships/` | `/es/alianzas-estrategicas/` |
-| Nosotros | `/en/about/` | `/es/nosotros/` |
-| Contacto | `/en/contact/` | `/es/contacto/` |
+| Inicio | `/es/` | `/en/` |
+| Plataforma | `/es/plataforma/` | `/en/platform/` |
+| Para contadores | `/es/para-asesores/` | — |
+| Servicios | `/es/servicios/` | `/en/services/` |
+| Precios | `/es/precios/` | — |
+| Nosotros | `/es/nosotros/` | `/en/about/` |
+| Contacto | `/es/contacto/` | `/en/contact/` |
+| Cómo trabajamos | `/es/nuestro-enfoque/` | `/en/our-approach/` |
+| Alianzas estratégicas | `/es/alianzas-estrategicas/` | `/en/strategic-partnerships/` |
 
-Las páginas de los dos idiomas son **traducción una de otra** (con `hreflang`).
-Aparte, solo en español y fuera del menú, sigue la **plataforma de análisis
-para contadores**: `/es/para-asesores/`, `/es/precios/`, `/es/plataforma/`.
+Las páginas que existen en los dos idiomas son **traducción una de otra** (con
+`hreflang`). Precios y la página para contadores están solo en español porque el
+producto está en español; desde el inglés se enlazan avisándolo.
 
 El pie de todas las páginas aclara que Forcelis no es un fondo ni un banco de
 inversión, no ofrece valores y no da asesoría legal, fiscal ni de inversión.
 
-Registros: [`CHANGELOG-transformacion-empresarial.md`](CHANGELOG-transformacion-empresarial.md)
-(etapa actual), [`CHANGELOG-rebranding.md`](CHANGELOG-rebranding.md) (marca) y lo
+Registros: [`CHANGELOG-modelo-plataforma.md`](CHANGELOG-modelo-plataforma.md)
+(etapa actual), [`CHANGELOG-transformacion-empresarial.md`](CHANGELOG-transformacion-empresarial.md)
+(anterior), [`CHANGELOG-rebranding.md`](CHANGELOG-rebranding.md) (marca) y lo
 que falta por resolver en [`PENDIENTES.md`](PENDIENTES.md).
 
 ---
@@ -72,13 +83,13 @@ de subir nada.
 src/
 ├── config/
 │   ├── negocio.ts    agenda, LinkedIn, precios de la plataforma e IDs — archivo único
-│   └── enlaces.ts    botones de consulta, evaluación y alianza, con su `?tipo=`
+│   └── enlaces.ts    botones de acceso, consulta, diagnóstico y alianza, con su `?tipo=`
 ├── i18n/
 │   ├── routes.ts     páginas por idioma, menú, equivalencias (hreflang)
-│   └── index.ts      diccionarios: t(lang, ns) para los paralelos, es(ns) para la plataforma
+│   └── index.ts      diccionarios: t(lang, ns) para los paralelos, es(ns) para precios y contadores
 ├── locales/
 │   ├── en/           un JSON por página en inglés
-│   └── es/           las mismas claves en español, más la plataforma (solo español)
+│   └── es/           las mismas claves en español, más precios y contadores (solo español)
 ├── components/
 │   ├── pages/        el cuerpo de cada página
 │   └── *.astro       barra, pie, logotipo, cabecera, tarjetas, diagramas, formulario
@@ -92,7 +103,7 @@ src/
 
 public/brand/         simbolo.svg, logo-horizontal.svg, logo-horizontal-blanco.svg, patron.svg
 public/fonts/         Jost y Montserrat, servidas desde el propio dominio
-public/               CNAME, favicons, og-image.png
+public/               CNAME, favicons, og-image.png (español) y og-image-en.png
 src/assets/heroes/    fotografía de cabecera por página (opcional, ver su README)
 src/assets/equipo/    foto del fundador (opcional, ver su README)
 brand/linkedin/       recursos para la página de empresa en LinkedIn
@@ -141,10 +152,10 @@ apuntando a la URL vieja.
 
 ## Precios y oferta
 
-Los servicios de transformación empresarial **no publican precio**: se cotizan
-por proyecto, por iguala mensual, por desempeño o como alianza estratégica.
+Los servicios **no publican precio**: se cotizan por alcance. La página de
+Precios dice cómo se paga cada uno, con el mismo texto que Servicios.
 
-El único dinero publicado es el de la plataforma para contadores, y vive en
+El único dinero publicado es el de la plataforma, y vive en
 `src/config/negocio.ts`: los planes, la empresa adicional y la oferta de
 lanzamiento (`oferta_lanzamiento`: plan, meses gratis, cupo y el descuento
 posterior). `mostrar_precios: false` apaga esos importes en todas las páginas.
@@ -179,7 +190,7 @@ y el formulario los lee de su propia URL hacia campos ocultos. No se guarda
 nada, así que un prospecto que rechaza las cookies llega igual con su campaña.
 
 Los eventos que se registran —solo con consentimiento— son `agenda_click` al
-pulsar el botón de la barra y `generate_lead` al aterrizar en Gracias, este
+pulsar cualquier botón que abre la agenda y `generate_lead` al aterrizar en Gracias, este
 último con el `tipo` de solicitud como parámetro.
 
 ---
@@ -317,10 +328,10 @@ Evita que otra cuenta reclame el dominio en Pages:
 ## Antes de publicar
 
 - [ ] `npm run verify` — las seis comprobaciones, sin hallazgos
-- [ ] `npm run preview` — recorrer las tres líneas (consultoría, asesores, inglés)
+- [ ] `npm run preview` — recorrer plataforma, servicios e inglés
 - [ ] `PUBLIC_FORM_ENDPOINT` configurada y **probada con un envío real de cada
-      uno de los tipos** (diagnostico, expansion, mercado, asesor, prueba,
-      internacional), comprobando que el correo llega con su tipo y
+      uno de los tipos** (acceso, prueba, asesor, evaluacion, mensual,
+      consulta, alianza), comprobando que el correo llega con su tipo y
       sus `utm_*`
 - [ ] Aviso de privacidad y términos revisados por alguien de legal
 - [ ] **Antes de poner un identificador de analítica**, actualizar el apartado
@@ -332,10 +343,20 @@ Evita que otra cuenta reclame el dominio en Pages:
 
 ## Decisiones que conviene conocer antes de tocar el código
 
-**Ejecutivo y claro.** Inicio y Alianzas estratégicas abren con una cabecera
-negra con el símbolo en rojo; las demás páginas, con cabecera clara. La
-plataforma para contadores conserva su estilo oscuro. Lo decide la prop `tone`
-de `PageHero.astro` y `Cta.astro`.
+**La plataforma va primero.** Es la acción del botón de la barra («Solicita
+acceso») y la primera entrada del menú. «Agenda una consulta» es la acción de
+las páginas de servicios. Portada, Plataforma, Para contadores, Precios y
+Alianzas abren con cabecera negra; las demás, con cabecera clara. Lo decide la
+prop `tone` de `PageHero.astro` y `Cta.astro`.
+
+**«Control financiero», no «inteligencia financiera».** En México esa segunda
+expresión se asocia con la Unidad de Inteligencia Financiera, que persigue el
+lavado de dinero. La frase de la marca vive en `brand.tagline` y de ahí la leen
+el sitio, la imagen para redes y las portadas de LinkedIn.
+
+**Los hallazgos de ejemplo existen.** Los tres de la portada
+(`FindingsPanel.astro`) salen de reglas del producto y sus cifras cuadran con el
+tablero de `DashboardPreview.astro`. Si cambias unas, cambia las otras.
 
 **Alianzas con todas las advertencias a la vista.** La página de alianzas y los
 términos dicen que es selectiva, negociada caso por caso y sujeta a due
@@ -375,14 +396,10 @@ apaga sola si el observador del navegador no responde en dos segundos; el panel
 del score ya trae escritos el número y el ancho finales antes de animarse; el
 formulario funciona con un POST normal si el script no carga.
 
-**La página de plataforma separa lo que funciona de lo que no.** Lo que está en
-«Qué incluye» y en las capacidades técnicas está corriendo en el producto. La
-«Hoja de ruta» lista solo lo que está en desarrollo, con su etiqueta. Antes de
-mover algo de lista, verifícalo en el repositorio de la plataforma.
-
-**La marca propia del asesor está «por confirmar».** Mientras no se verifique en
-el producto, ninguna página promete que los entregables salen con la marca del
-asesor.
+**La página de plataforma separa lo que existe de lo que viene.** En «Qué
+puedes ver» y «Qué archivos lee» solo entra lo que ya está en el producto. «Lo
+que viene» lista lo que está en preparación, con su etiqueta. Antes de mover
+algo de lista, verifícalo en el repositorio de la plataforma.
 
 ---
 

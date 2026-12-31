@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Our Approach — The Forcelis Transformation Cycle | Forcelis Group",
-    "description": "How Forcelis works: assess, design, assemble, execute, measure and scale. Project-based, managed, performance-based and strategic equity engagement models."
+    "title": "How we work — The Forcelis cycle, from review to execution | Forcelis",
+    "description": "How Forcelis delivers its services: assess, design, assemble, execute, measure and scale, with agreed deliverables, owners and dates."
   },
   "hero": {
-    "eyebrow": "Our Approach",
-    "title": "More than advice.",
-    "titleAccent": "A partner in execution.",
-    "subtitle": "We connect strategy, financial expertise, operational execution, data and technology in one coordinated engagement, from identifying the problem to measuring the result."
+    "eyebrow": "How we work",
+    "title": "More than recommendations.",
+    "titleAccent": "We stay until it works.",
+    "subtitle": "This is how we work in an assessment, in the monthly service and in projects: finance, operations, data and technology in one plan, from the problem to a measured result."
   },
   "why": {
     "eyebrow": "Why Forcelis",
@@ -33,13 +33,13 @@
   },
   "cycle": {
     "eyebrow": "How we work",
-    "title": "The Forcelis Transformation Cycle",
+    "title": "The Forcelis cycle",
     "intro": "Six stages, in order. Not every engagement needs all six; the assessment tells us where to start.",
     "steps": [
       {
         "title": "Assess",
         "short": "Understand the company's financial, operational and technological position.",
-        "body": "We review financial statements, cash flow, processes, systems and data to understand where the business stands and what is holding it back."
+        "body": "We review financial statements, cash flow, processes, systems and data. If the company invoices in Mexico, the Forcelis platform does much of that reading from its e-invoices."
       },
       {
         "title": "Design",
@@ -63,39 +63,55 @@
       },
       {
         "title": "Scale",
-        "short": "Keep improving through recurring services, new projects or strategic partnerships.",
-        "body": "Once improvements are in place, we can continue through managed services, a new project or, for selected companies, a strategic partnership."
+        "short": "Keep improving with the monthly service, new projects or the platform.",
+        "body": "Once improvements are in place, you can continue on your own on the platform, with the monthly service, with a new project or, for selected companies, with a strategic partnership."
       }
     ]
   },
   "models": {
-    "eyebrow": "Engagement models",
-    "title": "Four ways to work with Forcelis.",
-    "intro": "The model depends on the problem, the time horizon and how you prefer to share responsibility.",
+    "eyebrow": "Ways to hire us",
+    "title": "Four ways to hire a service.",
+    "intro": "The platform is a subscription. Services depend on the problem, the timeline and how you prefer to share responsibility.",
     "items": [
       {
         "id": "project",
-        "title": "Project-Based Engagements",
+        "title": "Projects",
         "short": "Defined projects with clear objectives, deliverables and fees.",
-        "points": ["Fixed scope and deliverables", "Agreed timeline", "Fixed or project-based fees"]
+        "points": [
+          "Fixed scope and deliverables",
+          "Agreed timeline",
+          "Fixed or project-based fees"
+        ]
       },
       {
         "id": "managed",
-        "title": "Managed Business Services",
+        "title": "Monthly service",
         "short": "Ongoing monthly professional and technology capabilities.",
-        "points": ["Fractional CFO, FP&A and reporting", "Business intelligence and analytics", "Ongoing technology and automation support"]
+        "points": [
+          "Defined service level, not hours",
+          "Fractional CFO, planning and reporting",
+          "Ongoing data analysis and technology"
+        ]
       },
       {
         "id": "performance",
-        "title": "Performance-Based Engagements",
+        "title": "Performance-based agreements",
         "short": "Agreements with defined performance metrics, baseline measurements and contractual conditions.",
-        "points": ["Baseline measured before starting", "Metrics defined in the contract", "Conditions agreed in writing"]
+        "points": [
+          "Baseline measured before starting",
+          "Metrics defined in the contract",
+          "Conditions agreed in writing"
+        ]
       },
       {
         "id": "equity",
-        "title": "Strategic Equity Partnerships",
+        "title": "Strategic equity partnerships",
         "short": "Selective arrangements combining agreed services and potential ownership participation.",
-        "points": ["For selected companies only", "Negotiated case by case", "Subject to due diligence and legal agreements"]
+        "points": [
+          "For selected companies only",
+          "Negotiated case by case",
+          "Subject to due diligence and legal agreements"
+        ]
       }
     ],
     "equityLink": "How strategic partnerships work"
@@ -120,8 +136,8 @@
   },
   "closing": {
     "title": "Let's see where your business stands.",
-    "body": "A consultation is the first step. From there, a Business Assessment defines the priorities and the right engagement model.",
+    "body": "A consultation is the first step. From there, an assessment defines the priorities and the right arrangement.",
     "primary": "Book a Consultation",
-    "secondary": "Request a Business Assessment"
+    "secondary": "Request an assessment"
   }
 }

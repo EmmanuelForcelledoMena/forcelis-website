@@ -1,16 +1,14 @@
 ---
 /**
- * Pie de página.
- *
- * Lista las páginas del sitio principal, las cuatro áreas de servicio (con su
- * ancla), la plataforma para contadores —que solo existe en español y no está
- * en el menú— y la página de empresa en LinkedIn.
+ * Pie de página: lo mismo que ofrece el sitio, en el mismo orden —plataforma,
+ * servicios, empresa y legal—. Aquí están también las dos páginas que no caben
+ * en el menú: «Cómo trabajamos» y «Alianzas estratégicas».
  *
  * Arriba lleva la franja del patrón de la marca.
  */
 import Wordmark from './Wordmark.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { path, type Lang, type PageKey } from '../i18n/routes';
+import { hasPage, path, type Lang, type PageKey } from '../i18n/routes';
 import { negocio } from '../config/negocio';
 import { common, t } from '../i18n';
 
@@ -21,11 +19,12 @@ interface Props {
 
 const { lang, pageKey } = Astro.props;
 const c = common(lang);
-const areas = t(lang, 'services').areas;
+const ofertas = t(lang, 'services').offers;
 const servicios = path('services', lang);
 
-const empresa: PageKey[] = ['approach', 'partnerships', 'about', 'contact'];
-const plataforma: PageKey[] = lang === 'es' ? ['advisors', 'pricing', 'platform'] : [];
+const plataforma = (['platform', 'advisors', 'pricing'] as PageKey[]).filter((key) => hasPage(key, lang));
+const masServicios: PageKey[] = ['approach', 'partnerships'];
+const empresa: PageKey[] = ['about', 'contact'];
 const legal: { key: PageKey; label: string }[] = [
   { key: 'privacy', label: c.footer.privacy },
   { key: 'terms', label: c.footer.terms },
@@ -39,7 +38,7 @@ const encabezado = 'text-[0.6875rem] font-semibold tracking-[0.16em] text-on-ink
 <footer class="on-ink bg-ink text-on-ink">
   <div aria-hidden="true" class="franja-marca"></div>
   <div class="container-page py-16 lg:py-20">
-    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_1fr_1fr]">
+    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.1fr_0.9fr]">
       <div class="max-w-sm sm:col-span-2 lg:col-span-1">
         <a href={path('home', lang)} aria-label={`${c.brand.name} — ${c.nav.home}`} class="inline-block">
           <Wordmark tone="light" height={42} />
@@ -62,14 +61,14 @@ const encabezado = 'text-[0.6875rem] font-semibold tracking-[0.16em] text-on-ink
         }
       </div>
 
-      <nav aria-label={c.footer.servicesHeading}>
-        <h2 class={encabezado}>{c.footer.servicesHeading}</h2>
+      <nav aria-label={c.footer.platformHeading}>
+        <h2 class={encabezado}>{c.footer.platformHeading}</h2>
         <ul class="mt-5 space-y-3">
           {
-            areas.map((area) => (
+            plataforma.map((key) => (
               <li>
-                <a href={`${servicios}#${area.id}`} class={enlace}>
-                  {area.name}
+                <a href={path(key, lang)} class={enlace}>
+                  {label(key)}
                 </a>
               </li>
             ))
@@ -77,11 +76,20 @@ const encabezado = 'text-[0.6875rem] font-semibold tracking-[0.16em] text-on-ink
         </ul>
       </nav>
 
-      <nav aria-label={c.footer.companyHeading}>
-        <h2 class={encabezado}>{c.footer.companyHeading}</h2>
+      <nav aria-label={c.footer.servicesHeading}>
+        <h2 class={encabezado}>{c.footer.servicesHeading}</h2>
         <ul class="mt-5 space-y-3">
           {
-            empresa.map((key) => (
+            ofertas.map((o) => (
+              <li>
+                <a href={`${servicios}#${o.id}`} class={enlace}>
+                  {o.name}
+                </a>
+              </li>
+            ))
+          }
+          {
+            masServicios.map((key) => (
               <li>
                 <a href={path(key, lang)} class={enlace}>
                   {label(key)}
@@ -93,22 +101,20 @@ const encabezado = 'text-[0.6875rem] font-semibold tracking-[0.16em] text-on-ink
       </nav>
 
       <div class="space-y-10">
-        {
-          plataforma.length > 0 && (
-            <nav aria-label={c.footer.platformHeading}>
-              <h2 class={encabezado}>{c.footer.platformHeading}</h2>
-              <ul class="mt-5 space-y-3">
-                {plataforma.map((key) => (
-                  <li>
-                    <a href={path(key, lang)} class={enlace}>
-                      {label(key)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )
-        }
+        <nav aria-label={c.footer.companyHeading}>
+          <h2 class={encabezado}>{c.footer.companyHeading}</h2>
+          <ul class="mt-5 space-y-3">
+            {
+              empresa.map((key) => (
+                <li>
+                  <a href={path(key, lang)} class={enlace}>
+                    {label(key)}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
         <nav aria-label={c.footer.legalHeading}>
           <h2 class={encabezado}>{c.footer.legalHeading}</h2>
           <ul class="mt-5 space-y-3">

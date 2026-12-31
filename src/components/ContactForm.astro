@@ -1,6 +1,6 @@
 ---
 /**
- * Formulario de solicitud de reunión.
+ * Formulario de solicitud: plataforma, servicios o proyectos.
  *
  * El sitio es estático, así que no hay servidor propio que reciba el envío: el
  * destino es un endpoint configurable (`PUBLIC_FORM_ENDPOINT`, hoy Web3Forms).
@@ -17,8 +17,10 @@
  *    dominios mal escritos más comunes y se ofrece la corrección.
  * 5. **No promete una cita.** Dice que la reunión queda sujeta a confirmación;
  *    la agenda real es la de Google Calendar, en la página de contacto.
+ * 6. **Cinco campos a la vista.** Primero qué te interesa; los datos que ayudan
+ *    pero no hacen falta (puesto, país, industria, horario) van plegados.
  *
- * El `?tipo=` de la URL (consulta, evaluacion, alianza, asesor, prueba) viaja
+ * El `?tipo=` de la URL (los de `TIPOS`, en `enlaces.ts`) viaja
  * en un campo oculto, marca el área de interés y acaba en la URL de la página
  * de gracias, donde se dispara la conversión. `?area=` marca un área concreta.
  * Los `utm_*` van en campos ocultos leídos de la URL: no se guarda nada en el
@@ -26,8 +28,9 @@
  */
 import type { Lang } from '../i18n/routes';
 import { path } from '../i18n/routes';
-import { AREAS, PLANES_SOLICITABLES, TIPOS } from '../config/enlaces';
+import { AREAS, GRUPOS_AREAS, PLANES_SOLICITABLES, TIPOS } from '../config/enlaces';
 import { es, t } from '../i18n';
+import Disclosure from './Disclosure.astro';
 import FormField from './FormField.astro';
 
 interface Props {
@@ -37,9 +40,7 @@ interface Props {
 const { lang } = Astro.props;
 const f = t(lang, 'contact').form;
 
-// La plataforma para contadores solo existe en español: en inglés no se
-// ofrece como área de interés.
-const areas = AREAS.filter((a) => lang === 'es' || a !== 'plataforma');
+const grupos = Object.entries(GRUPOS_AREAS) as [keyof typeof GRUPOS_AREAS, readonly (typeof AREAS)[number][]][];
 
 // Nombre de cada plan, para el aviso «Plan que te interesa» (solo español).
 const planes = es('pricing').plans;
@@ -51,8 +52,20 @@ const nombresPlan: Record<string, string> =
 // Qué área se marca según el tipo de solicitud con el que llega la persona.
 const areaPorTipo: Record<string, string> = {
   evaluacion: 'evaluacion',
+  mensual: 'mensual',
   alianza: 'alianza',
-  ...(lang === 'es' ? { asesor: 'plataforma', prueba: 'plataforma' } : {}),
+  acceso: 'plataforma',
+  asesor: 'plataforma',
+  prueba: 'plataforma',
+};
+
+// Y al revés: qué tipo corresponde a la opción que la persona elige a mano. Lo
+// que no está aquí es una consulta.
+const tipoPorArea: Record<string, string> = {
+  plataforma: 'acceso',
+  evaluacion: 'evaluacion',
+  mensual: 'mensual',
+  alianza: 'alianza',
 };
 
 const reglas = [
@@ -69,7 +82,7 @@ const configured = endpoint.length > 0;
 const accessKey = import.meta.env.PUBLIC_FORM_ACCESS_KEY ?? '';
 
 const subject =
-  lang === 'es' ? 'Nueva solicitud de reunión — forcelis-group.com' : 'New meeting request — forcelis-group.com';
+  lang === 'es' ? 'Nueva solicitud — forcelis-group.com' : 'New request — forcelis-group.com';
 const gracias = path('thanks', lang);
 
 const inputClass =
@@ -83,7 +96,7 @@ const inputClass =
   action={configured ? endpoint : undefined}
   method="post"
   data-configured={configured ? 'true' : 'false'}
-  class="space-y-10"
+  class="space-y-7"
 >
   {
     !configured && (
@@ -96,6 +109,19 @@ const inputClass =
 
   <p id="plan-note" hidden class="rounded-control border-l-2 border-brand bg-panel-alt px-4 py-3 text-sm text-ink"></p>
 
+  <FormField id="area" label={f.area}>
+    <select class={`${inputClass} select-control`} id="area" name="area" required>
+      <option value="">{f.areaPlaceholder}</option>
+      {
+        grupos.map(([grupo, opciones]) => (
+          <optgroup label={f.areaGroups[grupo]}>
+            {opciones.map((a) => <option value={a}>{f.areaOptions[a]}</option>)}
+          </optgroup>
+        ))
+      }
+    </select>
+  </FormField>
+
   <fieldset>
     <legend class="sr-only">{f.legend}</legend>
     <div class="grid gap-6 sm:grid-cols-2">
@@ -103,45 +129,28 @@ const inputClass =
         <input class={inputClass} type="text" id="name" name="name" required maxlength="120" autocomplete="name" />
       </FormField>
 
-      <FormField id="email" label={f.email}>
-        <input
-          class={inputClass}
-          type="email"
-          id="email"
-          name="email"
-          required
-          maxlength="180"
-          autocomplete="email"
-          inputmode="email"
-          spellcheck="false"
-          placeholder={f.emailPlaceholder}
-        />
-      </FormField>
-
       <FormField id="company" label={f.company}>
         <input class={inputClass} type="text" id="company" name="company" required maxlength="120" autocomplete="organization" />
       </FormField>
 
-      <FormField id="position" label={f.position} labelExtra={f.optional}>
-        <input class={inputClass} type="text" id="position" name="position" maxlength="120" autocomplete="organization-title" />
-      </FormField>
-
-      <FormField id="country" label={f.country} labelExtra={f.optional}>
-        <input class={inputClass} type="text" id="country" name="country" maxlength="80" autocomplete="country-name" />
-      </FormField>
-
-      <FormField id="industry" label={f.industry} labelExtra={f.optional}>
-        <input class={inputClass} type="text" id="industry" name="industry" maxlength="80" placeholder={f.industryPlaceholder} />
-      </FormField>
+      <div class="sm:col-span-2">
+        <FormField id="email" label={f.email}>
+          <input
+            class={inputClass}
+            type="email"
+            id="email"
+            name="email"
+            required
+            maxlength="180"
+            autocomplete="email"
+            inputmode="email"
+            spellcheck="false"
+            placeholder={f.emailPlaceholder}
+          />
+        </FormField>
+      </div>
     </div>
   </fieldset>
-
-  <FormField id="area" label={f.area}>
-    <select class={`${inputClass} select-control`} id="area" name="area" required>
-      <option value="">{f.areaPlaceholder}</option>
-      {areas.map((a) => <option value={a}>{f.areaOptions[a]}</option>)}
-    </select>
-  </FormField>
 
   <FormField id="challenge" label={f.challenge} hint={f.challengeHint}>
     <textarea
@@ -154,17 +163,35 @@ const inputClass =
       aria-describedby="challenge-hint"></textarea>
   </FormField>
 
-  <div class="grid gap-6 sm:grid-cols-2">
-    <FormField id="preferred" label={f.preferred} hint={f.preferredHint}>
-      <input class={inputClass} type="text" id="preferred" name="preferred" maxlength="160" aria-describedby="preferred-hint" />
-    </FormField>
+  <!-- Opcionales, plegados: ninguno es obligatorio, así que un error de
+       validación nunca queda escondido aquí dentro. -->
+  <Disclosure summary={f.more} meta={f.optional} class="border-b">
+    <div class="grid gap-6 pt-2 sm:grid-cols-2">
+      <FormField id="position" label={f.position}>
+        <input class={inputClass} type="text" id="position" name="position" maxlength="120" autocomplete="organization-title" />
+      </FormField>
 
-    <FormField id="message" label={f.message} labelExtra={f.optional}>
-      <textarea class={`${inputClass} min-h-[3.25rem] resize-y`} id="message" name="message" rows="2" maxlength="4000"></textarea>
-    </FormField>
-  </div>
+      <FormField id="industry" label={f.industry}>
+        <input class={inputClass} type="text" id="industry" name="industry" maxlength="80" placeholder={f.industryPlaceholder} />
+      </FormField>
 
-  <div class="border-t border-line pt-8">
+      <FormField id="country" label={f.country}>
+        <input class={inputClass} type="text" id="country" name="country" maxlength="80" autocomplete="country-name" />
+      </FormField>
+
+      <FormField id="preferred" label={f.preferred} hint={f.preferredHint}>
+        <input class={inputClass} type="text" id="preferred" name="preferred" maxlength="160" aria-describedby="preferred-hint" />
+      </FormField>
+
+      <div class="sm:col-span-2">
+        <FormField id="message" label={f.message}>
+          <textarea class={`${inputClass} min-h-[5rem] resize-y`} id="message" name="message" rows="2" maxlength="4000"></textarea>
+        </FormField>
+      </div>
+    </div>
+  </Disclosure>
+
+  <div>
     <label class="flex cursor-pointer items-start gap-3 text-sm text-muted">
       <input type="checkbox" id="consent" name="consent" required class="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-brand)]" />
       <span>
@@ -229,10 +256,12 @@ const inputClass =
     errorBody: f.errorBody,
     gracias,
     tiposPermitidos: TIPOS,
-    areasPermitidas: areas,
+    areasPermitidas: AREAS,
     areaPorTipo,
+    tipoPorArea,
     nombresPlan,
     planLabel: f.planSelected,
+    pedidos: f.requested,
     RULES: reglas,
   }}
 >
@@ -269,16 +298,37 @@ const inputClass =
       areaEntrada && areasPermitidas.includes(areaEntrada) ? areaEntrada : areaPorTipo[tipo] || '';
     if (area && areaInicial) area.value = areaInicial;
 
-    // El plan de la plataforma que la persona eligió en una tarjeta.
+    // Si la persona cambia la opción, el tipo cambia con ella: de él salen el
+    // mensaje de la página de gracias y la conversión que se registra.
+    if (area) {
+      area.addEventListener('change', () => {
+        if (!campoTipo || !area.value) return;
+        const mismo = (areaPorTipo[tipo] || '') === area.value;
+        campoTipo.value = mismo ? tipo : tipoPorArea[area.value] || 'consulta';
+        const aviso = document.getElementById('plan-note');
+        if (aviso && aviso.textContent) aviso.hidden = !mismo;
+        const campoPlan = form.querySelector('[name="plan"]');
+        if (campoPlan) campoPlan.disabled = area.value !== 'plataforma';
+      });
+    }
+
+    // Lo que la persona pidió en la página de la que viene, dicho arriba del
+    // formulario: el plan de una tarjeta o, si no hay, el tipo de solicitud.
     const planEntrada = entrada.get('plan');
-    if (planEntrada && Object.prototype.hasOwnProperty.call(nombresPlan, planEntrada)) {
+    const conPlan = planEntrada && Object.prototype.hasOwnProperty.call(nombresPlan, planEntrada);
+    if (conPlan) {
       const campoPlan = form.querySelector('[name="plan"]');
       if (campoPlan) campoPlan.value = nombresPlan[planEntrada];
-      const aviso = document.getElementById('plan-note');
-      if (aviso) {
-        aviso.textContent = planLabel.replace('{plan}', nombresPlan[planEntrada]);
-        aviso.hidden = false;
-      }
+    }
+    const aviso = document.getElementById('plan-note');
+    const textoAviso = conPlan
+      ? planLabel.replace('{plan}', nombresPlan[planEntrada])
+      : Object.prototype.hasOwnProperty.call(pedidos, tipo)
+        ? pedidos[tipo]
+        : '';
+    if (aviso && textoAviso) {
+      aviso.textContent = textoAviso;
+      aviso.hidden = false;
     }
 
     // Ningún humano llena el formulario en tres segundos; un robot sí.

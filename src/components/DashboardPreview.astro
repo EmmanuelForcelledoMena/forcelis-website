@@ -30,16 +30,30 @@ interface Props {
   seriesLabels: { revenue: string; margin: string };
   chartAlt: string;
   illustrativeLabel: string;
+  /** En una columna de media página: los indicadores se quedan en 2 × 2. */
+  compact?: boolean;
 }
 
-const { lang, title, period, metrics, chartTitle, seriesLabels, chartAlt, illustrativeLabel } =
-  Astro.props;
+const {
+  lang,
+  title,
+  period,
+  metrics,
+  chartTitle,
+  seriesLabels,
+  chartAlt,
+  illustrativeLabel,
+  compact = false,
+} = Astro.props;
 
 const revenue = [11.2, 12.0, 13.4, 12.8, 14.6, 15.1, 15.8, 16.4, 15.9, 17.2, 18.4, 21.4];
 const margin = [33.4, 33.0, 32.8, 32.5, 32.2, 31.9, 31.5, 31.2, 30.8, 30.5, 30.2, 29.2];
 
 const monthFormatter = new Intl.DateTimeFormat(lang === 'es' ? 'es-MX' : 'en-US', {
   month: 'narrow',
+  // Las fechas se construyen en UTC: sin esto, una build hecha en México dibuja
+  // el eje empezando en diciembre.
+  timeZone: 'UTC',
 });
 const months = Array.from({ length: 12 }, (_, i) =>
   monthFormatter.format(new Date(Date.UTC(2026, i, 1))),
@@ -104,7 +118,7 @@ const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => ({
       <p class="mt-0.5 text-xs text-muted">{period}</p>
     </div>
     <span
-      class="shrink-0 border border-line-strong px-2 py-1 text-[0.625rem] font-medium tracking-[0.1em] text-muted uppercase"
+      class="shrink-0 rounded-md border border-line-strong px-2 py-1 text-[0.625rem] font-medium tracking-[0.1em] text-muted uppercase"
     >
       {illustrativeLabel}
     </span>
@@ -118,7 +132,7 @@ const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => ({
        `mt-auto` en el bloque de la cifra la empuja al fondo de la celda, así
        las cuatro quedan alineadas aunque una etiqueta ocupe dos líneas — que es
        justo lo que pasa en móvil con «Concentración en 5 clientes». -->
-  <div class="grid grid-cols-2 gap-px border-b border-line bg-line lg:grid-cols-4">
+  <div class:list={['grid grid-cols-2 gap-px border-b border-line bg-line', !compact && 'lg:grid-cols-4']}>
     {
       metrics.map((metric) => (
         <div class="flex flex-col bg-panel px-5 py-4 sm:px-6 sm:py-5">

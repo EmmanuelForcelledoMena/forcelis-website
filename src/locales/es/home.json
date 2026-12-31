@@ -1,81 +1,216 @@
 {
   "meta": {
-    "title": "Forcelis Group | Transformación Empresarial y Digital",
-    "description": "Forcelis ayuda a las empresas a fortalecer sus finanzas, optimizar sus operaciones y acelerar su transformación digital mediante consultoría y soluciones integradas."
+    "title": "Forcelis | Plataforma y servicios de control financiero para empresas y contadores",
+    "description": "Forcelis convierte los CFDI, los pagos y la contabilidad de una empresa en reportes claros, con qué cambió y qué hacer. Úsalo en la plataforma o pídelo como servicio."
   },
   "hero": {
-    "eyebrow": "Socios en Transformación Empresarial y Alianzas Estratégicas",
-    "title": "Transformamos empresas.",
-    "titleAccent": "Construimos valor a largo plazo.",
-    "subtitle": "Ayudamos a las empresas a fortalecer sus finanzas, optimizar sus operaciones y acelerar su transformación digital mediante capacidades financieras, operativas, analíticas y tecnológicas integradas.",
-    "primary": "Agenda una consulta",
-    "secondary": "Conoce nuestros servicios",
-    "phrase": "De los retos del negocio a una transformación medible."
+    "eyebrow": "Plataforma y servicios de control financiero",
+    "title": "Convierte tus facturas en control financiero.",
+    "titleAccent": "Con la plataforma o con nuestro equipo.",
+    "subtitle": "Forcelis lee los CFDI, los pagos y la contabilidad que ya tienes, calcula cómo va la empresa y te dice qué cambió y qué conviene hacer.",
+    "primary": "Solicita acceso",
+    "secondary": "Ver los servicios",
+    "note": "Para contadores, despachos y empresas que facturan en México."
   },
-  "challenges": {
-    "eyebrow": "Retos del negocio",
-    "title": "Tu empresa necesita soluciones que funcionen juntas.",
+  "panel": {
+    "title": "Hallazgos del periodo",
+    "company": "Empresa de ejemplo · últimos 12 meses",
+    "actionLabel": "Qué hacer",
     "items": [
-      "El desempeño financiero va a la baja.",
-      "El flujo de efectivo y la rentabilidad son difíciles de controlar.",
-      "Las decisiones se toman sin información confiable.",
-      "Los procesos son ineficientes o demasiado manuales.",
-      "Los sistemas de la empresa no se comunican.",
-      "La tecnología frena la operación.",
-      "La empresa quiere crecer, pero le faltan las capacidades necesarias."
+      {
+        "title": "El negocio crece, pero el margen se comprime",
+        "figure": "−2.1 pp",
+        "action": "Compara el costo de cada insumo contra su precio de venta."
+      },
+      {
+        "title": "Tus insumos suben más que la inflación",
+        "figure": "+6.2 pp",
+        "action": "Renegocia primero el insumo con más brecha y más gasto."
+      },
+      {
+        "title": "Parte de tu cartera está vencida",
+        "figure": "31%",
+        "action": "Separa los saldos por antigüedad y trata cada tramo distinto."
+      }
     ],
-    "closing": "Forcelis reúne la experiencia financiera, operativa y tecnológica que hace falta para resolver estos retos."
+    "footer": "Se entrega en Word, Excel y tablero interactivo."
   },
-  "services": {
-    "eyebrow": "Nuestros servicios",
-    "title": "Capacidades integradas. Un solo socio de transformación.",
-    "intro": "Cuatro áreas de experiencia, planeadas y ejecutadas juntas.",
-    "examples": "Ejemplos",
-    "addresses": "Resuelve",
-    "learnMore": "Ver más",
-    "all": "Ver todos los servicios"
+  "offers": {
+    "title": "Dos formas de trabajar con Forcelis.",
+    "intro": "Tú usas la plataforma, o nosotros hacemos el trabajo contigo. También puedes empezar con una y pasar a la otra.",
+    "platform": {
+      "label": "Plataforma",
+      "title": "Lo haces tú.",
+      "body": "Una suscripción mensual para analizar tu empresa o la cartera completa de tu despacho.",
+      "points": [
+        "Subes los archivos que ya descargas; no se instala nada",
+        "Rentabilidad, cobranza, clientes, costos y conciliación",
+        "Usuarios sin costo adicional",
+        "Reportes con la marca de tu despacho desde el plan Profesional"
+      ],
+      "price": "Desde {price} al mes, más IVA",
+      "priceHidden": "Suscripción mensual según el número de empresas",
+      "cta": "Conocer la plataforma"
+    },
+    "services": {
+      "label": "Servicios",
+      "title": "Lo hacemos contigo.",
+      "body": "Tres servicios con alcance y entregables definidos, para empresas que prefieren tener un equipo a cargo.",
+      "items": [
+        {
+          "id": "diagnostico",
+          "name": "Diagnóstico empresarial",
+          "when": "Una vez",
+          "body": "Dónde está la empresa, qué la frena y qué va primero."
+        },
+        {
+          "id": "mensual",
+          "name": "Servicio mensual",
+          "when": "Cada mes",
+          "body": "Reportes, planeación y dirección financiera externa."
+        },
+        {
+          "id": "proyectos",
+          "name": "Proyectos",
+          "when": "Por alcance",
+          "body": "Cambios en finanzas, operación, datos o tecnología."
+        }
+      ],
+      "price": "Se cotiza por escrito antes de empezar",
+      "cta": "Ver los servicios"
+    }
   },
-  "why": {
-    "eyebrow": "Por qué Forcelis",
-    "title": "Más que asesoría. Un socio en la ejecución.",
-    "cta": "Nuestro enfoque"
-  },
-  "cycle": {
-    "cta": "Cómo funciona el ciclo"
-  },
-  "partnership": {
-    "eyebrow": "Alianzas estratégicas",
-    "title": "Construimos valor a largo plazo.",
-    "body": [
-      "En determinados proyectos, Forcelis puede establecer alianzas estratégicas con empresas que cuentan con potencial de crecimiento.",
-      "Estas alianzas pueden combinar servicios profesionales, capacidades de transformación y participación accionaria negociada, alineando nuestra contribución con el desarrollo de la empresa a largo plazo."
-    ],
-    "note": "Cada oportunidad se evalúa de forma individual y está sujeta a due diligence, valuación, acuerdos legales y aprobación de los accionistas. No todas las empresas califican, y la participación accionaria nunca es un requisito para trabajar con nosotros.",
-    "cta": "Explora una alianza estratégica",
-    "more": "Cómo funcionan las alianzas"
-  },
-  "industries": {
-    "eyebrow": "Industrias",
-    "title": "Para empresas establecidas con retos complejos.",
+  "guide": {
+    "title": "¿Por dónde empiezo?",
     "items": [
-      "Manufactura",
-      "Distribución y mayoreo",
-      "Servicios empresariales",
-      "Empresas basadas en tecnología",
-      "Otras empresas establecidas con necesidades complejas de transformación"
-    ],
-    "note": "Nos enfocamos en empresas establecidas, pymes y empresas medianas, no en una sola industria."
+      {
+        "to": "advisors",
+        "need": "Soy contador, despacho o consultor",
+        "answer": "Plataforma, desde el plan Profesional"
+      },
+      {
+        "to": "individual",
+        "need": "Tengo una empresa y quiero ver mis números",
+        "answer": "Plataforma, plan Individual"
+      },
+      {
+        "to": "diagnostico",
+        "need": "Quiero que alguien revise mi empresa",
+        "answer": "Diagnóstico empresarial"
+      },
+      {
+        "to": "mensual",
+        "need": "Necesito dirección financiera cada mes",
+        "answer": "Servicio mensual"
+      }
+    ]
   },
-  "about": {
-    "eyebrow": "Sobre Forcelis",
-    "title": "Una forma distinta de transformar empresas.",
-    "body": "Creemos que una transformación de verdad requiere más que recomendaciones: requiere ejecución, responsabilidad y una visión de largo plazo.",
-    "cta": "Conoce Forcelis"
+  "questions": {
+    "eyebrow": "La plataforma",
+    "title": "Las preguntas que tus facturas ya pueden contestar.",
+    "items": [
+      {
+        "q": "¿Gano más o solo vendo más?",
+        "a": "Ingresos, costo y margen bruto, comparados contra periodos anteriores."
+      },
+      {
+        "q": "¿Quién me paga tarde?",
+        "a": "Días de cobro reales, medidos con los complementos de pago, y antigüedad de saldos."
+      },
+      {
+        "q": "¿De cuántos clientes dependo?",
+        "a": "Concentración de ingresos y clientes que dejaron de comprar."
+      },
+      {
+        "q": "¿Qué insumo se encareció?",
+        "a": "Tus costos contra la inflación, y precios distintos por el mismo artículo."
+      },
+      {
+        "q": "¿Qué no cuadra?",
+        "a": "Tus CFDI contra la contabilidad y, en beta, contra el banco."
+      }
+    ],
+    "cta": "Ver todo lo que hace la plataforma"
+  },
+  "how": {
+    "title": "De tus archivos a un reporte, en tres pasos.",
+    "steps": [
+      {
+        "title": "Subes tus archivos",
+        "body": "CFDI en XML o ZIP, contabilidad electrónica y estados de cuenta. Son los que ya descargas cada mes."
+      },
+      {
+        "title": "Forcelis calcula",
+        "body": "Ordena productos, clientes y proveedores, mide los indicadores y señala lo que se movió."
+      },
+      {
+        "title": "Recibes el reporte",
+        "body": "Cada hallazgo trae su explicación, los comprobantes de donde sale y una acción sugerida."
+      }
+    ]
+  },
+  "trust": {
+    "title": "Números que puedes defender.",
+    "items": [
+      {
+        "title": "Cada cifra se calcula",
+        "body": "Ningún número lo genera un modelo de inteligencia artificial. Puedes rastrearlo hasta el CFDI."
+      },
+      {
+        "title": "Sin claves del SAT ni del banco",
+        "body": "Trabajamos con archivos que tú descargas y subes."
+      },
+      {
+        "title": "Cada empresa, por separado",
+        "body": "La información de una empresa nunca se mezcla con la de otra."
+      },
+      {
+        "title": "Lo que falta se dice",
+        "body": "Si no hay datos para medir algo, el reporte lo avisa y no pone un cero."
+      }
+    ]
+  },
+  "plans": {
+    "title": "Precios publicados, según cuántas empresas analizas.",
+    "titleHidden": "Planes según cuántas empresas analizas.",
+    "intro": "Todos los planes incluyen los mismos análisis y reportes.",
+    "company": "empresa",
+    "companies": "empresas",
+    "perMonth": "al mes, más IVA",
+    "cta": "Comparar los planes",
+    "offerTitle": "{months} meses gratis para asesores",
+    "offerBody": "Los primeros {n} contadores, despachos y consultores usan el plan {plan} sin costo durante {months} meses.",
+    "offerCta": "Quiero mis {months} meses gratis"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Forcelis lleva mi contabilidad o presenta mis declaraciones?",
+        "a": "No. Tu contador sigue a cargo de la contabilidad y de lo fiscal. Forcelis trabaja con la información que ya existe para explicar cómo va la empresa y qué no cuadra."
+      },
+      {
+        "q": "Ya tengo contador. ¿Me sirve?",
+        "a": "Sí. La plataforma no lo reemplaza: le ahorra armar reportes a mano y a ti te da una lectura del negocio que la declaración no muestra."
+      },
+      {
+        "q": "¿Necesitan mi e.firma o mi contraseña del SAT?",
+        "a": "No. Subes los archivos que descargas del portal del SAT, de tu sistema contable y de tu banco."
+      },
+      {
+        "q": "¿Qué diferencia hay entre la plataforma y los servicios?",
+        "a": "En la plataforma tú subes la información y lees los reportes. En un servicio, Forcelis analiza la empresa, prepara los entregables y trabaja contigo en lo que sigue."
+      },
+      {
+        "q": "¿Cómo entro a la plataforma?",
+        "a": "El acceso es por solicitud. Llenas el formulario, te respondemos en menos de un día hábil y, si quieres, te acompañamos en el arranque."
+      }
+    ]
   },
   "closing": {
-    "title": "Identifiquemos tu próxima oportunidad de crecimiento.",
-    "body": "Ya sea que tu empresa necesite mejorar sus finanzas, transformar su operación, contar con mejor inteligencia de negocios o modernizar su tecnología, Forcelis te ayuda a definir los siguientes pasos.",
-    "primary": "Agenda una consulta",
-    "secondary": "Solicita una evaluación empresarial"
+    "title": "Empieza con los números que ya tienes.",
+    "body": "Solicita acceso a la plataforma o agenda una consulta para ver qué servicio le conviene a tu empresa.",
+    "primary": "Solicita acceso",
+    "secondary": "Agenda una consulta"
   }
 }

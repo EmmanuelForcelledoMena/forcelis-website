@@ -1,81 +1,216 @@
 {
   "meta": {
-    "title": "Forcelis Group | Business Transformation & Strategic Partnerships",
-    "description": "Forcelis helps businesses improve financial performance, optimize operations and accelerate digital transformation through integrated consulting, technology and strategic partnerships."
+    "title": "Forcelis | Financial control platform and services for companies in Mexico",
+    "description": "Forcelis turns a company's Mexican e-invoices, payments and accounting files into clear reports that show what changed and what to do. Use the platform, or have our team do it with you."
   },
   "hero": {
-    "eyebrow": "Business Transformation & Strategic Equity Partners",
-    "title": "Transforming Businesses.",
-    "titleAccent": "Building Long‑Term Value.",
-    "subtitle": "Forcelis helps businesses strengthen their financial performance, optimize operations and accelerate digital transformation through integrated financial, operational, analytical and technology capabilities.",
-    "primary": "Book a Consultation",
-    "secondary": "Explore Our Services",
-    "phrase": "From business challenges to measurable transformation."
+    "eyebrow": "Financial control platform and services",
+    "title": "Turn your invoices into financial control.",
+    "titleAccent": "With our platform or with our team.",
+    "subtitle": "Forcelis reads the e-invoices (CFDI), payments and accounting files you already have, works out how the business is doing, and tells you what changed and what to do about it.",
+    "primary": "Request access",
+    "secondary": "See the services",
+    "note": "The platform is in Spanish, for companies and accountants that invoice in Mexico. Services are available in English."
   },
-  "challenges": {
-    "eyebrow": "Business challenges",
-    "title": "Your business needs solutions that work together.",
+  "panel": {
+    "title": "Findings for the period",
+    "company": "Sample company · last 12 months",
+    "actionLabel": "What to do",
     "items": [
-      "Financial performance is declining.",
-      "Cash flow and profitability are difficult to control.",
-      "Business decisions lack reliable information.",
-      "Processes are inefficient or overly manual.",
-      "Business systems do not communicate.",
-      "Technology is slowing down operations.",
-      "The company wants to grow but lacks the necessary capabilities."
+      {
+        "title": "The business is growing, but its margin is shrinking",
+        "figure": "−2.1 pp",
+        "action": "Compare each input's cost with its selling price."
+      },
+      {
+        "title": "Your input costs are rising faster than inflation",
+        "figure": "+6.2 pp",
+        "action": "Renegotiate the input with the widest gap and highest spend first."
+      },
+      {
+        "title": "Part of your receivables is overdue",
+        "figure": "31%",
+        "action": "Split balances by age and handle each group differently."
+      }
     ],
-    "closing": "Forcelis brings together the financial, operational and technological expertise needed to address these challenges."
+    "footer": "Delivered in Word, Excel and an interactive dashboard."
   },
-  "services": {
-    "eyebrow": "Our services",
-    "title": "Integrated capabilities. One transformation partner.",
-    "intro": "Four areas of expertise, planned and delivered together.",
-    "examples": "Examples",
-    "addresses": "Addresses",
-    "learnMore": "Learn more",
-    "all": "See all services"
+  "offers": {
+    "title": "Two ways to work with Forcelis.",
+    "intro": "You use the platform, or we do the work with you. You can also start with one and move to the other.",
+    "platform": {
+      "label": "Platform",
+      "title": "You run it.",
+      "body": "A monthly subscription to analyze your own company or an accounting firm's full client list in Mexico.",
+      "points": [
+        "Upload files you already download; nothing to install",
+        "Profitability, collections, customers, costs and reconciliation",
+        "No extra charge per user",
+        "Reports under your firm's brand from the Profesional plan up"
+      ],
+      "price": "From {price} MXN per month, plus VAT",
+      "priceHidden": "Monthly subscription based on the number of companies",
+      "cta": "See the platform"
+    },
+    "services": {
+      "label": "Services",
+      "title": "We do it with you.",
+      "body": "Three services with a defined scope and deliverables, for companies that would rather have a team in charge.",
+      "items": [
+        {
+          "id": "diagnostico",
+          "name": "Business Assessment",
+          "when": "One time",
+          "body": "Where the business stands, what holds it back and what comes first."
+        },
+        {
+          "id": "mensual",
+          "name": "Monthly service",
+          "when": "Every month",
+          "body": "Reporting, planning and fractional financial leadership."
+        },
+        {
+          "id": "proyectos",
+          "name": "Projects",
+          "when": "By scope",
+          "body": "Changes in finance, operations, data or technology."
+        }
+      ],
+      "price": "Quoted in writing before work starts",
+      "cta": "See the services"
+    }
   },
-  "why": {
-    "eyebrow": "Why Forcelis",
-    "title": "More than advice. A partner in execution.",
-    "cta": "Our approach"
-  },
-  "cycle": {
-    "cta": "How the cycle works"
-  },
-  "partnership": {
-    "eyebrow": "Strategic partnerships",
-    "title": "Building Long-Term Value Together.",
-    "body": [
-      "For selected businesses with strong potential, Forcelis may establish strategic partnerships that go beyond traditional consulting engagements.",
-      "By combining professional expertise, transformation capabilities and agreed execution commitments, Forcelis may participate in the long-term value created through negotiated equity arrangements. This approach aligns our contribution with the company's long-term development."
-    ],
-    "note": "Opportunities are evaluated individually and are subject to due diligence, valuation, legal agreements and shareholder approval. Not every business qualifies, and equity is never required to work with us.",
-    "cta": "Explore a Strategic Partnership",
-    "more": "How partnerships work"
-  },
-  "industries": {
-    "eyebrow": "Industries",
-    "title": "Built for established businesses with complex challenges.",
+  "guide": {
+    "title": "Where do I start?",
     "items": [
-      "Manufacturing",
-      "Distribution and wholesale",
-      "Business services",
-      "Technology-enabled businesses",
-      "Other established businesses with complex transformation needs"
-    ],
-    "note": "Our focus is on established businesses, SMEs and mid-market organizations, not on a single industry."
+      {
+        "to": "advisors",
+        "need": "I'm an accountant or consultant in Mexico",
+        "answer": "Platform, from the Profesional plan"
+      },
+      {
+        "to": "individual",
+        "need": "I run a company that invoices in Mexico",
+        "answer": "Platform, Individual plan"
+      },
+      {
+        "to": "diagnostico",
+        "need": "I want someone to review the business",
+        "answer": "Business Assessment"
+      },
+      {
+        "to": "mensual",
+        "need": "I need financial leadership every month",
+        "answer": "Monthly service"
+      }
+    ]
   },
-  "about": {
-    "eyebrow": "About Forcelis",
-    "title": "A Different Approach to Business Transformation.",
-    "body": "We believe meaningful transformation requires more than recommendations. It requires execution, accountability and long-term thinking.",
-    "cta": "About Forcelis"
+  "questions": {
+    "eyebrow": "The platform",
+    "title": "Questions your invoices can already answer.",
+    "items": [
+      {
+        "q": "Am I earning more, or just selling more?",
+        "a": "Revenue, cost and gross margin, compared with earlier periods."
+      },
+      {
+        "q": "Who pays me late?",
+        "a": "Actual collection days, measured from payment receipts, and aging of balances."
+      },
+      {
+        "q": "How many customers do I depend on?",
+        "a": "Revenue concentration and customers who stopped buying."
+      },
+      {
+        "q": "Which input got more expensive?",
+        "a": "Your costs against inflation, and different prices paid for the same item."
+      },
+      {
+        "q": "What doesn't match?",
+        "a": "Your e-invoices against your books and, in beta, against the bank."
+      }
+    ],
+    "cta": "See everything the platform does"
+  },
+  "how": {
+    "title": "From your files to a report, in three steps.",
+    "steps": [
+      {
+        "title": "You upload your files",
+        "body": "E-invoices in XML or ZIP, electronic accounting and bank statements. They are the ones you already download each month."
+      },
+      {
+        "title": "Forcelis does the math",
+        "body": "It organizes products, customers and suppliers, measures the indicators and flags what moved."
+      },
+      {
+        "title": "You get the report",
+        "body": "Each finding comes with an explanation, the invoices behind it and a suggested action."
+      }
+    ]
+  },
+  "trust": {
+    "title": "Numbers you can defend.",
+    "items": [
+      {
+        "title": "Every figure is calculated",
+        "body": "No number is generated by an AI model. You can trace it back to the invoice."
+      },
+      {
+        "title": "No tax or bank passwords",
+        "body": "We work with files you download and upload yourself."
+      },
+      {
+        "title": "Each company, kept apart",
+        "body": "One company's information is never mixed with another's."
+      },
+      {
+        "title": "Gaps are stated",
+        "body": "If there isn't enough data to measure something, the report says so instead of showing a zero."
+      }
+    ]
+  },
+  "plans": {
+    "title": "Published prices, based on how many companies you analyze.",
+    "titleHidden": "Plans based on how many companies you analyze.",
+    "intro": "Every plan includes the same analyses and reports. Prices in Mexican pesos.",
+    "company": "company",
+    "companies": "companies",
+    "perMonth": "MXN per month, plus VAT",
+    "cta": "Compare the plans (in Spanish)",
+    "offerTitle": "{months} months free for advisors",
+    "offerBody": "The first {n} accountants, firms and consultants in Mexico use the {plan} plan at no cost for {months} months.",
+    "offerCta": "Get my {months} free months"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Does Forcelis do bookkeeping or file tax returns?",
+        "a": "No. Your accountant stays in charge of the books and taxes. Forcelis works with the information that already exists to explain how the business is doing and what doesn't match."
+      },
+      {
+        "q": "I'm not based in Mexico. Can you help?",
+        "a": "Yes, through our services. The platform reads Mexican e-invoices, so it applies to companies that invoice in Mexico, including subsidiaries of foreign companies."
+      },
+      {
+        "q": "Do you need my tax or bank credentials?",
+        "a": "No. You upload the files you download from the tax portal, your accounting system and your bank."
+      },
+      {
+        "q": "What's the difference between the platform and the services?",
+        "a": "On the platform, you upload the information and read the reports. In a service, Forcelis analyzes the business, prepares the deliverables and works with you on what comes next."
+      },
+      {
+        "q": "How do I get access to the platform?",
+        "a": "Access is by request. Fill in the form, we reply within one business day and, if you want, we help you get started."
+      }
+    ]
   },
   "closing": {
-    "title": "Let's identify your next opportunity for growth.",
-    "body": "Whether your company needs financial improvement, operational transformation, better business intelligence or digital modernization, Forcelis can help identify the right next steps.",
-    "primary": "Book a Business Consultation",
-    "secondary": "Request a Business Assessment"
+    "title": "Start with the numbers you already have.",
+    "body": "Request access to the platform, or book a consultation to see which service fits your business.",
+    "primary": "Request access",
+    "secondary": "Book a Consultation"
   }
 }

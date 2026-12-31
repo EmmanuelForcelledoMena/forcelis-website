@@ -2,12 +2,12 @@
 /**
  * Barra de navegación.
  *
- * El menú (`navPages` en `routes.ts`) y UN botón: «Book a Consultation» /
- * «Agenda una consulta». El sitio pide una sola cosa; dos botones del mismo
- * peso no piden ninguna.
+ * El menú (`navPages` en `routes.ts`) y UN botón: «Solicita acceso» a la
+ * plataforma, que es la acción principal del sitio. Dos botones del mismo peso
+ * no piden ninguna.
  *
- * Los enlaces de texto se muestran desde `xl` (1280 px). Por debajo, el botón
- * sigue visible y el resto vive en el menú desplegable.
+ * Los enlaces de texto se muestran desde `lg` (1024 px). Por debajo, el botón
+ * sigue visible (salvo en teléfono) y el resto vive en el menú desplegable.
  *
  * El selector de idioma va siempre visible, también en móvil: esconderlo en la
  * hamburguesa es esconderlo.
@@ -18,7 +18,7 @@ import Wordmark from './Wordmark.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { navPages, path, type Lang, type PageKey } from '../i18n/routes';
 import { negocio } from '../config/negocio';
-import { agenda, esExterno } from '../config/enlaces';
+import { acceso } from '../config/enlaces';
 import { common } from '../i18n';
 
 interface Props {
@@ -29,15 +29,18 @@ interface Props {
 const { lang, pageKey } = Astro.props;
 const c = common(lang);
 
-const items = navPages(lang).map((key) => ({
+const menu = navPages(lang);
+const items = menu.map((key) => ({
   key,
   href: path(key, lang),
   label: c.nav[key as keyof typeof c.nav] as string,
   current: key === pageKey,
+  // «Cómo trabajamos» y «Alianzas» cuelgan de Servicios cuando no están en el
+  // menú: la barra dice en qué sección estás, aunque no en qué página.
+  dentro: key === 'services' && !menu.includes(pageKey) && ['approach', 'partnerships'].includes(pageKey),
 }));
 
-const agendaHref = agenda(lang);
-const externo = esExterno(agendaHref);
+const accesoHref = acceso(lang);
 const appHref = negocio.url_app;
 ---
 
@@ -47,19 +50,19 @@ const appHref = negocio.url_app;
       <Wordmark height={36} />
     </a>
 
-    <nav aria-label={c.nav.mainLabel} class="hidden items-center gap-6 xl:flex">
+    <nav aria-label={c.nav.mainLabel} class="hidden items-center gap-5 lg:flex xl:gap-8">
       {
         items.map((item) => (
           <a
             href={item.href}
-            aria-current={item.current ? 'page' : undefined}
+            aria-current={item.current ? 'page' : item.dentro ? 'true' : undefined}
             class:list={[
               'relative py-2 text-sm whitespace-nowrap transition-colors',
-              item.current ? 'font-medium text-ink' : 'text-muted hover:text-ink',
+              item.current || item.dentro ? 'font-medium text-ink' : 'text-muted hover:text-ink',
             ]}
           >
             {item.label}
-            {item.current && (
+            {(item.current || item.dentro) && (
               <span aria-hidden="true" class="absolute -bottom-[0.95rem] left-0 h-[2px] w-full rounded-full bg-brand" />
             )}
           </a>
@@ -75,7 +78,7 @@ const appHref = negocio.url_app;
           <a
             href={appHref}
             rel="noopener"
-            class="hidden text-sm whitespace-nowrap text-muted transition-colors hover:text-ink xl:inline"
+            class="hidden text-sm whitespace-nowrap text-muted transition-colors hover:text-ink lg:inline"
           >
             {c.nav.app}
           </a>
@@ -83,9 +86,7 @@ const appHref = negocio.url_app;
       }
 
       <a
-        href={agendaHref}
-        data-cta="agenda"
-        {...(externo ? { target: '_blank', rel: 'noopener' } : {})}
+        href={accesoHref}
         class="hidden rounded-control bg-brand px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-vino md:inline-flex"
       >
         {c.nav.cta}
@@ -98,7 +99,7 @@ const appHref = negocio.url_app;
         aria-controls="mobile-menu"
         aria-label={c.nav.openMenu}
         data-close-label={c.nav.closeMenu}
-        class="-mr-2 flex h-11 w-11 items-center justify-center rounded-control text-ink xl:hidden"
+        class="-mr-2 flex h-11 w-11 items-center justify-center rounded-control text-ink lg:hidden"
       >
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.5"></path>
@@ -110,7 +111,7 @@ const appHref = negocio.url_app;
   <!-- El panel móvil vive en el flujo normal del documento y se oculta con el
        atributo `hidden`, no con una clase: así el contenido no queda alcanzable
        por teclado mientras está cerrado. -->
-  <div id="mobile-menu" hidden class="border-t border-line bg-ground xl:hidden">
+  <div id="mobile-menu" hidden class="border-t border-line bg-ground lg:hidden">
     <nav aria-label={`${c.nav.mainLabel} (menú)`} class="container-page flex flex-col py-2">
       {
         items.map((item) => (
@@ -135,9 +136,7 @@ const appHref = negocio.url_app;
       }
       <div class="py-5 md:hidden">
         <a
-          href={agendaHref}
-          data-cta="agenda"
-          {...(externo ? { target: '_blank', rel: 'noopener' } : {})}
+          href={accesoHref}
           class="block rounded-control bg-brand px-4 py-3.5 text-center text-sm font-medium text-white"
         >
           {c.nav.cta}

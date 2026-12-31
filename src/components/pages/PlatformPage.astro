@@ -1,41 +1,52 @@
 ---
 /**
- * Plataforma. Rediseño v3.
+ * Plataforma (`/es/plataforma/` y `/en/platform/`): la página del producto.
  *
- * Responde «¿cómo funciona la tecnología?» en tres niveles de profundidad, y
- * el visitante elige hasta cuál baja:
+ *   cabecera     qué hace, en dos frases, y cómo se entra
+ *   módulos      qué puedes ver, agrupado por lo que alguien quiere saber
+ *   entrega      el tablero y los formatos en que sale
+ *   archivos     qué lee y en qué formato (lo primero que pregunta un contador)
+ *   para quién   despacho o empresa, cada uno con su salida
+ *   principios   una frase cada uno; el detalle técnico, plegado
+ *   límites      qué no es, junto a lo que viene
  *
- *   1. DIAGRAMA — lo que importas → Forcelis (importar · normalizar · analizar ·
- *      explicar) → decisiones. Es el visual principal de la página.
- *   2. CUATRO PRINCIPIOS — una palabra y una frase cada uno (determinista,
- *      privada, segura, honesta). El párrafo largo de cada principio —el
- *      «enfoque técnico», con HHI, row-level security y e.firma— sigue en la
- *      página, plegado: nada se borra, baja de nivel.
- *   3. QUÉ FUNCIONA HOY — cinco pasos de una línea, el tablero del producto
- *      como prueba de que hay software, y las nueve capacidades plegadas bajo
- *      «ver capacidades técnicas».
- *
- * La columna «En desarrollo» sigue retirada (decisión del cliente); el copy
- * está en `status.future` por si se recupera. Las fronteras («qué no es la
- * plataforma») se conservan: son las cuatro frases que más pesan para un
- * comprador técnico.
+ * REGLA: en «Qué puedes ver» y «Qué archivos lee» solo entra lo que ya existe
+ * en el producto; lo que está en preparación va en «Lo que viene». Antes de
+ * mover algo de lista, compruébalo en el repositorio de la plataforma.
  */
 import Base from '../../layouts/Base.astro';
 import Section from '../Section.astro';
 import SectionHeader from '../SectionHeader.astro';
+import Button from '../Button.astro';
 import PageHero from '../PageHero.astro';
-import PlatformArchitecture from '../PlatformArchitecture.astro';
 import DashboardPreview from '../DashboardPreview.astro';
 import Disclosure from '../Disclosure.astro';
-import Tag from '../Tag.astro';
+import FaqList from '../FaqList.astro';
+import Icon from '../Icon.astro';
 import RuledRows from '../RuledRows.astro';
+import Tag from '../Tag.astro';
 import Cta from '../Cta.astro';
-import { path } from '../../i18n/routes';
-import { es, common } from '../../i18n';
+import { acceso, solicitarPlan } from '../../config/enlaces';
+import { hasPage, path, type Lang } from '../../i18n/routes';
+import { common, t } from '../../i18n';
 
-const lang = 'es';
-const p = es('platform');
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = t(lang, 'platform');
 const c = common(lang);
+
+const pedir = acceso(lang);
+// Los precios solo existen en español; desde el inglés se enlazan avisándolo.
+const precios = path('pricing', 'es');
+const idioma = lang === 'en' ? { hreflang: 'es-MX' } : {};
+const destino: Record<string, string> = {
+  advisors: hasPage('advisors', lang) ? path('advisors', lang) : pedir,
+  company: lang === 'es' ? solicitarPlan('individual', lang) : pedir,
+};
+type Icono = 'financial' | 'managed' | 'advisory' | 'supply' | 'operational' | 'accounting';
 ---
 
 <Base lang={lang} pageKey="platform" title={p.meta.title} description={p.meta.description}>
@@ -44,158 +55,179 @@ const c = common(lang);
     photoKey="platform"
     eyebrow={p.hero.eyebrow}
     title={p.hero.title}
+    titleAccent={p.hero.titleAccent}
     intro={p.hero.subtitle}
-  />
+    note={p.hero.note}
+  >
+    <Fragment slot="actions">
+      <Button href={pedir} variant="onInk" size="lg">{p.hero.primary}</Button>
+      <Button href={precios} variant="onInkGhost" size="lg" {...idioma}>{p.hero.secondary}</Button>
+    </Fragment>
+  </PageHero>
 
-  <!-- ========================================================= ARQUITECTURA -->
-  <Section tone="panel">
-    <div class="reveal">
-      <SectionHeader title={p.architecture.title} intro={p.architecture.intro} align="center" />
-    </div>
-    <div class="reveal mt-14" data-reveal-delay="80">
-      <PlatformArchitecture
-        sourcesLabel={p.architecture.sourcesLabel}
-        sources={p.architecture.sources}
-        platformLabel={p.architecture.platformLabel}
-        steps={p.architecture.steps}
-        outcomeLabel={p.architecture.outcomeLabel}
-        outcomeSub={p.architecture.outcomeSub}
-        diagramAlt={p.architecture.diagramAlt}
-      />
-    </div>
-  </Section>
-
-  <!-- ============================================================ PRINCIPIOS -->
+  <!-- ============================================================== MÓDULOS -->
   <Section tone="ground">
     <div class="reveal">
-      <SectionHeader title={p.principles.title} intro={p.principles.intro} />
+      <SectionHeader title={p.modules.title} intro={p.modules.intro} />
     </div>
-
-    <ol class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="mt-12 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
       {
-        p.principles.items.map((item, i) => (
-          <li class="reveal flex flex-col bg-panel p-7" data-reveal-delay={i * 70}>
-            <span class="tnum text-xs font-semibold text-brand-text">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="mt-4 text-sm font-medium tracking-[0.14em] text-ink uppercase">{item.label}</h3>
-            <p class="mt-4 text-[0.9375rem] leading-relaxed text-muted">{item.title}</p>
+        p.modules.items.map((m, i) => (
+          <li class="reveal bg-panel p-7" data-reveal-delay={(i % 3) * 60}>
+            <Icon name={m.icon as Icono} class="h-7 w-7 text-brand" />
+            <h3 class="mt-5 text-xl font-medium text-ink">{m.title}</h3>
+            <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{m.body}</p>
+            <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-[0.9375rem] leading-snug text-muted">
+              {m.points.map((x) => <li>{x}</li>)}
+            </ul>
           </li>
         ))
       }
-    </ol>
+    </ul>
+  </Section>
 
+  <!-- ============================================================== ENTREGA -->
+  <Section tone="panel" size="compact">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:items-center lg:gap-16">
+      <div class="reveal">
+        <h2 class="text-[2rem] leading-[1.1] font-medium text-ink lg:text-[2.5rem]">{p.deliverables.title}</h2>
+        <p class="mt-5 text-lg leading-relaxed text-muted">{p.deliverables.body}</p>
+      </div>
+      <div class="reveal" data-reveal-delay="80">
+        <DashboardPreview
+          lang={lang}
+          title={p.dashboard.title}
+          period={p.dashboard.period}
+          metrics={p.dashboard.metrics}
+          chartTitle={p.dashboard.chartTitle}
+          seriesLabels={p.dashboard.chartSeries}
+          chartAlt={p.dashboard.chartAlt}
+          illustrativeLabel={c.labels.illustrative}
+        />
+      </div>
+    </div>
+  </Section>
+
+  <!-- ============================================================= ARCHIVOS -->
+  <Section tone="ground" size="compact">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+      <div class="reveal">
+        <h2 class="text-[2rem] leading-[1.1] font-medium text-ink lg:text-[2.5rem]">{p.inputs.title}</h2>
+        <p class="mt-5 text-lg leading-relaxed text-muted">{p.inputs.intro}</p>
+      </div>
+      <div class="reveal" data-reveal-delay="60">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b-2 border-ink text-[0.8125rem] text-muted">
+              <th scope="col" class="py-3 pr-4 font-semibold">{p.inputs.columns.source}</th>
+              <th scope="col" class="py-3 font-semibold">{p.inputs.columns.format}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line border-b border-line">
+            {
+              p.inputs.items.map((x) => (
+                <tr>
+                  <th scope="row" class="py-4 pr-4 align-top font-medium text-ink">
+                    {x.source}
+                    {x.beta && <Tag tone="brand" class="ml-2 align-middle">{p.inputs.beta}</Tag>}
+                  </th>
+                  <td class="w-[42%] py-4 align-top text-[0.9375rem] text-muted">{x.format}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="mt-4 text-sm text-muted">{p.inputs.note}</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- =========================================================== PARA QUIÉN -->
+  <Section tone="ink" size="compact">
+    <div class="reveal">
+      <SectionHeader title={p.audience.title} tone="light" />
+    </div>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      {
+        p.audience.items.map((x, i) => (
+          <article class="reveal flex flex-col rounded-card border border-line-ink bg-ink-soft p-7 lg:p-9" data-reveal-delay={i * 70}>
+            <h3 class="text-2xl leading-tight font-medium text-on-ink">{x.title}</h3>
+            <p class="mt-3 flex-1 text-[1.0625rem] leading-relaxed text-on-ink-muted">{x.body}</p>
+            <Button href={destino[x.id]!} variant="onInkGhost" class="mt-7 self-start">{x.cta}</Button>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- =========================================================== PRINCIPIOS -->
+  <Section tone="ground" size="compact">
+    <div class="reveal">
+      <SectionHeader title={p.principles.title} />
+    </div>
+    <ul class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        p.principles.items.map((item, i) => (
+          <li class="reveal border-t-2 border-brand pt-5" data-reveal-delay={i * 60}>
+            <h3 class="text-lg font-medium text-ink">{item.label}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.title}</p>
+          </li>
+        ))
+      }
+    </ul>
     <div class="reveal mt-10 border-b border-line" data-reveal-delay="100">
       <Disclosure summary={p.principles.technicalLabel} meta={p.principles.technicalMeta}>
         <RuledRows
           items={p.principles.items.map((item) => ({ term: item.title, body: item.body }))}
-          numbered
           termWidth="wide"
         />
       </Disclosure>
     </div>
   </Section>
 
-  <!-- ================================================================ ESTADO -->
-  <Section tone="panel">
-    <div class="reveal">
-      <SectionHeader title={p.status.title} intro={p.status.intro} />
-    </div>
-
-    <ol class="mt-14 grid gap-x-8 gap-y-10 border-t-2 border-ink pt-8 sm:grid-cols-2 lg:grid-cols-5">
-      {
-        p.status.steps.map((step, i) => (
-          <li class="reveal" data-reveal-delay={i * 60}>
-            <span class="tnum block text-3xl leading-none font-semibold tracking-[-0.03em] text-brand-text">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="mt-4 text-sm font-medium tracking-[0.12em] text-ink uppercase">{step.title}</h3>
-            <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">{step.body}</p>
-          </li>
-        ))
-      }
-    </ol>
-
-    <!-- El tablero del producto: la primera prueba de que hay software real,
-         puesta donde la página habla de lo que funciona hoy. -->
-    <div class="reveal mt-14" data-reveal-delay="120">
-      <DashboardPreview
-        lang={lang}
-        title={p.dashboard.title}
-        period={p.dashboard.period}
-        metrics={p.dashboard.metrics}
-        chartTitle={p.dashboard.chartTitle}
-        seriesLabels={p.dashboard.chartSeries}
-        chartAlt={p.dashboard.chartAlt}
-        illustrativeLabel={c.labels.illustrative}
-      />
-    </div>
-
-    <div class="reveal mt-10 border-b border-line" data-reveal-delay="100">
-      <Disclosure summary={p.status.capabilitiesLabel} meta={p.status.capabilitiesMeta}>
-        <ul class="grid gap-x-16 sm:grid-cols-2">
+  <!-- ================================================= QUÉ NO ES · LO QUE VIENE -->
+  <Section tone="panel" size="compact">
+    <div class="grid gap-14 lg:grid-cols-2 lg:gap-16">
+      <div class="reveal">
+        <h2 class="text-2xl font-medium text-ink lg:text-3xl">{p.boundaries.title}</h2>
+        <ul class="mt-6 divide-y divide-arena/60 border-y border-arena/60">
           {
-            p.status.today.map((item) => (
-              <li class="border-b border-line py-5">
-                <p class="text-base font-semibold text-ink">{item.title}</p>
-                <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>
+            p.boundaries.items.map((item) => (
+              <li class="flex items-start gap-4 py-4">
+                <span aria-hidden="true" class="mt-3 block h-[2px] w-4 shrink-0 bg-brand" />
+                <p class="leading-relaxed font-medium text-ink">{item}</p>
               </li>
             ))
           }
         </ul>
-      </Disclosure>
-    </div>
-  </Section>
-
-  <!-- =========================================================== HOJA DE RUTA -->
-  <!-- Separada de «qué funciona hoy» por una sección entera y con la etiqueta
-       «En desarrollo» en cada entrada, no una sola vez arriba: quien llega
-       directo a este bloque desde un ancla o un buscador tiene que leer la
-       etiqueta junto al título, no tres párrafos más arriba. -->
-  <Section tone="ground" size="compact">
-    <div class="reveal grid gap-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
-      <div>
-        <p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-brand-text uppercase">
-          {c.labels.roadmap}
-        </p>
-        <h2 class="mt-4 text-2xl font-medium tracking-[-0.02em] text-ink lg:text-3xl">
-          {c.labels.inDevelopment}
-        </h2>
-        <p class="mt-4 text-[0.9375rem] leading-relaxed text-muted">{p.status.roadmapIntro}</p>
       </div>
-
-      <ul class="divide-y divide-line border-t border-b border-line">
-        {
-          p.status.future.map((item) => (
-            <li class="py-6">
-              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                <h3 class="text-lg font-medium text-ink">{item.title}</h3>
-                <Tag>{c.labels.inDevelopment}</Tag>
-              </div>
-              <p class="mt-2.5 max-w-[68ch] text-[0.9375rem] leading-relaxed text-muted">
-                {item.body}
-              </p>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="reveal" data-reveal-delay="70">
+        <h2 class="text-2xl font-medium text-ink lg:text-3xl">{p.roadmap.title}</h2>
+        <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{p.roadmap.intro}</p>
+        <ul class="mt-6 divide-y divide-arena/60 border-y border-arena/60">
+          {
+            p.roadmap.items.map((item) => (
+              <li class="py-4">
+                <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  <h3 class="text-lg font-medium text-ink">{item.title}</h3>
+                  <!-- La etiqueta va en cada entrada: quien llega desde un
+                       buscador la lee junto al título. -->
+                  <Tag>{c.labels.inDevelopment}</Tag>
+                </div>
+                <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </Section>
 
-  <!-- ============================================================= FRONTERAS -->
+  <!-- ================================================================ DUDAS -->
   <Section tone="ground" size="compact">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
-      <h2 class="reveal text-2xl font-medium tracking-[-0.02em] text-ink lg:text-3xl">
-        {p.boundaries.title}
-      </h2>
-      <ul class="reveal divide-y divide-line border-t border-b border-line" data-reveal-delay="80">
-        {
-          p.boundaries.items.map((item) => (
-            <li class="flex items-start gap-5 py-5">
-              <span aria-hidden="true" class="mt-3 block h-[2px] w-4 shrink-0 bg-brand" />
-              <p class="text-base leading-relaxed font-medium text-ink lg:text-lg">{item}</p>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+      <h2 class="reveal text-[2rem] leading-[1.1] font-medium text-ink lg:text-[2.5rem]">{p.faq.title}</h2>
+      <FaqList items={p.faq.items} class="reveal" />
     </div>
   </Section>
 
@@ -203,7 +235,7 @@ const c = common(lang);
     tone="dark"
     title={p.closing.title}
     body={p.closing.body}
-    primary={{ href: path('pricing', lang), label: p.closing.primary }}
-    secondary={{ href: path('advisors', lang), label: p.closing.secondary }}
+    primary={{ href: pedir, label: p.closing.primary }}
+    secondary={{ href: precios, label: p.closing.secondary }}
   />
 </Base>

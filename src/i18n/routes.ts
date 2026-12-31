@@ -1,16 +1,15 @@
 /**
  * Rutas del sitio.
  *
- * Desde diciembre de 2026 Forcelis se presenta como socio de transformación
- * empresarial («Business Transformation & Strategic Equity Partners»). El sitio
- * principal existe en los dos idiomas con las mismas páginas —inglés para la
- * audiencia internacional, español adaptado al mercado mexicano— y cada una es
- * la traducción de la otra: entre ellas se anuncia `hreflang`.
+ * Forcelis es una plataforma de control financiero y tres servicios
+ * (diagnóstico, servicio mensual y proyectos). La plataforma va primero en el
+ * menú. Las páginas principales existen en los dos idiomas y cada una es la
+ * traducción de la otra: entre ellas se anuncia `hreflang`.
  *
- * Aparte, solo en español, la plataforma de análisis para contadores
- * (`/es/para-asesores/`, `/es/precios/`, `/es/plataforma/`). Desde el
- * 2026-12-13 está en el menú en español («Para contadores»); en inglés no
- * existe y no se anuncia.
+ * Solo en español: la página para contadores (`/es/para-asesores/`) y los
+ * precios (`/es/precios/`), porque el producto está en español y es para
+ * quien factura en México. La página de la plataforma sí existe en inglés,
+ * para que quien llega por ahí entienda qué es.
  *
  * El mapa de slugs es PARCIAL: `path()` falla en la build si se le pide una
  * página que no existe en ese idioma.
@@ -54,10 +53,10 @@ export const SLUGS: Record<PageKey, Partial<Record<Lang, string>>> = {
   thanks: { en: 'thank-you', es: 'gracias' },
   privacy: { en: 'privacy', es: 'privacidad' },
   terms: { en: 'terms', es: 'terminos' },
-  // Plataforma para contadores: solo en español y fuera del menú.
+  platform: { en: 'platform', es: 'plataforma' },
+  // Solo en español: el producto está en español y es para México.
   advisors: { es: 'para-asesores' },
   pricing: { es: 'precios' },
-  platform: { es: 'plataforma' },
 };
 
 /** ¿Existe esta página en este idioma? */
@@ -87,22 +86,20 @@ export function otherLangs(lang: Lang): Lang[] {
 }
 
 /**
- * Menú principal. El botón «Book a Consultation» / «Agenda una consulta» no está
- * aquí: lo pinta `Nav.astro` siempre. En español lleva además la plataforma para
- * contadores, que solo existe en español (decisión del dueño, 2026-12-13).
+ * Menú principal: qué es (plataforma), para quién (contadores), qué más hay
+ * (servicios) y cuánto cuesta (precios). El inicio es el logotipo; «Cómo
+ * trabajamos» y «Alianzas estratégicas» se alcanzan desde Servicios y el pie.
+ * El botón de la barra lo pinta `Nav.astro`.
  */
 export const NAV_PAGES_BY_LANG: Record<Lang, PageKey[]> = {
-  en: ['home', 'services', 'approach', 'partnerships', 'about', 'contact'],
-  es: ['home', 'services', 'advisors', 'approach', 'partnerships', 'about', 'contact'],
+  en: ['platform', 'services', 'approach', 'about', 'contact'],
+  es: ['platform', 'advisors', 'services', 'pricing', 'about', 'contact'],
 };
 
 /** El menú de un idioma. Solo incluye páginas que existen en ese idioma. */
 export function navPages(lang: Lang): PageKey[] {
   return NAV_PAGES_BY_LANG[lang].filter((key) => hasPage(key, lang));
 }
-
-/** Páginas de la plataforma para contadores (estilo oscuro, solo español). */
-export const ADVISOR_PAGES: PageKey[] = ['advisors', 'pricing', 'platform'];
 
 /**
  * Una página es equivalente —y lleva `hreflang`— cuando existe en los dos

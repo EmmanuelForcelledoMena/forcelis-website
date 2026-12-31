@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Para asesores — La herramienta que usa Forcelis, para tu despacho",
+    "title": "Para contadores — Reportes gerenciales para cada cliente, con tu marca | Forcelis",
     "description": "Convierte los CFDI que ya descargas en reportes gerenciales y tableros para cada cliente. {months} meses gratis del plan {plan} para los primeros {n} asesores."
   },
   "hero": {
     "eyebrow": "Para contadores, despachos y consultores",
-    "title": "La herramienta que usa Forcelis, ahora para tu despacho.",
-    "subtitle": "Convierte los CFDI que ya descargas en reportes gerenciales y tableros para cada cliente, y cobra asesoría, no solo cumplimiento fiscal.",
+    "title": "Entrega a cada cliente un reporte, no solo su declaración.",
+    "subtitle": "Convierte los CFDI que ya descargas en reportes gerenciales y tableros con tu marca, y cobra por asesorar, no solo por cumplir.",
     "primary": "Quiero mis {months} meses gratis",
     "secondary": "Ver planes y precios"
   },
@@ -19,49 +19,67 @@
   "audience": {
     "eyebrow": "Para quién",
     "items": [
-      { "title": "Contadores independientes", "body": "Con 5 a 10 clientes que ya te piden algo más que la declaración." },
-      { "title": "Despachos pequeños y medianos", "body": "Que quieren ofrecer reportes gerenciales a toda su cartera sin armarlos a mano." },
-      { "title": "Consultores de negocio", "body": "Que asesoran PyMEs y necesitan números confiables para cada recomendación." }
+      {
+        "title": "Contadores independientes",
+        "body": "Con 5 a 10 clientes que ya te piden algo más que la declaración."
+      },
+      {
+        "title": "Despachos pequeños y medianos",
+        "body": "Que quieren ofrecer reportes gerenciales a toda su cartera sin armarlos a mano."
+      },
+      {
+        "title": "Consultores de negocio",
+        "body": "Que asesoran PyMEs y necesitan números confiables para cada recomendación."
+      }
     ]
   },
   "how": {
     "eyebrow": "Cómo funciona",
     "title": "Tres pasos, cada mes.",
     "steps": [
-      { "title": "Subes los XML que ya descargas", "body": "Emitidos, recibidos y complementos de pago. No se conecta nada al SAT ni a un banco." },
-      { "title": "El motor calcula", "body": "Márgenes, cobranza real, concentración de clientes, dispersión de precios, inflación de insumos." },
-      { "title": "Entregas un reporte y un tablero a tu cliente", "body": "Word, tablero HTML autocontenido y Excel — los formatos que tu cliente ya hace circular." }
+      {
+        "title": "Subes los archivos de tu cliente",
+        "body": "CFDI emitidos y recibidos, complementos de pago y, si quieres, su contabilidad. No se conecta nada al SAT ni a un banco."
+      },
+      {
+        "title": "Forcelis calcula",
+        "body": "Márgenes, cobranza real, concentración de clientes, precios, inflación de insumos y lo que no cuadra."
+      },
+      {
+        "title": "Entregas el reporte",
+        "body": "Word, tablero interactivo y Excel, con tu nombre, tu color y tu logotipo."
+      }
     ],
     "flow": [
-      { "label": "Los XML de tus clientes" },
-      { "label": "Forcelis" },
-      { "label": "Tu reporte, para tu cliente" }
+      {
+        "label": "Los archivos de tu cliente"
+      },
+      {
+        "label": "Forcelis"
+      },
+      {
+        "label": "Tu reporte, con tu marca"
+      }
     ],
-    "flowAlt": "Los XML de tus clientes entran a Forcelis, que produce un reporte para tu cliente."
+    "flowAlt": "Los archivos de tu cliente entran a Forcelis, que produce un reporte con tu marca."
   },
   "includes": {
     "eyebrow": "Qué incluye",
-    "title": "Todo esto está construido y funcionando hoy.",
-    "intro": "No es una hoja de ruta. Son las capacidades que están en el producto ahora mismo.",
+    "title": "Lo que tu despacho puede entregar cada mes.",
+    "intro": "Todo está construido y viene en tu plan.",
     "items": [
-      "Ingesta de CFDI: emitidos, recibidos, complementos de pago y retenciones (la nómina no se carga, por privacidad)",
-      "Catálogo gerencial: el mismo artículo es el mismo artículo entre proveedores y periodos",
-      "Motor de dispersión de precios",
-      "Motor de concentración y fuga de clientes",
-      "Motor de inflación de insumos",
-      "Motor de pulso del negocio",
-      "Motor de pronóstico",
+      "Estado de resultados gerencial, comparado periodo contra periodo",
       "Cobranza real, medida desde los complementos de pago",
-      "Estado de resultados gerencial, comparable periodo contra periodo",
-      "Tableros interactivos con filtros y detalle",
-      "Entregables en Word, HTML y Excel, con el resumen que escribes tú",
-      "Borrador del mes hasta el impuesto a pagar: IVA y, en personas físicas, ISR RESICO",
+      "Clientes en fuga y concentración de ingresos",
+      "Insumos que subieron más que la inflación",
+      "CFDI contra la contabilidad: qué no cuadra",
+      "Borrador del IVA y, en personas físicas, ISR RESICO",
       "DIOT lista para la carga masiva del SAT",
-      "Multi-empresa en una sola cuenta",
-      "Cuentas con segundo factor de autenticación",
-      "Nunca guarda credenciales del SAT ni del banco"
+      "Todas tus empresas en una sola cuenta",
+      "Resumen ejecutivo escrito por ti en cada entregable",
+      "Segundo factor de autenticación"
     ],
-    "platform": "Cómo funciona la plataforma por dentro"
+    "platform": "Ver todo lo que hace la plataforma"
   },
   "calculator": {
     "eyebrow": "Tu margen",
@@ -92,7 +110,7 @@
   "plans": {
     "eyebrow": "Planes",
     "title": "Elige según cuántas empresas atiendes.",
-    "intro": "Los tres planes cambian en cuántas empresas incluyen. Al terminar los meses gratis, eliges el que te toca.",
+    "intro": "Los tres planes incluyen lo mismo; cambia cuántas empresas entran. Al terminar los meses gratis, eliges el que te toca.",
     "compare": "Comparar todos los planes",
     "volume": "¿Más de 100 empresas? Enterprise se cotiza a la medida.",
     "volumeCta": "Solicitar cotización"
@@ -100,11 +118,11 @@
   "referral": {
     "eyebrow": "Y si un cliente necesita más",
     "title": "Refiérelo a Forcelis. Tu cliente sigue siendo tuyo.",
-    "body": "Si un cliente tuyo necesita algo complejo —abrir sucursales, franquiciar o un rescate—, puedes referirlo a la consultoría de Forcelis. Nosotros hacemos ese proyecto; la relación con tu cliente, la contabilidad y lo fiscal siguen contigo.",
-    "cta": "Ver los servicios de consultoría"
+    "body": "Si un cliente necesita algo más —un diagnóstico, dirección financiera o un proyecto—, puedes referirlo a los servicios de Forcelis. Nosotros hacemos ese trabajo; la relación con tu cliente, la contabilidad y lo fiscal siguen contigo.",
+    "cta": "Ver los servicios"
   },
   "faq": {
-    "title": "Lo que estás a punto de preguntar",
+    "title": "Preguntas de contadores",
     "items": [
       {
         "q": "¿Necesitan mis credenciales del SAT?",
@@ -116,7 +134,7 @@
       },
       {
         "q": "¿Forcelis le va a vender contabilidad a mis clientes?",
-        "a": "No. Forcelis no le vende contabilidad ni declaraciones a tus clientes: la relación es tuya. La plataforma trabaja encima del sistema contable que ya usas, y el libro contable que incluye es opcional y es una herramienta para ti."
+        "a": "No. Forcelis no le vende contabilidad ni declaraciones a tus clientes: la relación es tuya. La plataforma trabaja encima del sistema contable que ya usas."
       },
       {
         "q": "¿Qué pasa con los datos de mis clientes?",

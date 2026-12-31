@@ -82,7 +82,7 @@ const hayAgenda = Boolean(negocio.url_agenda);
   (() => {
     const tipo = new URLSearchParams(window.location.search).get('tipo');
     // Lista blanca: el parámetro viene de la URL y acaba en el DOM y en un
-    // evento de analítica. Solo se aceptan los cinco valores conocidos.
+    // evento de analítica. Solo se aceptan los valores de `TIPOS`.
     if (!tipo || !tiposPermitidos.includes(tipo)) return;
 
     const slot = document.getElementById('gracias-tipo');

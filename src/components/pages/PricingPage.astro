@@ -1,31 +1,34 @@
 ---
 /**
- * Precios de la plataforma (`/es/precios/`), dentro de la línea de asesores.
+ * Precios (`/es/precios/`).
  *
- * Orden: la oferta de lanzamiento (arriba, destacada) → los tres planes para
- * asesores → Individual y Enterprise → la comparación lado a lado → notas →
- * preguntas → un enlace a los servicios de consultoría, que NO se repiten
- * aquí: tienen su propia página.
+ * Orden: los cuatro planes juntos, de menor a mayor → lo que traen todos →
+ * Enterprise → la oferta de lanzamiento con sus condiciones → la comparación
+ * lado a lado → cómo se cobran los servicios → preguntas.
  *
- * Todo importe, límite y condición sale de `negocio.ts`. La comparación es una
- * tabla de verdad —`<table>` con `<caption>` y `<th scope>`—, desplazable de
- * lado en móvil dentro de una región enfocable, con la primera columna fija.
+ * Todo importe, límite y condición de la plataforma sale de `negocio.ts`. Los
+ * servicios no publican precio: aquí solo se dice cómo se pagan, con el mismo
+ * texto que su página. La comparación es una tabla de verdad —`<table>` con
+ * `<caption>` y `<th scope>`—, desplazable de lado en móvil dentro de una
+ * región enfocable, con la primera columna fija.
  */
 import Base from '../../layouts/Base.astro';
 import Section from '../Section.astro';
 import SectionHeader from '../SectionHeader.astro';
 import Button from '../Button.astro';
 import PageHero from '../PageHero.astro';
+import Checklist from '../Checklist.astro';
 import PlanCard from '../PlanCard.astro';
 import FaqList from '../FaqList.astro';
 import Cta from '../Cta.astro';
 import { negocio, plan as planPorId, precio, porcentaje, type Plan } from '../../config/negocio';
-import { agenda, pedirPrueba, solicitarPlan } from '../../config/enlaces';
+import { acceso, agenda, pedirPrueba, solicitarPlan } from '../../config/enlaces';
 import { path } from '../../i18n/routes';
-import { es } from '../../i18n';
+import { es, t } from '../../i18n';
 
 const lang = 'es';
 const p = es('pricing');
+const servicios = t(lang, 'services');
 const mostrar = negocio.mostrar_precios;
 const o = negocio.oferta_lanzamiento;
 const numero = new Intl.NumberFormat('es-MX');
@@ -48,7 +51,7 @@ const etiquetas = {
   quote: p.labels.quote,
   ...p.card,
 };
-const planesAsesor = ['profesional', 'despacho', 'firma'] as const;
+const planes = ['individual', 'profesional', 'despacho', 'firma'] as const;
 const preguntas = p.faq.items
   .filter((item) => mostrar || !item.a.includes('{price}'))
   .map((item) => ({ q: item.q, a: rellenar(item.a) }));
@@ -89,6 +92,8 @@ const filas: { label: string; valor: (id: Id) => string; muted?: boolean; fuerte
   { label: p.compare.rows.fairUse, valor: valorUso },
 ];
 
+const link =
+  'inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink';
 const celda = 'px-4 py-3.5 text-[0.9375rem] text-ink align-top';
 const encabezado = 'px-4 py-3 text-left text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase';
 const primeraColumna =
@@ -98,8 +103,54 @@ const primeraColumna =
 <Base lang={lang} pageKey="pricing" title={p.meta.title} description={rellenar(p.meta.description)}>
   <PageHero tone="dark" photoKey="pricing" eyebrow={p.hero.eyebrow} title={p.hero.title} intro={p.hero.subtitle} />
 
+  <!-- =============================================================== PLANES -->
+  <Section tone="ground" id="planes" size="compact">
+    <div class="reveal">
+      <SectionHeader title={p.plansSection.title} intro={p.plansSection.intro} />
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {
+        planes.map((id, i) => (
+          <div class="reveal flex" data-reveal-delay={i * 60}>
+            <PlanCard
+              plan={planPorId(id)}
+              nombre={p.plans[id].name}
+              paraQuien={p.plans[id].for}
+              resumen={p.plans[id].summary}
+              cta={id === o.plan ? p.card.offerCta : p.card.request}
+              href={id === o.plan ? prueba : solicitarPlan(id, lang)}
+              labels={etiquetas}
+              lang={lang}
+              destacado={id === o.plan ? rellenar(p.card.offerBadge) : undefined}
+              class="flex-1"
+            />
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="reveal mt-10 grid gap-8 border-t border-line pt-8 lg:grid-cols-[1fr_minmax(0,24rem)] lg:gap-16">
+      <div>
+        <h3 class="text-lg font-medium text-ink">{p.plansSection.allTitle}</h3>
+        <Checklist items={p.plansSection.all.map((text) => ({ text }))} layout="grid" class="mt-3" />
+      </div>
+      <div>
+        <h3 class="text-lg font-medium text-ink">{p.plansSection.enterprise}</h3>
+        <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{p.plansSection.enterpriseBody}</p>
+        <Button href={solicitarPlan('enterprise', lang)} variant="secondary" class="mt-5">{p.plansSection.enterpriseCta}</Button>
+      </div>
+    </div>
+    {
+      mostrar && (
+        <a href={`${path('advisors', lang)}#margen`} class={`reveal mt-8 ${link}`}>
+          {p.plansSection.calculator} <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
+  </Section>
+
   <!-- ================================================================ OFERTA -->
-  <Section tone="ground" id="oferta" size="compact">
+  <Section tone="panel" id="oferta" size="compact">
     <div class="reveal overflow-hidden rounded-card border-2 border-brand bg-panel">
       <div class="grid gap-10 p-7 lg:grid-cols-[1.2fr_1fr] lg:gap-14 lg:p-10">
         <div>
@@ -135,80 +186,8 @@ const primeraColumna =
     </div>
   </Section>
 
-  <!-- =============================================================== ASESORES -->
-  <Section tone="panel" id="asesores">
-    <div class="reveal">
-      <SectionHeader eyebrow={p.advisors.eyebrow} title={p.advisors.title} intro={p.advisors.intro} />
-    </div>
-    <div class="mt-12 grid gap-6 lg:grid-cols-3">
-      {
-        planesAsesor.map((id, i) => (
-          <div class="reveal flex" data-reveal-delay={i * 70}>
-            <PlanCard
-              plan={planPorId(id)}
-              nombre={p.plans[id].name}
-              paraQuien={p.plans[id].for}
-              resumen={p.plans[id].summary}
-              cta={id === o.plan ? rellenar(p.offer.cta) : p.card.request}
-              href={id === o.plan ? prueba : solicitarPlan(id, lang)}
-              labels={etiquetas}
-              lang={lang}
-              destacado={id === o.plan ? rellenar(p.card.offerBadge) : undefined}
-              class="flex-1"
-            />
-          </div>
-        ))
-      }
-    </div>
-    {
-      mostrar && (
-        <a
-          href={`${path('advisors', lang)}#margen`}
-          class="reveal mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
-        >
-          {p.advisors.calculator}
-        </a>
-      )
-    }
-  </Section>
-
-  <!-- ===================================================== INDIVIDUAL Y MÁS -->
-  <Section tone="ground" size="compact">
-    <div class="reveal">
-      <h2 class="text-2xl font-medium tracking-[-0.01em] text-ink lg:text-3xl">{p.others.title}</h2>
-    </div>
-    <div class="mt-8 grid gap-6 lg:grid-cols-2">
-      <div class="reveal flex">
-        <PlanCard
-          plan={planPorId('individual')}
-          nombre={p.plans.individual.name}
-          paraQuien={p.plans.individual.for}
-          resumen={p.plans.individual.summary}
-          cta={p.others.individualCta}
-          href={solicitarPlan('individual', lang)}
-          labels={etiquetas}
-          lang={lang}
-          class="flex-1"
-        />
-      </div>
-      <div class="reveal flex" data-reveal-delay="70">
-        <PlanCard
-          plan={planPorId('enterprise')}
-          nombre={p.plans.enterprise.name}
-          paraQuien={p.plans.enterprise.for}
-          resumen={p.plans.enterprise.summary}
-          cta={p.others.enterpriseCta}
-          href={solicitarPlan('enterprise', lang)}
-          labels={etiquetas}
-          lang={lang}
-          class="flex-1"
-        />
-      </div>
-    </div>
-  </Section>
-
   <!-- ============================================================ COMPARACIÓN -->
-  <Section tone="panel" id="comparacion">
+  <Section tone="ground" id="comparacion" size="compact">
     <div class="reveal">
       <SectionHeader eyebrow={p.compare.eyebrow} title={p.compare.title} />
     </div>
@@ -258,19 +237,34 @@ const primeraColumna =
     </ul>
   </Section>
 
-  <!-- ============================================================= PREGUNTAS -->
-  <Section tone="ground">
-    <div class="reveal">
-      <SectionHeader title={p.faq.title} />
-    </div>
-    <FaqList items={preguntas} class="reveal mt-10" />
-
-    <div class="reveal mt-14 grid gap-6 rounded-card border border-line bg-panel p-7 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
-      <div>
-        <h2 class="text-xl font-medium text-ink">{p.services.title}</h2>
-        <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{p.services.body}</p>
+  <!-- ============================================================= SERVICIOS -->
+  <Section tone="panel" size="compact" id="servicios">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+      <div class="reveal">
+        <h2 class="text-[2rem] leading-[1.1] font-medium text-ink lg:text-[2.5rem]">{p.services.title}</h2>
+        <p class="mt-5 leading-relaxed text-muted">{p.services.body}</p>
+        <Button href={path('services', lang)} variant="secondary" class="mt-7">{p.services.cta}</Button>
       </div>
-      <Button href={path('services', lang)} variant="secondary">{p.services.cta}</Button>
+      <dl class="reveal divide-y divide-arena/60 self-start border-y border-arena/60" data-reveal-delay="60">
+        {
+          servicios.offers.map((s) => (
+            <div class="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-baseline">
+              <dt class="text-lg font-medium text-ink">
+                <a href={`${path('services', lang)}#${s.id}`} class="underline-offset-4 hover:underline">{s.name}</a>
+              </dt>
+              <dd class="text-[0.9375rem] leading-relaxed text-muted">{s.pay}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </Section>
+
+  <!-- ============================================================= PREGUNTAS -->
+  <Section tone="ground" size="compact">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+      <h2 class="reveal text-[2rem] leading-[1.1] font-medium text-ink lg:text-[2.5rem]">{p.faq.title}</h2>
+      <FaqList items={preguntas} class="reveal" />
     </div>
   </Section>
 
@@ -278,7 +272,7 @@ const primeraColumna =
     tone="dark"
     title={p.closing.title}
     body={p.closing.body}
-    primary={{ href: agenda(lang, 'asesor'), label: p.closing.primary }}
-    secondary={{ href: path('platform', lang), label: p.closing.secondary }}
+    primary={{ href: acceso(lang), label: p.closing.primary }}
+    secondary={{ href: agenda(lang), label: p.closing.secondary }}
   />
 </Base>

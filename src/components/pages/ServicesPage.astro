@@ -2,18 +2,21 @@
 /**
  * Servicios (`/en/services/` y `/es/servicios/`).
  *
- * Las cuatro áreas, cada una con su ancla (`#financial`, `#finanzas`…), su
- * explicación, los retos que resuelve, la lista completa de servicios y una
- * salida a la consulta. Un índice arriba permite saltar a cada una.
+ * Tres servicios lado a lado, con las mismas filas en cada uno —para quién, qué
+ * recibes, cómo se paga— para que se puedan comparar sin leer la página
+ * entera. Debajo, las cuatro áreas que cubren los proyectos, plegadas: su ancla
+ * (`#finanzas`, `#operations`…) abre el bloque al aterrizar.
  *
- * Sin precios: los servicios de transformación se cotizan por alcance.
+ * Sin precios: los servicios se cotizan por alcance.
  */
 import Base from '../../layouts/Base.astro';
 import Section from '../Section.astro';
+import SectionHeader from '../SectionHeader.astro';
 import Button from '../Button.astro';
+import Disclosure from '../Disclosure.astro';
 import PageHero from '../PageHero.astro';
 import Cta from '../Cta.astro';
-import { agenda, contacto, evaluacion, type Area } from '../../config/enlaces';
+import { agenda, contacto, evaluacion, type Area, type Tipo } from '../../config/enlaces';
 import { path, type Lang } from '../../i18n/routes';
 import { t } from '../../i18n';
 
@@ -27,6 +30,12 @@ const agendaHref = agenda(lang);
 
 // Área del formulario de contacto para cada bloque, en el mismo orden.
 const AREA_FORMULARIO: Area[] = ['financiera', 'operativa', 'datos', 'tecnologia'];
+
+const enlaceOferta = (tipo: string) =>
+  tipo === 'consulta' ? agendaHref : contacto(tipo as Tipo, lang);
+const etiqueta = 'text-[0.8125rem] font-semibold text-muted';
+const link =
+  'inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink';
 ---
 
 <Base lang={lang} pageKey="services" title={s.meta.title} description={s.meta.description}>
@@ -37,94 +46,119 @@ const AREA_FORMULARIO: Area[] = ['financiera', 'operativa', 'datos', 'tecnologia
     </Fragment>
   </PageHero>
 
-  <!-- ================================================================ ÍNDICE -->
-  <nav aria-label={s.labels.onThisPage} class="border-b border-line bg-panel">
-    <ol class="container-page grid gap-px py-6 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- ============================================================ SERVICIOS -->
+  <Section tone="panel" size="compact">
+    <!-- `grid-rows-subgrid`: las filas de las tres tarjetas comparten alto, así
+         «Para quién» queda a la misma altura en las tres. -->
+    <div class="grid gap-6 lg:grid-cols-3 lg:gap-y-0">
       {
-        s.areas.map((area) => (
-          <li>
-            <a
-              href={`#${area.id}`}
-              class="flex h-full items-start gap-3 rounded-control px-3 py-3 transition-colors hover:bg-panel-alt"
-            >
-              <span class="tnum pt-0.5 text-xs font-semibold text-brand-text">{area.number}</span>
-              <span class="text-[0.9375rem] leading-snug font-medium text-ink">{area.name}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-  </nav>
-
-  <!-- ================================================================ ÁREAS -->
-  {
-    s.areas.map((area, i) => (
-      <Section tone={i % 2 === 0 ? 'ground' : 'panel'} id={area.id}>
-        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
-          <div class="reveal">
-            <p class="tnum text-sm font-semibold text-brand-text">{area.number}</p>
-            <h2 class="mt-3 text-[1.875rem] leading-tight font-medium tracking-[-0.01em] text-ink lg:text-[2.5rem]">
-              {area.name}
-            </h2>
-            <p class="mt-4 text-lg font-medium text-ink">{area.short}</p>
-            <p class="mt-4 text-lg leading-relaxed text-muted">{area.description}</p>
-
-            <div class="mt-8 rounded-card border border-line bg-panel p-6">
-              <h3 class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.problems}</h3>
-              <ul class="mt-3 space-y-2.5">
-                {area.problems.map((p) => (
+        s.offers.map((o, i) => (
+          <article
+            id={o.id}
+            class="reveal scroll-mt-[6.5rem] rounded-card border border-line bg-panel p-7 lg:row-span-5 lg:grid lg:grid-rows-subgrid"
+            data-reveal-delay={i * 70}
+          >
+            <div>
+              <p class="text-sm font-medium text-brand-text">{o.when}</p>
+              <h2 class="mt-2 text-2xl leading-tight font-medium text-ink lg:text-[1.75rem]">{o.name}</h2>
+              <p class="mt-3 leading-relaxed text-ink">{o.short}</p>
+            </div>
+            <div class="mt-6 border-t border-line pt-5">
+              <h3 class={etiqueta}>{s.labels.for}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink">{o.for}</p>
+            </div>
+            <div class="mt-6 border-t border-line pt-5">
+              <h3 class={etiqueta}>{s.labels.get}</h3>
+              <ul class="mt-2.5 space-y-2.5">
+                {o.get.map((x) => (
                   <li class="flex gap-3 text-[0.9375rem] leading-snug text-ink">
-                    <span aria-hidden="true" class="mt-2 block h-[3px] w-3 shrink-0 rounded-full bg-brand" />
-                    {p}
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="mt-0.5 shrink-0 text-brand">
+                      <path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+                    </svg>
+                    {x}
                   </li>
                 ))}
               </ul>
             </div>
-
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button href={agendaHref}>{s.labels.cta}</Button>
-              <Button href={contacto('evaluacion', lang, { area: AREA_FORMULARIO[i] })} variant="secondary">
-                {s.labels.assessment}
-              </Button>
+            <div class="mt-6 border-t border-line pt-5">
+              <h3 class={etiqueta}>{s.labels.pay}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink">{o.pay}</p>
             </div>
-          </div>
+            <div class="mt-7">
+              <Button href={enlaceOferta(o.tipo)} variant={i === 0 ? 'primary' : 'secondary'}>{o.cta}</Button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
 
-          <div class="reveal lg:pt-14" data-reveal-delay="80">
-            <h3 class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">{s.labels.services}</h3>
-            <ul class="mt-4 divide-y divide-line border-y border-line">
-              {area.services.map((x) => (
-                <li class="flex items-start gap-3 py-3.5 text-[0.9375rem] text-ink">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="mt-0.5 shrink-0 text-brand">
-                    <path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
-                  </svg>
-                  {x}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-    ))
-  }
+  <!-- ============================================================ PROYECTOS -->
+  <Section tone="ground" size="compact">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+      <div class="reveal">
+        <SectionHeader title={s.projects.title} intro={s.projects.intro} />
+        <a href={path('approach', lang)} class={`${link} mt-6`}>{s.approach} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="reveal border-b border-line" data-reveal-delay="60">
+        {
+          s.areas.map((area, i) => (
+            <Disclosure id={area.id} summary={area.name} meta={area.short} stacked>
+              <p class="max-w-[68ch] leading-relaxed text-ink">{area.description}</p>
+              <div class="mt-7 grid gap-8 sm:grid-cols-2">
+                <div>
+                  <h3 class={etiqueta}>{s.labels.problems}</h3>
+                  <ul class="mt-3 space-y-2.5">
+                    {area.problems.map((x) => (
+                      <li class="flex gap-3 text-[0.9375rem] leading-snug text-ink">
+                        <span aria-hidden="true" class="mt-2 block h-[3px] w-3 shrink-0 rounded-full bg-brand" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 class={etiqueta}>{s.labels.services}</h3>
+                  <ul class="mt-3 space-y-2 text-[0.9375rem] leading-snug text-muted">
+                    {area.services.map((x) => <li>{x}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <a href={contacto('consulta', lang, { area: AREA_FORMULARIO[i] })} class={`${link} mt-7`}>
+                {s.labels.cta}
+                <span class="sr-only">: {area.name}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </Disclosure>
+          ))
+        }
+      </div>
+    </div>
+  </Section>
 
-  <!-- ============================================================ CONEXIÓN -->
+  <!-- =========================================================== PLATAFORMA -->
   <section class="on-ink bg-ink text-on-ink">
     <div class="container-page py-16 lg:py-20">
-      <div class="reveal max-w-3xl">
-        <p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-on-ink-muted uppercase">{s.together.eyebrow}</p>
-        <h2 class="mt-4 text-[1.75rem] leading-tight font-medium tracking-[-0.01em] text-on-ink lg:text-[2.25rem]">
-          {s.together.title}
-        </h2>
-        <p class="mt-5 text-lg leading-relaxed text-on-ink-muted">{s.together.body}</p>
-        <a
-          href={path('approach', lang)}
-          class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-on-ink underline decoration-on-ink-muted/60 underline-offset-4 hover:decoration-on-ink"
-        >
-          {s.together.approach} <span aria-hidden="true">→</span>
-        </a>
+      <div class="reveal grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
+        <div class="max-w-2xl">
+          <h2 class="text-[1.75rem] leading-tight font-medium lg:text-[2.25rem]">{s.platform.title}</h2>
+          <p class="mt-4 text-lg leading-relaxed text-on-ink-muted">{s.platform.body}</p>
+        </div>
+        <Button href={path('platform', lang)} variant="onInkGhost">{s.platform.cta}</Button>
       </div>
     </div>
   </section>
+
+  <!-- ============================================================= ALIANZAS -->
+  <Section tone="ground" size="compact">
+    <div class="reveal grid gap-6 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+      <h2 class="text-2xl leading-tight font-medium text-ink lg:text-3xl">{s.partnership.title}</h2>
+      <div>
+        <p class="max-w-[68ch] leading-relaxed text-muted">{s.partnership.body}</p>
+        <a href={path('partnerships', lang)} class={`${link} mt-5`}>{s.partnership.cta} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </Section>
 
   <Cta
     title={s.closing.title}

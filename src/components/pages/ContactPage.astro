@@ -2,16 +2,14 @@
 /**
  * Contacto (`/en/contact/`, `/es/contacto/`).
  *
- * Dos caminos para agendar, y ninguno finge lo que no es:
+ * Una sola puerta para lo que ofrece Forcelis: el formulario pregunta primero
+ * qué te interesa (plataforma, servicio o proyecto) y a un lado está la agenda
+ * de Google Calendar para quien prefiere platicarlo. La agenda se abre en otra
+ * pestaña en lugar de incrustarse, para no cargar nada de un tercero sin que la
+ * persona lo pida.
  *
- *  1. La agenda de Google Calendar (`negocio.url_agenda`): ahí la persona ve
- *     los horarios realmente disponibles, elige fecha y hora, deja su nombre y
- *     correo y confirma; Google envía la confirmación. Se abre en otra pestaña
- *     en lugar de incrustarse, para no cargar nada de un tercero en el sitio
- *     sin que la persona lo pida.
- *  2. Una solicitud de reunión por formulario, que dice con todas sus letras
- *     que la cita queda sujeta a confirmación. Nunca un calendario falso ni una
- *     confirmación que no existe.
+ * El ancla `#solicitud` está en el formulario: los botones del sitio que ya
+ * saben lo que la persona quiere aterrizan ahí, con la opción marcada.
  *
  * El correo de contacto solo se muestra si existe `PUBLIC_CONTACT_EMAIL`.
  */
@@ -32,45 +30,17 @@ const { lang } = Astro.props;
 const k = t(lang, 'contact');
 const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL ?? '';
 const hayAgenda = Boolean(negocio.url_agenda);
-const eyebrow = 'text-[0.6875rem] font-semibold tracking-[0.16em] text-brand-text uppercase';
 ---
 
 <Base lang={lang} pageKey="contact" title={k.meta.title} description={k.meta.description}>
   <PageHero eyebrow={k.hero.eyebrow} title={k.hero.title} intro={k.hero.subtitle} />
 
-  {
-    hayAgenda && (
-      <Section tone="panel" size="compact" id="agenda">
-        <div class="reveal grid gap-8 rounded-card border-2 border-brand bg-panel p-7 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:p-10">
-          <div>
-            <p class={eyebrow}>{k.booking.eyebrow}</p>
-            <h2 class="mt-3 text-2xl font-medium tracking-[-0.01em] text-ink lg:text-3xl">{k.booking.title}</h2>
-            <p class="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{k.booking.body}</p>
-            <ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {k.booking.steps.map((paso, i) => (
-                <li class="flex items-start gap-3 rounded-control bg-panel-alt px-4 py-3 text-sm font-medium text-ink">
-                  <span class="tnum text-brand-text">{i + 1}</span>
-                  {paso}
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div class="flex flex-col gap-2 lg:items-end">
-            <Button href={negocio.url_agenda} size="lg">{k.booking.cta}</Button>
-            <p class="text-xs text-muted">{k.booking.note}</p>
-          </div>
-        </div>
-      </Section>
-    )
-  }
-
-  <Section tone="ground" id="solicitud">
+  <Section tone="ground" size="compact">
     <div class="grid gap-14 lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-20">
-      <div class="reveal">
-        {hayAgenda && <p class={eyebrow}>{k.request.eyebrow}</p>}
-        <h2 class="mt-3 text-2xl font-medium tracking-[-0.01em] text-ink lg:text-3xl">{k.request.title}</h2>
-        <p class="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">{k.request.body}</p>
-        <div class="mt-10">
+      <div id="solicitud" class="reveal scroll-mt-[6.5rem]">
+        <h2 class="text-2xl font-medium tracking-[-0.01em] text-ink lg:text-3xl">{k.request.title}</h2>
+        <p class="mt-3 max-w-2xl leading-relaxed text-muted">{k.request.body}</p>
+        <div class="mt-8">
           <ContactForm lang={lang} />
         </div>
       </div>
@@ -78,6 +48,17 @@ const eyebrow = 'text-[0.6875rem] font-semibold tracking-[0.16em] text-brand-tex
       <!-- `section` y no `aside`: un `aside` dentro de `main` es una región
            complementaria anidada (axe `landmark-complementary-is-top-level`). -->
       <section class="reveal space-y-12" data-reveal-delay="100" aria-label={k.next.title}>
+        {
+          hayAgenda && (
+            <div class="rounded-card border-2 border-brand bg-panel p-6">
+              <h2 class="text-xl font-medium text-ink">{k.booking.title}</h2>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{k.booking.body}</p>
+              <Button href={negocio.url_agenda} variant="secondary" class="mt-5">{k.booking.cta}</Button>
+              <p class="mt-3 text-xs text-muted">{k.booking.note}</p>
+            </div>
+          )
+        }
+
         <div>
           <h2 class="text-[0.6875rem] font-semibold tracking-[0.16em] text-muted uppercase">{k.next.title}</h2>
           <ol class="mt-6 divide-y divide-line border-t border-b border-line">

@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "Precios — Planes de la plataforma Forcelis para asesores",
-    "description": "Planes mensuales en pesos, más IVA, de 1 a 100 empresas, y Enterprise a la medida. Oferta de lanzamiento: {months} meses gratis del plan {plan} para los primeros {n} asesores."
+    "title": "Precios — Planes de la plataforma y cómo se cobran los servicios | Forcelis",
+    "description": "Planes mensuales en pesos, más IVA, de 1 a 100 empresas, y Enterprise a la medida. {months} meses gratis del plan {plan} para los primeros {n} asesores. Los servicios se cotizan por alcance."
   },
   "hero": {
-    "eyebrow": "Plataforma · Planes y precios",
-    "title": "Planes claros, desde una sola empresa.",
-    "subtitle": "Precios mensuales en pesos mexicanos, más IVA. Pagas por las empresas que analizas, no por usuario."
+    "eyebrow": "Precios",
+    "title": "Pagas por las empresas que analizas.",
+    "subtitle": "Planes mensuales en pesos mexicanos, más IVA. Sin cobro por usuario. Los servicios se cotizan aparte, por alcance."
   },
   "offer": {
     "eyebrow": "Oferta de lanzamiento",
     "title": "{months} meses gratis del plan {plan}.",
-    "body": "Para los primeros {n} asesores. Prueba Forcelis con tus clientes reales, sin costo. Si quieres, te acompañamos en una llamada de arranque.",
+    "body": "Para los primeros {n} contadores, despachos y consultores. Úsalo con tus clientes reales, sin costo. Si quieres, te acompañamos en una llamada de arranque.",
     "exchangeTitle": "A cambio",
     "exchange": [
       "Retroalimentación mensual sobre cómo te funciona",
@@ -35,40 +35,29 @@
   "plans": {
     "individual": {
       "name": "Individual",
-      "for": "Dueño de su propia empresa",
-      "summary": "Ve tu propia empresa cada mes con los CFDI que ya emites y recibes."
+      "for": "Para el dueño de una empresa",
+      "summary": "Tu empresa, cada mes, con los CFDI que ya tienes."
     },
     "profesional": {
       "name": "Profesional",
-      "for": "Contador o consultor independiente",
-      "summary": "Hasta 10 empresas, con reportes y tableros para cada una."
+      "for": "Para contadores y consultores independientes",
+      "summary": "Reportes y tableros para cada uno de tus clientes."
     },
     "despacho": {
       "name": "Despacho",
-      "for": "Despacho contable",
-      "summary": "Hasta 40 empresas para la cartera de un despacho."
+      "for": "Para despachos contables",
+      "summary": "La cartera de un despacho en una sola cuenta."
     },
     "firma": {
       "name": "Firma",
-      "for": "Despacho grande o consultora",
-      "summary": "Hasta 100 empresas para despachos grandes y consultoras."
+      "for": "Para despachos grandes y consultoras",
+      "summary": "Carteras amplias, de más de 40 empresas."
     },
     "enterprise": {
       "name": "Enterprise",
       "for": "Más de 100 empresas",
       "summary": "Para carteras o volúmenes de CFDI que superan los planes publicados. Se cotiza a la medida."
     }
-  },
-  "advisors": {
-    "eyebrow": "Para asesores",
-    "title": "Elige según cuántas empresas atiendes.",
-    "intro": "Lo que cambia entre los tres planes es cuántas empresas entran en la mensualidad.",
-    "calculator": "Calcula tu margen con tu cartera"
-  },
-  "others": {
-    "title": "Para tu propia empresa, o para más de 100",
-    "individualCta": "Solicitar el plan Individual",
-    "enterpriseCta": "Solicitar cotización"
   },
   "compare": {
     "eyebrow": "Comparación",
@@ -97,7 +86,7 @@
     "perMonth": "al mes",
     "tax": "Más IVA",
     "ownBrand": "Entregables con tu marca",
-    "noBrand": "Para tu propia empresa, sin marca de asesor",
+    "noBrand": "Para tu propia empresa",
     "extra": "Empresas adicionales: {price} al mes cada una",
     "extraNoPrice": "Admite empresas adicionales",
     "noExtra": "No admite empresas adicionales",
@@ -105,11 +94,12 @@
     "customTerms": "Capacidad y condiciones a convenir",
     "recommended": "Recomendado",
     "offerBadge": "{months} meses gratis",
-    "request": "Solicitar este plan"
+    "request": "Solicitar plan",
+    "offerCta": "Empezar gratis"
   },
   "services": {
-    "title": "¿Buscas los servicios de consultoría?",
-    "body": "Diagnósticos, estudios de expansión y acompañamiento los presta Forcelis directamente y no forman parte de ningún plan.",
+    "title": "Cómo se cobran los servicios",
+    "body": "No forman parte de ningún plan. El alcance y los honorarios se confirman por escrito antes de empezar.",
     "cta": "Ver los servicios"
   },
   "faq": {
@@ -143,8 +133,23 @@
   },
   "closing": {
     "title": "¿No sabes cuál es el tuyo?",
-    "body": "Cuéntanos cuántas empresas atiendes y qué quieres responder. Te decimos cuál encaja, o si ninguno encaja.",
-    "primary": "Agenda una llamada",
-    "secondary": "Ver la plataforma"
+    "body": "Cuéntanos cuántas empresas llevas y qué quieres resolver. Te decimos qué plan o servicio encaja, o si ninguno.",
+    "primary": "Solicita acceso",
+    "secondary": "Agenda una consulta"
+  },
+  "plansSection": {
+    "title": "Planes de la plataforma",
+    "intro": "Todos incluyen los mismos análisis. Cambia cuántas empresas entran y si los reportes llevan tu marca.",
+    "calculator": "¿Eres asesor? Calcula tu margen con tu cartera",
+    "enterprise": "¿Más de 100 empresas?",
+    "enterpriseBody": "Enterprise se cotiza según el número de empresas, el volumen de CFDI y el soporte que necesites.",
+    "enterpriseCta": "Solicitar cotización",
+    "allTitle": "En todos los planes",
+    "all": [
+      "Rentabilidad, cobranza, clientes, costos y conciliación",
+      "Reportes en Word, Excel y tablero interactivo",
+      "Usuarios sin costo adicional",
+      "Segundo factor de autenticación"
+    ]
   }
 }

@@ -5,15 +5,23 @@ dato cuando lo tengas. Ninguno está marcado como «TODO» en lo publicado: el
 sitio funciona sin ellos. Cuando agregues un dato al repositorio, cualquier
 sesión nueva puede integrarlo con estas instrucciones.
 
-## Decisiones publicadas el 2026-12-13 (reversibles)
-
-La transformación empresarial se publicó con tu autorización, con estas decisiones. Si quieres cambiar alguna, dímelo:
+## Decisiones de esta versión (reversibles)
 
 | Decisión | Cómo quedó |
 |---|---|
-| **Plataforma para contadores** | **Resuelto el 2026-12-13:** en el menú en español («Para contadores»), con su oferta de 3 meses gratis; en inglés no existe |
-| **Ofertas anteriores** (paquetes con precio para pequeños negocios y entrada a México en dólares) | Retiradas; sus URL redirigen a Servicios |
-| **«Fundada en Estonia en 2024»** | Publicada en Nosotros, como pedía el encargo. Confirma que el año es correcto |
+| **Posicionamiento** | «Plataforma y servicios de control financiero», en lugar de «Socios en Transformación Empresarial» |
+| **La plataforma en inglés** | Tiene su página (`/en/platform/`), que avisa que el producto está en español. Precios y contadores siguen solo en español |
+| **Alianzas estratégicas y Cómo trabajamos** | Fuera del menú en español; enlazadas desde Servicios y el pie. Las páginas y sus URL no cambian |
+| **Precios de los servicios** | No se publican: se cotizan por alcance |
+| **«Fundada en Estonia en 2024»** | Sigue en Nosotros. Confirma que el año es correcto |
+
+## Para que la marca diga lo mismo fuera del sitio
+
+| Pendiente | Archivo o texto |
+|---|---|
+| **Portada de la página de empresa en LinkedIn** | `brand/linkedin/cover-3024x512.png` |
+| **Eslogan de la página en LinkedIn** | «Plataforma y servicios de control financiero» |
+| **Vista previa de enlaces** | Después de publicar, pasa `https://forcelis-group.com/es/` por el Post Inspector de LinkedIn para que olvide la imagen anterior, que salía cortada |
 
 ## Datos para el sitio
 
@@ -30,7 +38,7 @@ La transformación empresarial se publicó con tu autorización, con estas decis
 
 | Pendiente | Por qué |
 |---|---|
-| **Un envío real de cada formulario** | Verifiqué que los formularios arman el envío con los campos, el `tipo` y el área correctos (y la campaña UTM), pero interceptándolo en el navegador: **no mandé ningún mensaje real**. Después de publicar, llena una vez `/es/contacto/?tipo=alianza` y otra `/en/contact/`, y revisa que los correos lleguen con todos los campos |
+| **Un envío real de cada formulario** | Verifiqué que los formularios arman el envío con los campos, el `tipo` y el área correctos (y la campaña UTM), pero interceptándolo en el navegador: **no mandé ningún mensaje real**. Después de publicar, llena una vez `/es/contacto/?tipo=acceso` y otra `/en/contact/`, y revisa que los correos lleguen con todos los campos |
 | **La cuenta de Web3Forms** | Que el correo de destino configurado ahí sea el que quieres para las solicitudes |
 
 ## Seguridad y cuentas

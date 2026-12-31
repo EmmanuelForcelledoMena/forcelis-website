@@ -1,12 +1,12 @@
 ---
 /**
- * Cabecera de página. Dos estilos, uno por audiencia, como pide la marca:
+ * Cabecera de página. Dos estilos, como pide la marca:
  *
- *   `light` (dueños de negocio en México): fondo blanco cálido, texto negro,
+ *   `light` (servicios, empresa y contacto): fondo blanco cálido, texto negro,
  *           el remate del titular en rojo —texto grande, permitido— y la
  *           franja del patrón como borde inferior. Cercano, no corporativo.
  *
- *   `dark`  (asesores y la línea internacional): negro con el símbolo en rojo
+ *   `dark`  (portada y plataforma): negro con el símbolo en rojo
  *           a la derecha, a escala grande y recortado. El remate del titular
  *           va en ARENA, nunca en rojo: rojo sobre negro da 2.5:1.
  *
@@ -28,6 +28,8 @@ interface Props {
   titleAccent?: string;
   intro?: string;
   cta?: { href: string; label: string };
+  /** Línea pequeña bajo los botones: para quién es o cómo se entra. */
+  note?: string;
   /** Alto de la banda. `tall` para las portadas. */
   size?: 'default' | 'tall';
 }
@@ -40,6 +42,7 @@ const {
   titleAccent,
   intro,
   cta,
+  note,
   size = 'default',
 } = Astro.props;
 
@@ -167,6 +170,16 @@ const padding = size === 'tall' ? 'py-12 sm:py-20 lg:py-24' : 'py-10 sm:py-16 lg
                 </Button>
               )}
             </div>
+          )
+        }
+        {
+          note && (
+            <p
+              class:list={['reveal mt-6 max-w-xl text-sm leading-relaxed', dark ? 'text-on-ink-muted' : 'text-muted']}
+              data-reveal-delay="220"
+            >
+              {note}
+            </p>
           )
         }
       </div>
