@@ -22,7 +22,7 @@ import { path, type Lang } from '../i18n/routes';
  *   alianza     explorar una alianza estratégica
  *   acceso      pedir acceso a la plataforma (la acción principal del sitio)
  *   asesor      pedir un plan de la plataforma para un despacho (solo ES)
- *   prueba      los meses gratis de la plataforma para asesores
+ *   prueba      los meses de prueba de la plataforma para asesores
  */
 export const TIPOS = ['consulta', 'evaluacion', 'mensual', 'alianza', 'acceso', 'asesor', 'prueba'] as const;
 export type Tipo = (typeof TIPOS)[number];
@@ -82,7 +82,7 @@ export function solicitarPlan(plan: Plan['id'], lang: Lang): string {
   return contacto(plan === 'individual' ? 'acceso' : 'asesor', lang, { plan });
 }
 
-/** «Quiero mis 3 meses gratis». */
+/** «Quiero mis 3 meses de prueba». */
 export function pedirPrueba(lang: Lang = 'es'): string {
   return contacto('prueba', lang);
 }

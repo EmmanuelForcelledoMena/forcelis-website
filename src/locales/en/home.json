@@ -178,9 +178,9 @@
     "companies": "companies",
     "perMonth": "MXN per month, plus VAT",
     "cta": "Compare the plans (in Spanish)",
-    "offerTitle": "{months} months free for advisors",
-    "offerBody": "The first {n} accountants, firms and consultants in Mexico use the {plan} plan at no cost for {months} months.",
-    "offerCta": "Get my {months} free months"
+    "offerTitle": "{months}-month free trial for advisors",
+    "offerBody": "The first {n} accountants, firms and consultants in Mexico try the {plan} plan for {months} months at no cost.",
+    "offerCta": "Start my {months}-month trial"
   },
   "faq": {
     "title": "Frequently asked questions",

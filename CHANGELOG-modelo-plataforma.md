@@ -19,6 +19,13 @@ financiero**. Los colores, la tipografía, el logotipo y el patrón no cambian.
 | **Menú** | De siete entradas a seis; visible desde 1024 px |
 | **Legales** | La plataforma ya no se describe como «para contadores» solamente |
 
+## Decisiones del dueño (2026-12-31)
+
+- **La oferta de lanzamiento es una prueba de 3 meses** del plan Profesional, sin
+  costo. Mismo cupo y mismas condiciones; cambia cómo se nombra en todo el sitio.
+- **El diagnóstico se cotiza.** Ninguna página publica una cantidad, y
+  `npm run check:precios` falla si alguien escribe una.
+
 ## Defectos corregidos
 
 - **La imagen para redes salía cortada**: decía «force» en lugar del dominio. La

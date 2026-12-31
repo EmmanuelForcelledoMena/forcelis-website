@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Precios — Planes de la plataforma y cómo se cobran los servicios | Forcelis",
-    "description": "Planes mensuales en pesos, más IVA, de 1 a 100 empresas, y Enterprise a la medida. {months} meses gratis del plan {plan} para los primeros {n} asesores. Los servicios se cotizan por alcance."
+    "description": "Planes mensuales en pesos, más IVA, de 1 a 100 empresas, y Enterprise a la medida. {months} meses de prueba gratis del plan {plan} para los primeros {n} asesores. Los servicios se cotizan por alcance."
   },
   "hero": {
     "eyebrow": "Precios",
@@ -10,7 +10,7 @@
   },
   "offer": {
     "eyebrow": "Oferta de lanzamiento",
-    "title": "{months} meses gratis del plan {plan}.",
+    "title": "{months} meses de prueba gratis del plan {plan}.",
     "body": "Para los primeros {n} contadores, despachos y consultores. Úsalo con tus clientes reales, sin costo. Si quieres, te acompañamos en una llamada de arranque.",
     "exchangeTitle": "A cambio",
     "exchange": [
@@ -20,7 +20,7 @@
     ],
     "afterTitle": "Al terminar",
     "after": "Precio regular del plan, o {discount} de descuento durante {discountMonths} meses más si nos das tu testimonio.",
-    "cta": "Quiero mis {months} meses gratis"
+    "cta": "Quiero mis {months} meses de prueba"
   },
   "labels": {
     "plan": "Plan",
@@ -93,9 +93,9 @@
     "fairUse": "Hasta {n} CFDI por empresa al mes",
     "customTerms": "Capacidad y condiciones a convenir",
     "recommended": "Recomendado",
-    "offerBadge": "{months} meses gratis",
+    "offerBadge": "Prueba {months} meses",
     "request": "Solicitar plan",
-    "offerCta": "Empezar gratis"
+    "offerCta": "Empezar mi prueba"
   },
   "services": {
     "title": "Cómo se cobran los servicios",
@@ -128,6 +128,10 @@
       {
         "q": "¿Cómo se cotiza Enterprise?",
         "a": "Con el número de empresas, el volumen de comprobantes al mes, las necesidades de soporte y el alcance que requieras. No tiene un precio mínimo publicado."
+      },
+      {
+        "q": "¿Cuánto cuesta un diagnóstico empresarial?",
+        "a": "Se cotiza según el tamaño de la empresa y la información que haya que revisar. Recibes el precio y el alcance por escrito antes de decidir."
       }
     ]
   },

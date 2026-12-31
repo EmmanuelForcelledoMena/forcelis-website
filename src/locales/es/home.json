@@ -178,9 +178,9 @@
     "companies": "empresas",
     "perMonth": "al mes, más IVA",
     "cta": "Comparar los planes",
-    "offerTitle": "{months} meses gratis para asesores",
-    "offerBody": "Los primeros {n} contadores, despachos y consultores usan el plan {plan} sin costo durante {months} meses.",
-    "offerCta": "Quiero mis {months} meses gratis"
+    "offerTitle": "{months} meses de prueba gratis para asesores",
+    "offerBody": "Los primeros {n} contadores, despachos y consultores prueban el plan {plan} durante {months} meses, sin costo.",
+    "offerCta": "Quiero mis {months} meses de prueba"
   },
   "faq": {
     "title": "Preguntas frecuentes",

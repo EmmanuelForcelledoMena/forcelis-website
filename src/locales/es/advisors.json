@@ -1,18 +1,18 @@
 {
   "meta": {
     "title": "Para contadores — Reportes gerenciales para cada cliente, con tu marca | Forcelis",
-    "description": "Convierte los CFDI que ya descargas en reportes gerenciales y tableros para cada cliente. {months} meses gratis del plan {plan} para los primeros {n} asesores."
+    "description": "Convierte los CFDI que ya descargas en reportes gerenciales y tableros para cada cliente. {months} meses de prueba gratis del plan {plan} para los primeros {n} asesores."
   },
   "hero": {
     "eyebrow": "Para contadores, despachos y consultores",
     "title": "Entrega a cada cliente un reporte, no solo su declaración.",
     "subtitle": "Convierte los CFDI que ya descargas en reportes gerenciales y tableros con tu marca, y cobra por asesorar, no solo por cumplir.",
-    "primary": "Quiero mis {months} meses gratis",
+    "primary": "Quiero mis {months} meses de prueba",
     "secondary": "Ver planes y precios"
   },
   "offer": {
     "eyebrow": "Oferta de lanzamiento",
-    "title": "{months} meses gratis del plan {plan}.",
+    "title": "{months} meses de prueba gratis del plan {plan}.",
     "body": "Para los primeros {n} asesores. Prueba Forcelis con tus clientes reales, sin costo.",
     "more": "Condiciones de la oferta"
   },
@@ -97,8 +97,8 @@
       "revenue": "Tu ingreso al mes",
       "margin": "Tu margen al mes",
       "volume": "Con más de 100 empresas, pide una cotización Enterprise.",
-      "tax": "Todas las cifras, más IVA. El margen de los meses gratis no descuenta tus propios costos.",
-      "trial": "Durante los {months} meses gratis del plan {plan}, tu margen es {margin} al mes.",
+      "tax": "Todas las cifras, más IVA. El margen de los meses de prueba no descuenta tus propios costos.",
+      "trial": "Durante los {months} meses de prueba del plan {plan}, tu margen es {margin} al mes.",
       "trialOver": "La oferta cubre el plan {plan}, hasta {n} empresas. Con más empresas aplica el plan de arriba."
     },
     "errors": {
@@ -110,7 +110,7 @@
   "plans": {
     "eyebrow": "Planes",
     "title": "Elige según cuántas empresas atiendes.",
-    "intro": "Los tres planes incluyen lo mismo; cambia cuántas empresas entran. Al terminar los meses gratis, eliges el que te toca.",
+    "intro": "Los tres planes incluyen lo mismo; cambia cuántas empresas entran. Al terminar la prueba, eliges el que te toca.",
     "compare": "Comparar todos los planes",
     "volume": "¿Más de 100 empresas? Enterprise se cotiza a la medida.",
     "volumeCta": "Solicitar cotización"
@@ -142,14 +142,14 @@
       },
       {
         "q": "¿Puedo empezar con pocos clientes?",
-        "a": "Sí. El plan Profesional cubre hasta 10 empresas, y es el que viene con los {months} meses gratis."
+        "a": "Sí. El plan Profesional cubre hasta 10 empresas, y es el que viene con los {months} meses de prueba."
       }
     ]
   },
   "closing": {
     "title": "Pruébalo con tus propios clientes.",
     "body": "{months} meses del plan {plan}, sin costo. Si quieres, te acompañamos en una llamada de arranque.",
-    "primary": "Quiero mis {months} meses gratis",
+    "primary": "Quiero mis {months} meses de prueba",
     "secondary": "Ver la plataforma"
   }
 }
