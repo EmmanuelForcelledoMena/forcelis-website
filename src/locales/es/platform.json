@@ -52,25 +52,33 @@
         "body": "Borradores para que el contador los revise.",
         "points": ["IVA del mes", "ISR RESICO de personas físicas", "Archivo de la DIOT"]
       }
-    ]
+    ],
+    "ledger": {
+      "title": "Libro contable",
+      "tag": "Opcional",
+      "body": "Forcelis propone las pólizas a partir de los CFDI. Tu contador las revisa, las aprueba y responde por ellas: nada se aplica solo.",
+      "points": ["Pólizas en borrador desde los CFDI", "Diario, mayor y balanza de comprobación", "Catálogo, balanza y pólizas en el XML del SAT"]
+    }
   },
   "deliverables": {
     "title": "Lo que recibes",
     "body": "Un informe en Word, un tablero interactivo que se abre en cualquier navegador y los datos en Excel. Desde el plan Profesional salen con tu nombre, tu color y tu logotipo."
   },
   "inputs": {
-    "title": "Qué archivos lee.",
-    "intro": "Son los que ya descargas del SAT, de tu sistema contable y de tu banco.",
-    "columns": { "source": "Información", "format": "Formato" },
+    "title": "De dónde toma la información.",
+    "intro": "De los archivos que ya descargas. Si lo prefieres, también la trae del SAT o de Alegra.",
+    "columns": { "source": "Información", "format": "Cómo entra" },
     "beta": "Beta",
     "items": [
       { "source": "CFDI emitidos, recibidos y de retenciones", "format": "XML o ZIP", "beta": false },
       { "source": "Complementos de pago", "format": "XML o ZIP", "beta": false },
       { "source": "Contabilidad: catálogo, balanza y pólizas", "format": "XML del SAT, Excel o CSV", "beta": false },
       { "source": "Reporte de inventario", "format": "Excel o CSV", "beta": false },
-      { "source": "Estados de cuenta bancarios", "format": "Excel, CSV, TXT u OFX", "beta": true }
+      { "source": "Estados de cuenta bancarios", "format": "Excel, CSV, TXT u OFX", "beta": true },
+      { "source": "Descarga directa desde el SAT", "format": "Con la e.firma de la empresa, que no se guarda", "beta": true },
+      { "source": "Facturas de venta desde Alegra", "format": "Con tu clave de API, que se guarda cifrada", "beta": true }
     ],
-    "note": "La nómina no se carga, por privacidad."
+    "note": "Beta: es una función nueva. Compara lo que llega con su fuente antes de usar las cifras. La nómina no se carga, por privacidad."
   },
   "audience": {
     "title": "Para quién es.",
@@ -104,8 +112,8 @@
       },
       {
         "label": "Segura",
-        "title": "No se piden tu e.firma ni tus claves del banco.",
-        "body": "Hoy la información entra con los archivos que el propio cliente descarga de sus sistemas. La descarga directa desde el SAT está en preparación: todavía no está disponible. Cuando lo esté será opcional: la e.firma se pedirá en la misma operación, se usará solo para esa descarga y no se guardará, ni en la base de datos, ni en archivos, ni en la bitácora. La contraseña del portal del SAT (CIEC) y las claves del banco nunca se piden."
+        "title": "Tu e.firma no se guarda. Tu contraseña del SAT no se pide.",
+        "body": "Puedes trabajar solo con los archivos que descargas de tus sistemas. Si eliges la descarga directa desde el SAT, la e.firma se pide en esa misma operación, se usa solo para comunicarse con el SAT y no se guarda, ni en la base de datos, ni en archivos, ni en la bitácora. Si conectas Alegra, tu clave de API se guarda cifrada, solo para leer tus facturas de venta y tu catálogo de cuentas, y se borra al desconectarla. La contraseña del portal del SAT (CIEC) y las claves del banco nunca se piden."
       },
       {
         "label": "Honesta",
@@ -118,27 +126,12 @@
   },
   "roadmap": {
     "title": "Lo que viene",
-    "intro": "Ya está construido, pero todavía no se ofrece: cada función se abre cuando pasa la comprobación que le falta.",
+    "intro": "Ya está construido, pero todavía no se ofrece: se activa cuando haya con quién comparar.",
     "items": [
-      {
-        "title": "Descarga directa desde el SAT",
-        "status": "En pruebas",
-        "body": "Traer los CFDI sin bajarlos uno por uno del portal. Se abrirá cuando la hayamos comprobado con descargas reales. Será opcional."
-      },
-      {
-        "title": "Conexión con sistemas contables en línea",
-        "status": "En pruebas",
-        "body": "Traer las facturas de venta desde el sistema que ya usas, sin exportar archivos. Se abrirá, sistema por sistema, cuando la hayamos comprobado con cuentas reales."
-      },
-      {
-        "title": "Libro contable con pólizas propuestas",
-        "status": "En revisión",
-        "body": "Pólizas en borrador a partir de los CFDI, para que el contador las revise y apruebe. Se ofrecerá cuando lo haya revisado un contador público."
-      },
       {
         "title": "Comparación contra tu sector",
         "status": "Reuniendo empresas",
-        "body": "Tus indicadores contra un benchmark anónimo, en grupos de al menos 3 empresas y con la autorización firmada de cada una. Se activará cuando haya suficientes empresas parecidas a la tuya."
+        "body": "Tus indicadores contra un benchmark anónimo, en grupos de al menos 3 empresas parecidas y con la autorización firmada de cada una."
       }
     ]
   },
@@ -172,7 +165,11 @@
     "items": [
       {
         "q": "¿Funciona con mi sistema contable?",
-        "a": "Sí, si exporta la contabilidad electrónica del SAT (catálogo, balanza y pólizas) en XML, Excel o CSV. Forcelis lee esos archivos: no se conecta a tu sistema ni lo modifica."
+        "a": "Sí, si exporta la contabilidad electrónica del SAT (catálogo, balanza y pólizas) en XML, Excel o CSV. Con Alegra, además, puede traer solas tus facturas de venta (beta). Forcelis solo lee: nunca modifica tu sistema."
+      },
+      {
+        "q": "¿Quién responde por las pólizas del libro contable?",
+        "a": "El contador de la empresa. Forcelis propone los borradores a partir de los CFDI; ninguna póliza se aplica hasta que una persona autorizada la aprueba, y queda registrado quién y cuándo. El libro es opcional: puedes seguir llevando la contabilidad en tu sistema."
       },
       {
         "q": "¿Puedo empezar solo con mis CFDI?",

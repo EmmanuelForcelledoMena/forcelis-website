@@ -158,7 +158,7 @@
       },
       {
         "title": "No tax or bank passwords",
-        "body": "We work with files you download and upload yourself."
+        "body": "The files you upload are enough. Direct download from the SAT is optional and doesn't store your e.firma."
       },
       {
         "title": "Each company, kept apart",
@@ -187,7 +187,7 @@
     "items": [
       {
         "q": "Does Forcelis do bookkeeping or file tax returns?",
-        "a": "No. Your accountant stays in charge of the books and taxes. Forcelis works with the information that already exists to explain how the business is doing and what doesn't match."
+        "a": "No. Your accountant stays in charge of the books and taxes. If they want, they can use the platform's ledger: Forcelis proposes the entries, and they review and approve them."
       },
       {
         "q": "I'm not based in Mexico. Can you help?",
@@ -195,7 +195,7 @@
       },
       {
         "q": "Do you need my tax or bank credentials?",
-        "a": "No. You upload the files you download from the tax portal, your accounting system and your bank."
+        "a": "No. You upload the files you download from the tax portal, your accounting system and your bank. If you prefer direct download from the SAT (beta), your e.firma is used at that moment and not stored. The SAT password is never requested."
       },
       {
         "q": "What's the difference between the platform and the services?",

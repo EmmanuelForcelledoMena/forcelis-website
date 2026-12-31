@@ -21,6 +21,12 @@ financiero**. Los colores, la tipografía, el logotipo y el patrón no cambian.
 
 ## Decisiones del dueño (2026-12-31)
 
+- **Se ofrecen el libro contable, la descarga desde el SAT y Alegra.** El libro es
+  opcional: Forcelis propone las pólizas y el contador de la empresa las revisa, las
+  aprueba y responde por ellas. El sitio no dice que un contador haya validado la
+  herramienta. El SAT y Alegra van como **beta**. En «Lo que viene» queda solo la
+  comparación por sector, sin mencionar al INEGI: esa comparación no existe.
+
 - **«Para contadores» pasa a «Para profesionistas»**, y su contenido con ella:
   contadores y despachos, consultores, finanzas y FP&A, y ventas. La oferta de
   lanzamiento es para los primeros 50 profesionistas.

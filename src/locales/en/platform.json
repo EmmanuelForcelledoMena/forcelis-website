@@ -52,25 +52,33 @@
         "body": "Drafts for the accountant to review.",
         "points": ["Monthly VAT (IVA)", "RESICO income tax for individuals", "DIOT supplier file"]
       }
-    ]
+    ],
+    "ledger": {
+      "title": "Ledger",
+      "tag": "Optional",
+      "body": "Forcelis proposes journal entries from the e-invoices. Your accountant reviews them, approves them and answers for them: nothing posts on its own.",
+      "points": ["Draft entries from the e-invoices", "Journal, general ledger and trial balance", "Chart of accounts, trial balance and entries in SAT XML"]
+    }
   },
   "deliverables": {
     "title": "What you get",
     "body": "A Word report, an interactive dashboard that opens in any browser, and the data in Excel. From the Profesional plan up, they carry your name, color and logo."
   },
   "inputs": {
-    "title": "Which files it reads.",
-    "intro": "They are the ones you already download from the tax portal, your accounting system and your bank.",
-    "columns": { "source": "Information", "format": "Format" },
+    "title": "Where the information comes from.",
+    "intro": "From the files you already download. If you prefer, it can also bring them in from the SAT or from Alegra.",
+    "columns": { "source": "Information", "format": "How it comes in" },
     "beta": "Beta",
     "items": [
       { "source": "E-invoices issued, received and withholdings", "format": "XML or ZIP", "beta": false },
       { "source": "Payment receipts (complemento de pago)", "format": "XML or ZIP", "beta": false },
       { "source": "Accounting: chart of accounts, trial balance and entries", "format": "SAT XML, Excel or CSV", "beta": false },
       { "source": "Inventory report", "format": "Excel or CSV", "beta": false },
-      { "source": "Bank statements", "format": "Excel, CSV, TXT or OFX", "beta": true }
+      { "source": "Bank statements", "format": "Excel, CSV, TXT or OFX", "beta": true },
+      { "source": "Direct download from the SAT, Mexico's tax authority", "format": "With the company's e.firma, which is not stored", "beta": true },
+      { "source": "Sales invoices from Alegra", "format": "With your API key, stored encrypted", "beta": true }
     ],
-    "note": "Payroll is not loaded, for privacy."
+    "note": "Beta: a new feature. Compare what comes in with its source before using the figures. Payroll is not loaded, for privacy."
   },
   "audience": {
     "title": "Who it's for.",
@@ -104,8 +112,8 @@
       },
       {
         "label": "Secure",
-        "title": "We don't ask for your e.firma or your bank passwords.",
-        "body": "Today, information comes in through files the client downloads from their own systems. Direct download from Mexico's tax authority (SAT) is in preparation and not available yet. When it is, it will be optional: the e.firma will be requested in the same operation, used only for that download and never stored in the database, in files or in the log. The SAT portal password (CIEC) and bank passwords are never requested."
+        "title": "Your e.firma is not stored. Your SAT password is never requested.",
+        "body": "You can work only with the files you download from your own systems. If you choose direct download from Mexico's tax authority (SAT), the e.firma is requested in that same operation, used only to communicate with the SAT, and never stored in the database, in files or in the log. If you connect Alegra, your API key is stored encrypted, only to read your sales invoices and chart of accounts, and is deleted when you disconnect. The SAT portal password (CIEC) and bank passwords are never requested."
       },
       {
         "label": "Honest",
@@ -118,27 +126,12 @@
   },
   "roadmap": {
     "title": "What's next",
-    "intro": "Already built, but not offered yet: each feature opens once it passes the check it still needs.",
+    "intro": "Already built, but not offered yet: it switches on when there are companies to compare with.",
     "items": [
-      {
-        "title": "Direct download from the SAT",
-        "status": "In testing",
-        "body": "Bring in e-invoices without downloading them one by one from the portal. It will open once we have checked it with real downloads. It will be optional."
-      },
-      {
-        "title": "Connection to online accounting systems",
-        "status": "In testing",
-        "body": "Bring in sales invoices from the system you already use, without exporting files. It will open, system by system, once we have checked it with real accounts."
-      },
-      {
-        "title": "Ledger with proposed entries",
-        "status": "Under review",
-        "body": "Draft journal entries from e-invoices, for the accountant to review and approve. It will be offered once a certified public accountant has reviewed it."
-      },
       {
         "title": "Comparison with your sector",
         "status": "Gathering companies",
-        "body": "Your indicators against an anonymous benchmark, in groups of at least 3 companies and with signed authorization from each one. It will switch on when there are enough companies similar to yours."
+        "body": "Your indicators against an anonymous benchmark, in groups of at least 3 similar companies and with signed authorization from each one."
       }
     ]
   },
@@ -172,7 +165,11 @@
     "items": [
       {
         "q": "Does it work with my accounting system?",
-        "a": "Yes, if it exports SAT electronic accounting (chart of accounts, trial balance and entries) in XML, Excel or CSV. Forcelis reads those files: it doesn't connect to your system or change it."
+        "a": "Yes, if it exports SAT electronic accounting (chart of accounts, trial balance and entries) in XML, Excel or CSV. With Alegra, it can also bring in your sales invoices by itself (beta). Forcelis only reads: it never changes your system."
+      },
+      {
+        "q": "Who answers for the ledger entries?",
+        "a": "The company's accountant. Forcelis proposes drafts from the e-invoices; no entry posts until an authorized person approves it, and who did it and when is recorded. The ledger is optional: you can keep doing your books in your own system."
       },
       {
         "q": "Can I start with just my e-invoices?",

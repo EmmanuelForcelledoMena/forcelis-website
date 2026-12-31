@@ -5,12 +5,12 @@
  *   cabecera     qué hace, en dos frases, y cómo se entra
  *   módulos      qué puedes ver, agrupado por lo que alguien quiere saber
  *   entrega      el tablero y los formatos en que sale
- *   archivos     qué lee y en qué formato (lo primero que pregunta un contador)
+ *   archivos     de dónde toma la información y cómo entra
  *   para quién   despacho o empresa, cada uno con su salida
  *   principios   una frase cada uno; el detalle técnico, plegado
  *   límites      qué no es, junto a lo que viene
  *
- * REGLA: en «Qué puedes ver» y «Qué archivos lee» solo entra lo que ya existe
+ * REGLA: en «Qué puedes ver» y «De dónde toma la información» solo entra lo que ya existe
  * en el producto y se puede ofrecer; lo que todavía no, va en «Lo que viene»
  * con la comprobación que le falta (`status`). Antes de mover algo de lista,
  * compruébalo en el repositorio de la plataforma.
@@ -84,6 +84,20 @@ type Icono = 'financial' | 'managed' | 'advisory' | 'supply' | 'operational' | '
           </li>
         ))
       }
+      <!-- El libro ocupa el renglón entero: es otra cosa (se registra, no solo
+           se analiza), es opcional y necesita decir quién lo aprueba. -->
+      <li class="reveal grid gap-6 bg-panel p-7 sm:col-span-2 lg:col-span-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+        <div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h3 class="text-xl font-medium text-ink">{p.modules.ledger.title}</h3>
+            <Tag>{p.modules.ledger.tag}</Tag>
+          </div>
+          <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{p.modules.ledger.body}</p>
+        </div>
+        <ul class="space-y-1.5 border-t border-line pt-4 text-[0.9375rem] leading-snug text-muted lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+          {p.modules.ledger.points.map((x) => <li>{x}</li>)}
+        </ul>
+      </li>
     </ul>
   </Section>
 

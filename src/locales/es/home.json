@@ -157,8 +157,8 @@
         "body": "Ningún número lo genera un modelo de inteligencia artificial. Puedes rastrearlo hasta el CFDI."
       },
       {
-        "title": "Sin claves del SAT ni del banco",
-        "body": "Trabajamos con archivos que tú descargas y subes."
+        "title": "Sin contraseñas del SAT ni del banco",
+        "body": "Basta con los archivos que tú subes. La descarga directa del SAT es opcional y no guarda tu e.firma."
       },
       {
         "title": "Cada empresa, por separado",
@@ -187,7 +187,7 @@
     "items": [
       {
         "q": "¿Forcelis lleva mi contabilidad o presenta mis declaraciones?",
-        "a": "No. Tu contador sigue a cargo de la contabilidad y de lo fiscal. Forcelis trabaja con la información que ya existe para explicar cómo va la empresa y qué no cuadra."
+        "a": "No. Tu contador sigue a cargo de la contabilidad y de lo fiscal. Si quiere, puede usar el libro contable de la plataforma: Forcelis propone las pólizas y él las revisa y las aprueba."
       },
       {
         "q": "Ya tengo contador. ¿Me sirve?",
@@ -195,7 +195,7 @@
       },
       {
         "q": "¿Necesitan mi e.firma o mi contraseña del SAT?",
-        "a": "No. Subes los archivos que descargas del portal del SAT, de tu sistema contable y de tu banco."
+        "a": "No es necesario: subes los archivos que descargas del portal del SAT, de tu sistema contable y de tu banco. Si prefieres la descarga directa desde el SAT (beta), se usa tu e.firma en ese momento y no se guarda. La contraseña del SAT nunca se pide."
       },
       {
         "q": "¿Qué diferencia hay entre la plataforma y los servicios?",

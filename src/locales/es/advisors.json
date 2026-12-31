@@ -25,7 +25,7 @@
         "body": "Un reporte gerencial para cada cliente, además de su declaración.",
         "points": [
           "Todas tus empresas en una cuenta",
-          "CFDI contra la contabilidad",
+          "Pólizas en borrador desde los CFDI",
           "Borrador de IVA y DIOT"
         ]
       },
@@ -67,7 +67,7 @@
     "steps": [
       {
         "title": "Subes los archivos",
-        "body": "CFDI, complementos de pago y, si quieres, la contabilidad, de tu cliente o de la empresa donde trabajas. No se conecta nada al SAT ni a un banco."
+        "body": "CFDI, complementos de pago y, si quieres, la contabilidad, de tu cliente o de la empresa donde trabajas. Si lo prefieres, tráelos del SAT o de Alegra (beta)."
       },
       {
         "title": "Forcelis calcula",
@@ -105,6 +105,7 @@
       "Pronóstico de ventas",
       "CFDI contra la contabilidad: qué no cuadra",
       "Borrador del IVA, ISR RESICO y archivo de la DIOT",
+      "Pólizas en borrador desde los CFDI, para que el contador las revise y apruebe",
       "Resumen ejecutivo escrito por ti en cada entregable"
     ],
     "platform": "Ver todo lo que hace la plataforma"
@@ -158,7 +159,7 @@
       },
       {
         "q": "¿Necesitan mis credenciales del SAT?",
-        "a": "No. Subes los XML que ya descargas cada mes. La descarga directa desde el SAT está en preparación y todavía no se ofrece. Cuando esté disponible será opcional: pedirá la e.firma de la empresa en ese momento, la usará solo para esa descarga y no la guardará en ninguna parte. La contraseña del portal del SAT (CIEC) nunca se pide."
+        "a": "No es necesario: subes los XML que ya descargas cada mes. Si prefieres la descarga directa desde el SAT (beta), se pide la e.firma de la empresa en ese momento, se usa solo para esa descarga y no se guarda en ninguna parte. La contraseña del portal del SAT (CIEC) nunca se pide."
       },
       {
         "q": "¿Mis clientes ven la marca Forcelis?",
