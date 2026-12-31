@@ -14,15 +14,19 @@ financiero**. Los colores, la tipografía, el logotipo y el patrón no cambian.
 | **Plataforma** | Seis módulos por lo que alguien quiere saber, tabla de archivos que lee, para quién es, qué no es y lo que viene. Nueva en inglés |
 | **Servicios** | Tres servicios comparables lado a lado: para quién, qué recibes, cómo se paga. Las cuatro áreas de proyecto, plegadas; sus anclas siguen funcionando |
 | **Precios** | Los cuatro planes juntos y cómo se cobran los servicios |
-| **Para contadores** | Titular y lista de entregables nuevos |
+| **Para profesionistas** (antes, para contadores) | Reescrita por lo que hace cada quien; su URL es nueva y la anterior redirige |
 | **Contacto** | Formulario de cinco campos (los demás, opcionales y plegados), con la opción ya marcada según el botón de origen |
 | **Menú** | De siete entradas a seis; visible desde 1024 px |
 | **Legales** | La plataforma ya no se describe como «para contadores» solamente |
 
 ## Decisiones del dueño (2026-12-31)
 
+- **«Para contadores» pasa a «Para profesionistas»**, y su contenido con ella:
+  contadores y despachos, consultores, finanzas y FP&A, y ventas. La oferta de
+  lanzamiento es para los primeros 50 profesionistas.
+
 - **La oferta de lanzamiento es una prueba de 3 meses** del plan Profesional, sin
-  costo. Mismo cupo y mismas condiciones; cambia cómo se nombra en todo el sitio.
+  costo. Mismo cupo; cambia cómo se nombra en todo el sitio.
 - **El diagnóstico se cotiza.** Ninguna página publica una cantidad, y
   `npm run check:precios` falla si alguien escribe una.
 
@@ -45,6 +49,7 @@ financiero**. Los colores, la tipografía, el logotipo y el patrón no cambian.
 | `/en/business-diagnostic/` | `/en/services/#assessment` |
 | `/en/accountants-and-advisors/`, `/en/pricing/` | `/en/platform/` |
 | `/en/platform/` | Ya no redirige: es una página |
+| `/es/para-asesores/`, `/es/contadores-y-consultores/` | `/es/para-profesionistas/` |
 
 ## Verificación (sobre el build local)
 

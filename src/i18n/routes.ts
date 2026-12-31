@@ -6,7 +6,7 @@
  * menú. Las páginas principales existen en los dos idiomas y cada una es la
  * traducción de la otra: entre ellas se anuncia `hreflang`.
  *
- * Solo en español: la página para contadores (`/es/para-asesores/`) y los
+ * Solo en español: la página para profesionistas (`/es/para-profesionistas/`) y los
  * precios (`/es/precios/`), porque el producto está en español y es para
  * quien factura en México. La página de la plataforma sí existe en inglés,
  * para que quien llega por ahí entienda qué es.
@@ -55,7 +55,7 @@ export const SLUGS: Record<PageKey, Partial<Record<Lang, string>>> = {
   terms: { en: 'terms', es: 'terminos' },
   platform: { en: 'platform', es: 'plataforma' },
   // Solo en español: el producto está en español y es para México.
-  advisors: { es: 'para-asesores' },
+  advisors: { es: 'para-profesionistas' },
   pricing: { es: 'precios' },
 };
 
@@ -86,7 +86,7 @@ export function otherLangs(lang: Lang): Lang[] {
 }
 
 /**
- * Menú principal: qué es (plataforma), para quién (contadores), qué más hay
+ * Menú principal: qué es (plataforma), para quién (profesionistas), qué más hay
  * (servicios) y cuánto cuesta (precios). El inicio es el logotipo; «Cómo
  * trabajamos» y «Alianzas estratégicas» se alcanzan desde Servicios y el pie.
  * El botón de la barra lo pinta `Nav.astro`.

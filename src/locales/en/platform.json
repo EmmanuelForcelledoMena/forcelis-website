@@ -56,7 +56,7 @@
   },
   "deliverables": {
     "title": "What you get",
-    "body": "A Word report, an interactive dashboard that opens in any browser, and the data in Excel. From the Profesional plan up, they carry your firm's name, color and logo."
+    "body": "A Word report, an interactive dashboard that opens in any browser, and the data in Excel. From the Profesional plan up, they carry your name, color and logo."
   },
   "inputs": {
     "title": "Which files it reads.",
@@ -77,9 +77,9 @@
     "items": [
       {
         "id": "advisors",
-        "title": "Accountants, firms and consultants",
-        "body": "Manage several companies in one account and give each client a report under your brand.",
-        "cta": "Request access for your firm"
+        "title": "Professionals",
+        "body": "Accounting, consulting, finance, FP&A and sales. Manage one or several companies in one account and, from the Profesional plan up, present reports under your brand.",
+        "cta": "Request access"
       },
       {
         "id": "company",

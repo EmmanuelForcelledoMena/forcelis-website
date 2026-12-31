@@ -8,7 +8,8 @@ Forcelis es una **plataforma y servicios de control financiero**
 trabajar, siempre en este orden:
 
 1. **Plataforma** — «lo haces tú». Suscripción mensual por número de empresas,
-   para contadores, despachos, consultores y empresas que facturan en México.
+   para empresas que facturan en México y para profesionistas que trabajan con
+   sus números: contadores, consultores, finanzas, FP&A y ventas.
 2. **Servicios** — «lo hacemos contigo». Diagnóstico empresarial (una vez),
    servicio mensual y proyectos. Se cotizan por alcance.
 
@@ -19,7 +20,7 @@ caso selectivo: se enlazan desde Servicios y el pie, no desde el menú.
 |---|---|---|
 | Inicio | `/es/` | `/en/` |
 | Plataforma | `/es/plataforma/` | `/en/platform/` |
-| Para contadores | `/es/para-asesores/` | — |
+| Para profesionistas | `/es/para-profesionistas/` | — |
 | Servicios | `/es/servicios/` | `/en/services/` |
 | Precios | `/es/precios/` | — |
 | Nosotros | `/es/nosotros/` | `/en/about/` |
@@ -28,7 +29,7 @@ caso selectivo: se enlazan desde Servicios y el pie, no desde el menú.
 | Alianzas estratégicas | `/es/alianzas-estrategicas/` | `/en/strategic-partnerships/` |
 
 Las páginas que existen en los dos idiomas son **traducción una de otra** (con
-`hreflang`). Precios y la página para contadores están solo en español porque el
+`hreflang`). Precios y la página para profesionistas están solo en español porque el
 producto está en español; desde el inglés se enlazan avisándolo.
 
 El pie de todas las páginas aclara que Forcelis no es un fondo ni un banco de
@@ -86,10 +87,10 @@ src/
 │   └── enlaces.ts    botones de acceso, consulta, diagnóstico y alianza, con su `?tipo=`
 ├── i18n/
 │   ├── routes.ts     páginas por idioma, menú, equivalencias (hreflang)
-│   └── index.ts      diccionarios: t(lang, ns) para los paralelos, es(ns) para precios y contadores
+│   └── index.ts      diccionarios: t(lang, ns) para los paralelos, es(ns) para precios y profesionistas
 ├── locales/
 │   ├── en/           un JSON por página en inglés
-│   └── es/           las mismas claves en español, más precios y contadores (solo español)
+│   └── es/           las mismas claves en español, más precios y profesionistas (solo español)
 ├── components/
 │   ├── pages/        el cuerpo de cada página
 │   └── *.astro       barra, pie, logotipo, cabecera, tarjetas, diagramas, formulario
@@ -119,7 +120,7 @@ aprobada (que vive en el propio script: cambiar un precio es una decisión en
 dos sitios, nunca un dedazo en uno).
 
 **2. Ningún texto vive en una plantilla.** Todo el copy está en
-`src/locales/`. Las cifras de la oferta («3 meses», «50 asesores») se escriben
+`src/locales/`. Las cifras de la oferta («3 meses», «50 profesionistas») se escriben
 en el texto como `{months}` y `{n}` y las rellena la página desde `negocio.ts`.
 
 **3. Nada inventado.** Ni clientes, ni testimonios, ni cifras. Todo tablero o
@@ -345,7 +346,7 @@ Evita que otra cuenta reclame el dominio en Pages:
 
 **La plataforma va primero.** Es la acción del botón de la barra («Solicita
 acceso») y la primera entrada del menú. «Agenda una consulta» es la acción de
-las páginas de servicios. Portada, Plataforma, Para contadores, Precios y
+las páginas de servicios. Portada, Plataforma, Para profesionistas, Precios y
 Alianzas abren con cabecera negra; las demás, con cabecera clara. Lo decide la
 prop `tone` de `PageHero.astro` y `Cta.astro`.
 

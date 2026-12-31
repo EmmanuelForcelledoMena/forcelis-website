@@ -14,7 +14,8 @@ const excluidas = allPaths()
 // En GitHub Pages no hay redirecciones de servidor (ver `redirects` abajo).
 const redirects = {
   // --- Español ------------------------------------------------------------
-  '/es/contadores-y-consultores/': '/es/para-asesores/',
+  '/es/contadores-y-consultores/': '/es/para-profesionistas/',
+  '/es/para-asesores/': '/es/para-profesionistas/',
   '/es/estudio-de-expansion/': '/es/servicios/#operaciones',
   '/es/diagnostico-empresarial/': '/es/servicios/#diagnostico',
   '/es/para-empresas/': '/es/servicios/',

@@ -10,7 +10,7 @@
     "subtitle": "Forcelis reads the e-invoices (CFDI), payments and accounting files you already have, works out how the business is doing, and tells you what changed and what to do about it.",
     "primary": "Request access",
     "secondary": "See the services",
-    "note": "The platform is in Spanish, for companies and accountants that invoice in Mexico. Services are available in English."
+    "note": "The platform is in Spanish, for companies that invoice in Mexico and the people who work with their numbers. Services are available in English."
   },
   "panel": {
     "title": "Findings for the period",
@@ -41,12 +41,12 @@
     "platform": {
       "label": "Platform",
       "title": "You run it.",
-      "body": "A monthly subscription to analyze your own company or an accounting firm's full client list in Mexico.",
+      "body": "A monthly subscription to analyze your own company or all the companies you manage in Mexico.",
       "points": [
         "Upload files you already download; nothing to install",
         "Profitability, collections, customers, costs and reconciliation",
         "No extra charge per user",
-        "Reports under your firm's brand from the Profesional plan up"
+        "Reports under your own brand from the Profesional plan up"
       ],
       "price": "From {price} MXN per month, plus VAT",
       "priceHidden": "Monthly subscription based on the number of companies",
@@ -85,8 +85,8 @@
     "items": [
       {
         "to": "advisors",
-        "need": "I'm an accountant or consultant in Mexico",
-        "answer": "Platform, from the Profesional plan"
+        "need": "I work in accounting, consulting, finance or sales",
+        "answer": "Platform, for professionals"
       },
       {
         "to": "individual",
@@ -178,8 +178,8 @@
     "companies": "companies",
     "perMonth": "MXN per month, plus VAT",
     "cta": "Compare the plans (in Spanish)",
-    "offerTitle": "{months}-month free trial for advisors",
-    "offerBody": "The first {n} accountants, firms and consultants in Mexico try the {plan} plan for {months} months at no cost.",
+    "offerTitle": "{months}-month free trial",
+    "offerBody": "The first {n} professionals in Mexico try the {plan} plan for {months} months at no cost.",
     "offerCta": "Start my {months}-month trial"
   },
   "faq": {

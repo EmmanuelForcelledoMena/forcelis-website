@@ -1,35 +1,63 @@
 {
   "meta": {
-    "title": "Para contadores — Reportes gerenciales para cada cliente, con tu marca | Forcelis",
-    "description": "Convierte los CFDI que ya descargas en reportes gerenciales y tableros para cada cliente. {months} meses de prueba gratis del plan {plan} para los primeros {n} asesores."
+    "title": "Para profesionistas — Análisis para contadores, consultores, finanzas y ventas | Forcelis",
+    "description": "Convierte los CFDI de una empresa en resultados, cobranza, clientes y costos listos para presentar. {months} meses de prueba gratis del plan {plan} para los primeros {n} profesionistas."
   },
   "hero": {
-    "eyebrow": "Para contadores, despachos y consultores",
-    "title": "Entrega a cada cliente un reporte, no solo su declaración.",
-    "subtitle": "Convierte los CFDI que ya descargas en reportes gerenciales y tableros con tu marca, y cobra por asesorar, no solo por cumplir.",
+    "eyebrow": "Para profesionistas",
+    "title": "Deja de armar reportes a mano.",
+    "subtitle": "Forcelis convierte los CFDI de una empresa en resultados, cobranza, clientes y costos, listos para presentar a tu cliente, a tu dirección o a tu equipo.",
     "primary": "Quiero mis {months} meses de prueba",
     "secondary": "Ver planes y precios"
   },
   "offer": {
     "eyebrow": "Oferta de lanzamiento",
     "title": "{months} meses de prueba gratis del plan {plan}.",
-    "body": "Para los primeros {n} asesores. Prueba Forcelis con tus clientes reales, sin costo.",
+    "body": "Para los primeros {n} profesionistas. Úsalo con tus clientes o con la empresa donde trabajas, sin costo.",
     "more": "Condiciones de la oferta"
   },
   "audience": {
-    "eyebrow": "Para quién",
+    "title": "Qué te da, según lo que haces.",
     "items": [
       {
-        "title": "Contadores independientes",
-        "body": "Con 5 a 10 clientes que ya te piden algo más que la declaración."
+        "icon": "accounting",
+        "title": "Contadores y despachos",
+        "body": "Un reporte gerencial para cada cliente, además de su declaración.",
+        "points": [
+          "Todas tus empresas en una cuenta",
+          "CFDI contra la contabilidad",
+          "Borrador de IVA y DIOT"
+        ]
       },
       {
-        "title": "Despachos pequeños y medianos",
-        "body": "Que quieren ofrecer reportes gerenciales a toda su cartera sin armarlos a mano."
+        "icon": "advisory",
+        "title": "Consultores",
+        "body": "Números de la propia empresa para sustentar cada recomendación.",
+        "points": [
+          "Hallazgos con acción sugerida",
+          "Estado de resultados gerencial",
+          "Informe con tu marca"
+        ]
       },
       {
-        "title": "Consultores de negocio",
-        "body": "Que asesoran PyMEs y necesitan números confiables para cada recomendación."
+        "icon": "financial",
+        "title": "Finanzas y FP&A",
+        "body": "El seguimiento del mes sin rehacer las hojas de cálculo.",
+        "points": [
+          "Presupuesto contra lo real",
+          "Margen contra periodos anteriores",
+          "Cobranza y antigüedad de saldos"
+        ]
+      },
+      {
+        "icon": "operational",
+        "title": "Ventas y área comercial",
+        "body": "Quién compra, quién dejó de comprar y a qué precio.",
+        "points": [
+          "Clientes en fuga",
+          "Precios distintos por el mismo artículo",
+          "Pronóstico de ventas"
+        ]
       }
     ]
   },
@@ -38,51 +66,51 @@
     "title": "Tres pasos, cada mes.",
     "steps": [
       {
-        "title": "Subes los archivos de tu cliente",
-        "body": "CFDI emitidos y recibidos, complementos de pago y, si quieres, su contabilidad. No se conecta nada al SAT ni a un banco."
+        "title": "Subes los archivos",
+        "body": "CFDI, complementos de pago y, si quieres, la contabilidad, de tu cliente o de la empresa donde trabajas. No se conecta nada al SAT ni a un banco."
       },
       {
         "title": "Forcelis calcula",
         "body": "Márgenes, cobranza real, concentración de clientes, precios, inflación de insumos y lo que no cuadra."
       },
       {
-        "title": "Entregas el reporte",
-        "body": "Word, tablero interactivo y Excel, con tu nombre, tu color y tu logotipo."
+        "title": "Presentas el reporte",
+        "body": "Word, tablero interactivo y Excel. Desde el plan Profesional, con tu nombre, tu color y tu logotipo."
       }
     ],
     "flow": [
       {
-        "label": "Los archivos de tu cliente"
+        "label": "Los archivos de la empresa"
       },
       {
         "label": "Forcelis"
       },
       {
-        "label": "Tu reporte, con tu marca"
+        "label": "Tu reporte, listo"
       }
     ],
-    "flowAlt": "Los archivos de tu cliente entran a Forcelis, que produce un reporte con tu marca."
+    "flowAlt": "Los archivos de la empresa entran a Forcelis, que produce un reporte listo para presentar."
   },
   "includes": {
     "eyebrow": "Qué incluye",
-    "title": "Lo que tu despacho puede entregar cada mes.",
-    "intro": "Todo está construido y viene en tu plan.",
+    "title": "Lo que puedes entregar cada mes.",
+    "intro": "Todo está construido y viene en todos los planes.",
     "items": [
       "Estado de resultados gerencial, comparado periodo contra periodo",
+      "Presupuesto contra lo real",
       "Cobranza real, medida desde los complementos de pago",
       "Clientes en fuga y concentración de ingresos",
+      "Precios distintos por el mismo artículo",
       "Insumos que subieron más que la inflación",
+      "Pronóstico de ventas",
       "CFDI contra la contabilidad: qué no cuadra",
-      "Borrador del IVA y, en personas físicas, ISR RESICO",
-      "DIOT lista para la carga masiva del SAT",
-      "Todas tus empresas en una sola cuenta",
-      "Resumen ejecutivo escrito por ti en cada entregable",
-      "Segundo factor de autenticación"
+      "Borrador del IVA, ISR RESICO y archivo de la DIOT",
+      "Resumen ejecutivo escrito por ti en cada entregable"
     ],
     "platform": "Ver todo lo que hace la plataforma"
   },
   "calculator": {
-    "eyebrow": "Tu margen",
+    "eyebrow": "Si tienes clientes",
     "title": "Cuánto te deja al mes.",
     "intro": "Pon cuántas empresas administras y cuántas pagarían un reporte mensual. Elegimos el plan más barato que te cubre.",
     "fields": {
@@ -109,8 +137,8 @@
   },
   "plans": {
     "eyebrow": "Planes",
-    "title": "Elige según cuántas empresas atiendes.",
-    "intro": "Los tres planes incluyen lo mismo; cambia cuántas empresas entran. Al terminar la prueba, eliges el que te toca.",
+    "title": "Elige según cuántas empresas analizas.",
+    "intro": "Todos los planes incluyen lo mismo; cambia cuántas empresas entran. Al terminar la prueba, eliges el que te toca.",
     "compare": "Comparar todos los planes",
     "volume": "¿Más de 100 empresas? Enterprise se cotiza a la medida.",
     "volumeCta": "Solicitar cotización"
@@ -122,8 +150,12 @@
     "cta": "Ver los servicios"
   },
   "faq": {
-    "title": "Preguntas de contadores",
+    "title": "Preguntas frecuentes",
     "items": [
+      {
+        "q": "Trabajo en una empresa y no tengo clientes. ¿Me sirve?",
+        "a": "Sí. Subes los CFDI de la empresa donde trabajas, con su autorización, y usas los mismos análisis para finanzas, planeación o ventas. Para una sola empresa basta el plan Individual."
+      },
       {
         "q": "¿Necesitan mis credenciales del SAT?",
         "a": "No. Subes los XML que ya descargas cada mes. La descarga directa desde el SAT está en preparación y todavía no se ofrece. Cuando esté disponible será opcional: pedirá la e.firma de la empresa en ese momento, la usará solo para esa descarga y no la guardará en ninguna parte. La contraseña del portal del SAT (CIEC) nunca se pide."
@@ -147,7 +179,7 @@
     ]
   },
   "closing": {
-    "title": "Pruébalo con tus propios clientes.",
+    "title": "Pruébalo con números reales.",
     "body": "{months} meses del plan {plan}, sin costo. Si quieres, te acompañamos en una llamada de arranque.",
     "primary": "Quiero mis {months} meses de prueba",
     "secondary": "Ver la plataforma"

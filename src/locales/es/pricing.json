@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Precios — Planes de la plataforma y cómo se cobran los servicios | Forcelis",
-    "description": "Planes mensuales en pesos, más IVA, de 1 a 100 empresas, y Enterprise a la medida. {months} meses de prueba gratis del plan {plan} para los primeros {n} asesores. Los servicios se cotizan por alcance."
+    "description": "Planes mensuales en pesos, más IVA, de 1 a 100 empresas, y Enterprise a la medida. {months} meses de prueba gratis del plan {plan} para los primeros {n} profesionistas. Los servicios se cotizan por alcance."
   },
   "hero": {
     "eyebrow": "Precios",
@@ -11,12 +11,12 @@
   "offer": {
     "eyebrow": "Oferta de lanzamiento",
     "title": "{months} meses de prueba gratis del plan {plan}.",
-    "body": "Para los primeros {n} contadores, despachos y consultores. Úsalo con tus clientes reales, sin costo. Si quieres, te acompañamos en una llamada de arranque.",
+    "body": "Para los primeros {n} profesionistas. Úsalo con tus clientes o con la empresa donde trabajas, sin costo. Si quieres, te acompañamos en una llamada de arranque.",
     "exchangeTitle": "A cambio",
     "exchange": [
       "Retroalimentación mensual sobre cómo te funciona",
       "Un testimonio",
-      "La autorización de tus clientes para el benchmark anónimo: ningún dato entra sin autorización firmada del cliente"
+      "La autorización de las empresas que analizas para el benchmark anónimo: ningún dato entra sin su autorización firmada"
     ],
     "afterTitle": "Al terminar",
     "after": "Precio regular del plan, o {discount} de descuento durante {discountMonths} meses más si nos das tu testimonio.",
@@ -40,12 +40,12 @@
     },
     "profesional": {
       "name": "Profesional",
-      "for": "Para contadores y consultores independientes",
-      "summary": "Reportes y tableros para cada uno de tus clientes."
+      "for": "Para profesionistas con varias empresas o clientes",
+      "summary": "Reportes y tableros con tu marca para cada empresa."
     },
     "despacho": {
       "name": "Despacho",
-      "for": "Para despachos contables",
+      "for": "Para despachos y equipos",
       "summary": "La cartera de un despacho en una sola cuenta."
     },
     "firma": {
@@ -111,7 +111,7 @@
       },
       {
         "q": "¿La oferta de lanzamiento tiene requisitos de uso?",
-        "a": "No. Son {months} meses del plan {plan} sin costo para los primeros {n} asesores. Lo único que pedimos a cambio es retroalimentación, un testimonio y la autorización de tus clientes para el benchmark anónimo."
+        "a": "No. Son {months} meses del plan {plan} sin costo para los primeros {n} profesionistas. Lo único que pedimos a cambio es retroalimentación, un testimonio y la autorización de las empresas que analizas para el benchmark anónimo."
       },
       {
         "q": "¿Qué pasa si atiendo más empresas de las incluidas?",
@@ -144,7 +144,7 @@
   "plansSection": {
     "title": "Planes de la plataforma",
     "intro": "Todos incluyen los mismos análisis. Cambia cuántas empresas entran y si los reportes llevan tu marca.",
-    "calculator": "¿Eres asesor? Calcula tu margen con tu cartera",
+    "calculator": "¿Tienes clientes? Calcula tu margen",
     "enterprise": "¿Más de 100 empresas?",
     "enterpriseBody": "Enterprise se cotiza según el número de empresas, el volumen de CFDI y el soporte que necesites.",
     "enterpriseCta": "Solicitar cotización",

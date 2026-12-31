@@ -10,7 +10,7 @@ sesión nueva puede integrarlo con estas instrucciones.
 | Decisión | Cómo quedó |
 |---|---|
 | **Posicionamiento** | «Plataforma y servicios de control financiero», en lugar de «Socios en Transformación Empresarial» |
-| **La plataforma en inglés** | Tiene su página (`/en/platform/`), que avisa que el producto está en español. Precios y contadores siguen solo en español |
+| **La plataforma en inglés** | Tiene su página (`/en/platform/`), que avisa que el producto está en español. Precios y profesionistas siguen solo en español |
 | **Alianzas estratégicas y Cómo trabajamos** | Fuera del menú en español; enlazadas desde Servicios y el pie. Las páginas y sus URL no cambian |
 | **Precios de los servicios** | No se publican: se cotizan por alcance |
 | **«Fundada en Estonia en 2024»** | Sigue en Nosotros. Confirma que el año es correcto |

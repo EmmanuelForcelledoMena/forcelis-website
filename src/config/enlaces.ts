@@ -21,8 +21,8 @@ import { path, type Lang } from '../i18n/routes';
  *   mensual     pedir el servicio mensual
  *   alianza     explorar una alianza estratégica
  *   acceso      pedir acceso a la plataforma (la acción principal del sitio)
- *   asesor      pedir un plan de la plataforma para un despacho (solo ES)
- *   prueba      los meses de prueba de la plataforma para asesores
+ *   asesor      pedir un plan de la plataforma para varias empresas (solo ES)
+ *   prueba      los meses de prueba de la plataforma
  */
 export const TIPOS = ['consulta', 'evaluacion', 'mensual', 'alianza', 'acceso', 'asesor', 'prueba'] as const;
 export type Tipo = (typeof TIPOS)[number];

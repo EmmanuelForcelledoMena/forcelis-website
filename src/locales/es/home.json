@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Forcelis | Plataforma y servicios de control financiero para empresas y contadores",
+    "title": "Forcelis | Plataforma y servicios de control financiero para empresas y profesionistas",
     "description": "Forcelis convierte los CFDI, los pagos y la contabilidad de una empresa en reportes claros, con qué cambió y qué hacer. Úsalo en la plataforma o pídelo como servicio."
   },
   "hero": {
@@ -10,7 +10,7 @@
     "subtitle": "Forcelis lee los CFDI, los pagos y la contabilidad que ya tienes, calcula cómo va la empresa y te dice qué cambió y qué conviene hacer.",
     "primary": "Solicita acceso",
     "secondary": "Ver los servicios",
-    "note": "Para contadores, despachos y empresas que facturan en México."
+    "note": "Para empresas que facturan en México y para quienes trabajan con sus números: contadores, consultores, finanzas y ventas."
   },
   "panel": {
     "title": "Hallazgos del periodo",
@@ -41,12 +41,12 @@
     "platform": {
       "label": "Plataforma",
       "title": "Lo haces tú.",
-      "body": "Una suscripción mensual para analizar tu empresa o la cartera completa de tu despacho.",
+      "body": "Una suscripción mensual para analizar tu empresa o todas las que llevas como profesionista.",
       "points": [
         "Subes los archivos que ya descargas; no se instala nada",
         "Rentabilidad, cobranza, clientes, costos y conciliación",
         "Usuarios sin costo adicional",
-        "Reportes con la marca de tu despacho desde el plan Profesional"
+        "Reportes con tu marca desde el plan Profesional"
       ],
       "price": "Desde {price} al mes, más IVA",
       "priceHidden": "Suscripción mensual según el número de empresas",
@@ -85,8 +85,8 @@
     "items": [
       {
         "to": "advisors",
-        "need": "Soy contador, despacho o consultor",
-        "answer": "Plataforma, desde el plan Profesional"
+        "need": "Soy contador, consultor o trabajo en finanzas o ventas",
+        "answer": "Plataforma para profesionistas"
       },
       {
         "to": "individual",
@@ -178,8 +178,8 @@
     "companies": "empresas",
     "perMonth": "al mes, más IVA",
     "cta": "Comparar los planes",
-    "offerTitle": "{months} meses de prueba gratis para asesores",
-    "offerBody": "Los primeros {n} contadores, despachos y consultores prueban el plan {plan} durante {months} meses, sin costo.",
+    "offerTitle": "{months} meses de prueba gratis",
+    "offerBody": "Los primeros {n} profesionistas prueban el plan {plan} durante {months} meses, sin costo.",
     "offerCta": "Quiero mis {months} meses de prueba"
   },
   "faq": {

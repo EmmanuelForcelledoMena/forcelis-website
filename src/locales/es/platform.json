@@ -56,7 +56,7 @@
   },
   "deliverables": {
     "title": "Lo que recibes",
-    "body": "Un informe en Word, un tablero interactivo que se abre en cualquier navegador y los datos en Excel. Desde el plan Profesional salen con el nombre, el color y el logotipo de tu despacho."
+    "body": "Un informe en Word, un tablero interactivo que se abre en cualquier navegador y los datos en Excel. Desde el plan Profesional salen con tu nombre, tu color y tu logotipo."
   },
   "inputs": {
     "title": "Qué archivos lee.",
@@ -77,9 +77,9 @@
     "items": [
       {
         "id": "advisors",
-        "title": "Contadores, despachos y consultores",
-        "body": "Llevas varias empresas en una sola cuenta y entregas a cada cliente un reporte con tu marca.",
-        "cta": "Forcelis para contadores"
+        "title": "Profesionistas",
+        "body": "Contadores, consultores, finanzas, FP&A y ventas. Llevas una o varias empresas en una sola cuenta y, desde el plan Profesional, presentas los reportes con tu marca.",
+        "cta": "Forcelis para profesionistas"
       },
       {
         "id": "company",

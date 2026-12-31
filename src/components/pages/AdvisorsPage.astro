@@ -1,15 +1,19 @@
 ---
 /**
- * Para asesores (`/es/para-asesores/`): la línea de la plataforma.
+ * Para profesionistas (`/es/para-profesionistas/`).
  *
- * La misma plataforma, contada desde el despacho: qué le entrega a cada cliente
- * y cuánto le deja. Lo que hace por dentro está en su página.
+ * La misma plataforma, contada desde quien trabaja con los números de una
+ * empresa: contadores y despachos, consultores, finanzas y FP&A, y ventas. Unos
+ * tienen clientes y otros trabajan en una sola empresa: la calculadora de
+ * margen y los referidos son solo para los primeros, y lo dicen.
  *
- * Orden: titular → la oferta de lanzamiento (arriba, destacada) → para quién →
- * cómo funciona → qué incluye (solo lo construido) → calculadora → planes →
- * cómo referir un cliente a los servicios → preguntas → cierre.
+ * La clave interna sigue siendo `advisors`. Lo que la plataforma hace por
+ * dentro está en su página.
  *
- * Toda cifra —meses gratis, cupo, planes— sale de `negocio.ts`.
+ * Orden: titular → oferta de lanzamiento → según lo que haces → cómo funciona →
+ * qué puedes entregar → calculadora → planes → referir un cliente → preguntas.
+ *
+ * Toda cifra —meses de prueba, cupo, planes— sale de `negocio.ts`.
  */
 import Base from '../../layouts/Base.astro';
 import Section from '../Section.astro';
@@ -22,6 +26,7 @@ import Checklist from '../Checklist.astro';
 import PlanCard from '../PlanCard.astro';
 import MarginCalculator from '../MarginCalculator.astro';
 import FaqList from '../FaqList.astro';
+import Icon from '../Icon.astro';
 import Cta from '../Cta.astro';
 import { negocio, plan as planPorId } from '../../config/negocio';
 import { pedirPrueba, solicitarPlan } from '../../config/enlaces';
@@ -42,7 +47,8 @@ const oferta = (texto: string) =>
     .replaceAll('{n}', String(o.cupo));
 
 const prueba = pedirPrueba();
-const planesAsesor = ['profesional', 'despacho', 'firma'] as const;
+const planes = ['individual', 'profesional', 'despacho', 'firma'] as const;
+type Icono = 'accounting' | 'advisory' | 'financial' | 'operational';
 const etiquetasPlan = {
   companies: p.labels.companies,
   unlimited: p.labels.unlimited,
@@ -87,13 +93,19 @@ const preguntas = a.faq.items.map((item) => ({ q: item.q, a: oferta(item.a) }));
 
   <!-- ============================================================ PARA QUIÉN -->
   <Section tone="ground" size="compact">
-    <p class="reveal text-[0.6875rem] font-semibold tracking-[0.16em] text-brand-text uppercase">{a.audience.eyebrow}</p>
-    <ul class="mt-6 grid gap-6 md:grid-cols-3">
+    <div class="reveal">
+      <SectionHeader title={a.audience.title} />
+    </div>
+    <ul class="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
       {
         a.audience.items.map((item, i) => (
-          <li class="reveal rounded-card border border-line bg-panel p-6" data-reveal-delay={i * 70}>
-            <h3 class="text-lg font-medium text-ink">{item.title}</h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>
+          <li class="reveal bg-panel p-6" data-reveal-delay={i * 60}>
+            <Icon name={item.icon as Icono} class="h-7 w-7 text-brand" />
+            <h3 class="mt-5 text-xl leading-snug font-medium text-ink">{item.title}</h3>
+            <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{item.body}</p>
+            <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-[0.9375rem] leading-snug text-muted">
+              {item.points.map((x) => <li>{x}</li>)}
+            </ul>
           </li>
         ))
       }
@@ -156,9 +168,9 @@ const preguntas = a.faq.items.map((item) => ({ q: item.q, a: oferta(item.a) }));
     <div class="reveal">
       <SectionHeader eyebrow={a.plans.eyebrow} title={a.plans.title} intro={a.plans.intro} />
     </div>
-    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
       {
-        planesAsesor.map((id, i) => (
+        planes.map((id, i) => (
           <div class="reveal flex" data-reveal-delay={i * 70}>
             <PlanCard
               plan={planPorId(id)}
