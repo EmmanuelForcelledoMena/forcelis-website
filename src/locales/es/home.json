@@ -45,7 +45,7 @@
       "points": [
         "Subes los archivos que ya descargas; no se instala nada",
         "Rentabilidad, cobranza, clientes, costos y conciliación",
-        "Usuarios sin costo adicional",
+        "Tu equipo entra, con permisos por empresa, desde el plan Profesional",
         "Reportes con tu marca desde el plan Profesional"
       ],
       "price": "Desde {price} al mes, más IVA",
@@ -171,11 +171,13 @@
     ]
   },
   "plans": {
-    "title": "Precios publicados, según cuántas empresas analizas.",
-    "titleHidden": "Planes según cuántas empresas analizas.",
-    "intro": "Todos los planes incluyen los mismos análisis y reportes.",
+    "title": "Precios publicados, para una empresa o para toda tu cartera.",
+    "titleHidden": "Planes para una empresa o para toda tu cartera.",
+    "intro": "Cada plan trae todo lo del anterior y suma empresas, usuarios y funciones.",
     "company": "empresa",
     "companies": "empresas",
+    "user": "usuario",
+    "users": "usuarios",
     "perMonth": "al mes, más IVA",
     "cta": "Comparar los planes",
     "offerTitle": "{months} meses de prueba gratis",

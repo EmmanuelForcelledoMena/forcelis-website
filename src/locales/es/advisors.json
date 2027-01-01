@@ -25,8 +25,8 @@
         "body": "Un reporte gerencial para cada cliente, además de su declaración.",
         "points": [
           "Todas tus empresas en una cuenta",
-          "Pólizas en borrador desde los CFDI",
-          "Borrador de IVA y DIOT"
+          "Borrador de IVA y DIOT",
+          "Pólizas en borrador, desde el plan Despacho"
         ]
       },
       {
@@ -94,26 +94,27 @@
   "includes": {
     "eyebrow": "Qué incluye",
     "title": "Lo que puedes entregar cada mes.",
-    "intro": "Todo está construido y viene en todos los planes.",
+    "intro": "Todo está construido y viene en todos los planes, salvo donde se indica desde cuál.",
+    "from": "Desde {plan}",
     "items": [
-      "Estado de resultados gerencial, comparado periodo contra periodo",
-      "Presupuesto contra lo real",
-      "Cobranza real, medida desde los complementos de pago",
-      "Clientes en fuga y concentración de ingresos",
-      "Precios distintos por el mismo artículo",
-      "Insumos que subieron más que la inflación",
-      "Pronóstico de ventas",
-      "CFDI contra la contabilidad: qué no cuadra",
-      "Borrador del IVA, ISR RESICO y archivo de la DIOT",
-      "Pólizas en borrador desde los CFDI, para que el contador las revise y apruebe",
-      "Resumen ejecutivo escrito por ti en cada entregable"
+      { "text": "Estado de resultados gerencial, comparado periodo contra periodo", "fn": "resultados" },
+      { "text": "Presupuesto contra lo real", "fn": "presupuesto" },
+      { "text": "Cobranza real, medida desde los complementos de pago", "fn": "cobranza" },
+      { "text": "Clientes en fuga y concentración de ingresos", "fn": "clientes" },
+      { "text": "Precios distintos por el mismo artículo", "fn": "costos" },
+      { "text": "Insumos que subieron más que la inflación", "fn": "costos" },
+      { "text": "Pronóstico de ventas", "fn": "pronostico" },
+      { "text": "CFDI contra la contabilidad: qué no cuadra", "fn": "contabilidad" },
+      { "text": "Borrador del IVA, ISR RESICO y archivo de la DIOT", "fn": "fiscal" },
+      { "text": "Pólizas en borrador desde los CFDI, para que el contador las revise y apruebe", "fn": "libro" },
+      { "text": "Resumen ejecutivo escrito por ti en cada entregable", "fn": "resultados" }
     ],
     "platform": "Ver todo lo que hace la plataforma"
   },
   "calculator": {
     "eyebrow": "Si tienes clientes",
     "title": "Cuánto te deja al mes.",
-    "intro": "Pon cuántas empresas administras y cuántas pagarían un reporte mensual. Elegimos el plan más barato que te cubre.",
+    "intro": "Pon cuántas empresas administras y cuántas pagarían un reporte mensual. Elegimos el plan más barato donde caben.",
     "fields": {
       "companies": "Empresas que administras",
       "companiesHint": "De 1 a 500",
@@ -125,7 +126,9 @@
       "cost": "Tu costo al mes",
       "revenue": "Tu ingreso al mes",
       "margin": "Tu margen al mes",
-      "volume": "Con más de 100 empresas, pide una cotización Enterprise.",
+      "volume": "Con más de {max} empresas, pide una cotización Enterprise.",
+      "quote": "Cotización",
+      "features": "El plan se elige solo por número de empresas. Si necesitas el libro contable, el banco o más usuarios, revisa qué trae cada uno.",
       "tax": "Todas las cifras, más IVA. El margen de los meses de prueba no descuenta tus propios costos.",
       "trial": "Durante los {months} meses de prueba del plan {plan}, tu margen es {margin} al mes.",
       "trialOver": "La oferta cubre el plan {plan}, hasta {n} empresas. Con más empresas aplica el plan de arriba."
@@ -138,10 +141,10 @@
   },
   "plans": {
     "eyebrow": "Planes",
-    "title": "Elige según cuántas empresas analizas.",
-    "intro": "Todos los planes incluyen lo mismo; cambia cuántas empresas entran. Al terminar la prueba, eliges el que te toca.",
+    "title": "Elige por empresas, equipo y funciones.",
+    "intro": "Cada plan trae todo lo del anterior. Al terminar la prueba, eliges el que te toca.",
     "compare": "Comparar todos los planes",
-    "volume": "¿Más de 100 empresas? Enterprise se cotiza a la medida.",
+    "volume": "¿Más de {max} empresas? Enterprise se cotiza a la medida.",
     "volumeCta": "Solicitar cotización"
   },
   "referral": {
@@ -155,7 +158,11 @@
     "items": [
       {
         "q": "Trabajo en una empresa y no tengo clientes. ¿Me sirve?",
-        "a": "Sí. Subes los CFDI de la empresa donde trabajas, con su autorización, y usas los mismos análisis para finanzas, planeación o ventas. Para una sola empresa basta el plan Individual."
+        "a": "Sí. Subes los CFDI de la empresa donde trabajas, con su autorización, y usas los análisis para finanzas, planeación o ventas. Para ver resultados, cobranza, clientes y costos de una sola empresa basta el plan Individual; el presupuesto, el pronóstico y los permisos para tu equipo vienen desde Profesional."
+      },
+      {
+        "q": "¿Pueden entrar mis empleados?",
+        "a": "Sí. El plan Profesional incluye {usersProfesional} usuarios, Despacho {usersDespacho} y Firma {usersFirma}. Invitas a cada persona con su correo y eliges a qué empresas entra y si administra, trabaja o solo consulta."
       },
       {
         "q": "¿Necesitan mis credenciales del SAT?",
@@ -175,7 +182,7 @@
       },
       {
         "q": "¿Puedo empezar con pocos clientes?",
-        "a": "Sí. El plan Profesional cubre hasta 10 empresas, y es el que viene con los {months} meses de prueba."
+        "a": "Sí. El plan Profesional incluye {companiesProfesional} empresas, y es el que viene con los {months} meses de prueba."
       }
     ]
   },

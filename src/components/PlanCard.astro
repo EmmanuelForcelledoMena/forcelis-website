@@ -3,37 +3,39 @@
  * Tarjeta de plan.
  *
  * Todo lo que la tarjeta afirma sale de `negocio.ts`: el precio, las empresas
- * incluidas, si admite adicionales, si lleva marca propia y el uso justo. El
+ * incluidas, el tope de adicionales, los usuarios y las funciones. El
  * diccionario solo pone las palabras. Así una tarjeta no puede prometer un
  * límite o una prestación que la configuración no tiene: si mañana cambia una
  * cifra, cambia aquí sin tocar el copy.
  *
- * Lo que distingue a un plan de otro, hoy, es la capacidad —cuántas empresas— y
- * si los entregables salen con la marca del asesor. La tarjeta enseña eso y no
- * una lista de funciones por plan, porque la configuración no la define.
+ * Arriba va la capacidad, en los mismos tres renglones en todas las tarjetas,
+ * para comparar de un vistazo. Abajo, solo lo que el plan AGREGA sobre el
+ * anterior («Todo lo de Profesional, más:»): repetir la lista entera en cada
+ * tarjeta esconde justo lo que cambia.
  *
  * Con los precios apagados la tarjeta sigue sirviendo: dice para quién es y qué
  * incluye, y el botón pide el precio.
  */
 import Button from './Button.astro';
-import { negocio, precio as formatoPrecio, type Plan } from '../config/negocio';
+import { funcionesNuevas, negocio, planAnterior, precio as formatoPrecio, type FuncionId, type Plan, type PlanId } from '../config/negocio';
 import type { Lang } from '../i18n/routes';
 
 export interface EtiquetasPlan {
   companies: string;
+  users: string;
   unlimited: string;
   quote: string;
   perMonth: string;
   tax: string;
-  ownBrand: string;
-  noBrand: string;
-  /** Plantilla con `{price}`. */
+  extraLabel: string;
+  /** Plantilla con `{n}` y `{price}`. */
   extra: string;
   /** Lo mismo, sin importe, para cuando los precios están apagados. */
   extraNoPrice: string;
   noExtra: string;
-  /** Plantilla con `{n}`. */
-  fairUse: string;
+  includes: string;
+  /** Plantilla con `{plan}`: el nombre del plan anterior. */
+  plus: string;
   customTerms: string;
   recommended: string;
 }
@@ -50,6 +52,10 @@ interface Props {
   cta: string;
   href: string;
   labels: EtiquetasPlan;
+  /** Texto de cada función, por id. */
+  funciones: Record<FuncionId, string>;
+  /** Nombre de cada plan, por id. */
+  nombres: Record<PlanId, string>;
   lang: Lang;
   /**
    * Resalta la tarjeta con una etiqueta: `true` pone «Recomendado»; un texto
@@ -67,6 +73,8 @@ const {
   cta,
   href,
   labels,
+  funciones,
+  nombres,
   lang,
   destacado = false,
   class: className = '',
@@ -77,20 +85,26 @@ const numero = new Intl.NumberFormat(lang === 'es' ? 'es-MX' : 'en-US');
 const empresas = plan.empresas === null ? labels.unlimited : numero.format(plan.empresas);
 const cotizado = plan.precio === null;
 
-// Lo que incluye, en el orden en que se decide: marca, crecimiento, límite.
-const incluye: string[] = [plan.marca_propia ? labels.ownBrand : labels.noBrand];
-if (cotizado) {
-  incluye.push(labels.customTerms);
-} else {
-  incluye.push(
-    plan.admite_adicionales
-      ? mostrar
-        ? labels.extra.replace('{price}', formatoPrecio(negocio.empresa_adicional, lang))
-        : labels.extraNoPrice
-      : labels.noExtra,
-  );
-  incluye.push(labels.fairUse.replace('{n}', numero.format(negocio.uso_justo_cfdi_por_empresa_mes)));
-}
+// La capacidad, en el mismo orden en todas las tarjetas.
+const renglones: [string, string][] = [
+  [labels.companies, empresas],
+  [
+    labels.extraLabel,
+    cotizado
+      ? labels.unlimited
+      : plan.adicionales_max === 0
+        ? labels.noExtra
+        : (mostrar ? labels.extra : labels.extraNoPrice)
+            .replace('{n}', String(plan.adicionales_max))
+            .replace('{price}', formatoPrecio(negocio.empresa_adicional, lang)),
+  ],
+  [labels.users, plan.usuarios === null ? labels.unlimited : numero.format(plan.usuarios)],
+];
+
+// Lo que agrega sobre el plan anterior.
+const anterior = planAnterior(plan.id);
+const encabezado = anterior ? labels.plus.replace('{plan}', nombres[anterior]) : labels.includes;
+const incluye: string[] = cotizado ? [labels.customTerms] : funcionesNuevas(plan.id).map((id) => funciones[id]);
 ---
 
 <article
@@ -138,19 +152,24 @@ if (cotizado) {
     )
   }
 
-  {resumen && <p class="mt-5 text-[0.9375rem] leading-relaxed text-ink">{resumen}</p>}
+  {resumen && <p class="mt-5 text-[0.9375rem] leading-relaxed text-ink xl:min-h-[4.6rem]">{resumen}</p>}
 
   <!-- La lista de definiciones solo lleva pares `<dt>`/`<dd>`: cualquier otro
        hijo la invalida para los lectores de pantalla. Lo demás va en su
        propia lista. -->
   <div class="mt-6 flex-1 border-t border-line">
     <dl>
-      <div class="flex items-baseline justify-between gap-4 border-b border-line py-3">
-        <dt class="text-[0.8125rem] text-muted">{labels.companies}</dt>
-        <dd class="tnum text-base font-semibold text-ink">{empresas}</dd>
-      </div>
+      {
+        renglones.map(([etiqueta, valor]) => (
+          <div class="flex items-baseline justify-between gap-4 border-b border-line py-3">
+            <dt class="text-[0.8125rem] text-muted">{etiqueta}</dt>
+            <dd class="tnum text-right text-[0.9375rem] font-semibold text-ink">{valor}</dd>
+          </div>
+        ))
+      }
     </dl>
-    <ul class="mt-4 space-y-2.5 text-[0.875rem] leading-snug text-ink">
+    <p class="mt-5 text-[0.875rem] font-semibold text-ink">{encabezado}</p>
+    <ul class="mt-3 space-y-2.5 text-[0.875rem] leading-snug text-ink">
       {
         incluye.map((linea) => (
           <li class="flex gap-2.5">

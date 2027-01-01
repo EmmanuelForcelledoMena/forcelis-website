@@ -29,7 +29,9 @@ const problemas = [];
 // --- 1. Configuración contra la lista aprobada ---------------------------------
 const APROBADO = {
   planes: { individual: 299, profesional: 799, despacho: 1990, firma: 3990, enterprise: null },
-  empresas: { individual: 1, profesional: 10, despacho: 40, firma: 100, enterprise: null },
+  empresas: { individual: 1, profesional: 10, despacho: 25, firma: 50, enterprise: null },
+  adicionales_max: { individual: 0, profesional: 5, despacho: 10, firma: 10, enterprise: 0 },
+  usuarios: { individual: 1, profesional: 3, despacho: 10, firma: 20, enterprise: null },
   empresa_adicional: 59,
   uso_justo_cfdi_por_empresa_mes: 10000,
   oferta_lanzamiento: { plan: 'profesional', meses_gratis: 3, cupo: 50, descuento_despues: 0.5, meses_descuento: 3 },
@@ -44,6 +46,8 @@ const igual = (etiqueta, obtenido, esperado) => {
 for (const p of negocio.planes) {
   igual(`plan ${p.id}`, p.precio, APROBADO.planes[p.id]);
   igual(`empresas del plan ${p.id}`, p.empresas, APROBADO.empresas[p.id]);
+  igual(`tope de adicionales del plan ${p.id}`, p.adicionales_max, APROBADO.adicionales_max[p.id]);
+  igual(`usuarios del plan ${p.id}`, p.usuarios, APROBADO.usuarios[p.id]);
 }
 igual('empresa_adicional', negocio.empresa_adicional, APROBADO.empresa_adicional);
 igual('uso justo', negocio.uso_justo_cfdi_por_empresa_mes, APROBADO.uso_justo_cfdi_por_empresa_mes);

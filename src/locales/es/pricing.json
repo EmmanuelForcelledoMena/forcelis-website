@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Precios — Planes de la plataforma y cómo se cobran los servicios | Forcelis",
-    "description": "Planes mensuales en pesos, más IVA, de 1 a 100 empresas, y Enterprise a la medida. {months} meses de prueba gratis del plan {plan} para los primeros {n} profesionistas. Los servicios se cotizan por alcance."
+    "description": "Planes mensuales en pesos, más IVA, de 1 a {max} empresas, y Enterprise a la medida. Cada plan suma empresas, usuarios y funciones. {months} meses de prueba gratis del plan {plan} para los primeros {n} profesionistas. Los servicios se cotizan por alcance."
   },
   "hero": {
     "eyebrow": "Precios",
-    "title": "Pagas por las empresas que analizas.",
-    "subtitle": "Planes mensuales en pesos mexicanos, más IVA. Sin cobro por usuario. Los servicios se cotizan aparte, por alcance."
+    "title": "Empieza con una empresa. Crece con tu equipo.",
+    "subtitle": "Planes mensuales en pesos mexicanos, más IVA. Cada plan trae todo lo del anterior y suma empresas, usuarios y funciones."
   },
   "offer": {
     "eyebrow": "Oferta de lanzamiento",
@@ -26,6 +26,7 @@
     "plan": "Plan",
     "for": "Para quién",
     "companies": "Empresas incluidas",
+    "users": "Usuarios",
     "price": "Al mes",
     "quote": "Cotización",
     "unlimited": "Por convenir",
@@ -36,26 +37,26 @@
     "individual": {
       "name": "Individual",
       "for": "Para el dueño de una empresa",
-      "summary": "Tu empresa, cada mes, con los CFDI que ya tienes."
+      "summary": "Ves tu empresa cada mes, con los CFDI que ya tienes."
     },
     "profesional": {
       "name": "Profesional",
       "for": "Para profesionistas con varias empresas o clientes",
-      "summary": "Reportes y tableros con tu marca para cada empresa."
+      "summary": "Presentas el análisis con tu marca y planeas contra lo real."
     },
     "despacho": {
       "name": "Despacho",
-      "for": "Para despachos y equipos",
-      "summary": "La cartera de un despacho en una sola cuenta."
+      "for": "Para despachos con colaboradores",
+      "summary": "Tu equipo lleva la contabilidad y el banco de cada cliente."
     },
     "firma": {
       "name": "Firma",
       "for": "Para despachos grandes y consultoras",
-      "summary": "Carteras amplias, de más de 40 empresas."
+      "summary": "Controlas una cartera grande con un equipo completo."
     },
     "enterprise": {
       "name": "Enterprise",
-      "for": "Más de 100 empresas",
+      "for": "Más de {max} empresas",
       "summary": "Para carteras o volúmenes de CFDI que superan los planes publicados. Se cotiza a la medida."
     }
   },
@@ -67,30 +68,60 @@
       "for": "Para quién",
       "price": "Precio al mes (MXN), más IVA",
       "companies": "Empresas incluidas",
-      "extra": "Empresa adicional",
-      "brand": "Entregables con tu marca",
+      "extra": "Empresas adicionales",
+      "users": "Usuarios",
       "fairUse": "Uso justo de CFDI"
     },
+    "groups": {
+      "capacity": "Capacidad",
+      "individual": "Ver la empresa",
+      "profesional": "Presentar y planear",
+      "despacho": "Llevar la contabilidad en equipo",
+      "firma": "Controlar una cartera grande"
+    },
     "fairUseValue": "{n} por empresa al mes",
-    "perCompany": "{price} al mes",
+    "upTo": "Hasta {n}, a {price} al mes cada una",
+    "upToNoPrice": "Hasta {n}",
     "notAllowed": "No admite",
     "agreed": "Por convenir",
-    "toConfirm": "Por confirmar"
+    "included": "Incluido",
+    "notIncluded": "No incluido"
+  },
+  "features": {
+    "resultados": "Resultados y márgenes",
+    "cobranza": "Cobranza y saldos vencidos",
+    "clientes": "Clientes: concentración y fuga",
+    "costos": "Precios y costos de insumos",
+    "reportes": "Reportes en Word, Excel y tablero",
+    "sat": "Descarga directa del SAT (beta)",
+    "marca": "Reportes con tu marca",
+    "equipo": "Tu equipo entra con permisos por empresa",
+    "presupuesto": "Presupuesto contra lo real",
+    "pronostico": "Pronóstico de ventas",
+    "contabilidad": "CFDI contra la contabilidad",
+    "fiscal": "Borrador de IVA, ISR RESICO y DIOT",
+    "alegra": "Conexión con Alegra (beta)",
+    "libro": "Libro contable, con pólizas en borrador",
+    "aprobacion": "Una persona captura y otra aprueba",
+    "banco": "Conciliación bancaria (beta)",
+    "consolidado": "Resultados consolidados de varias empresas",
+    "papeles": "Papeles de trabajo fiscales, con revisión de otra persona"
   },
   "notes": {
-    "extra": "Empresa adicional: {price} al mes en Profesional, Despacho y Firma.",
+    "extra": "Empresas adicionales: {price} al mes cada una, hasta el tope de tu plan. Si lo rebasas, subes al siguiente.",
+    "users": "Usuario es cada persona que entra a la cuenta, con su propio correo.",
     "fairUse": "Hasta {n} CFDI por empresa al mes.",
     "tax": "Precios en pesos mexicanos, más IVA."
   },
   "card": {
     "perMonth": "al mes",
     "tax": "Más IVA",
-    "ownBrand": "Entregables con tu marca",
-    "noBrand": "Para tu propia empresa",
-    "extra": "Empresas adicionales: {price} al mes cada una",
-    "extraNoPrice": "Admite empresas adicionales",
-    "noExtra": "No admite empresas adicionales",
-    "fairUse": "Hasta {n} CFDI por empresa al mes",
+    "extraLabel": "Adicionales",
+    "extra": "Hasta {n}, a {price}",
+    "extraNoPrice": "Hasta {n}",
+    "noExtra": "No admite",
+    "includes": "Incluye",
+    "plus": "Todo lo de {plan}, más:",
     "customTerms": "Capacidad y condiciones a convenir",
     "recommended": "Recomendado",
     "offerBadge": "Prueba {months} meses",
@@ -115,11 +146,15 @@
       },
       {
         "q": "¿Qué pasa si atiendo más empresas de las incluidas?",
-        "a": "Cada empresa adicional se suma a tu mensualidad: {price} al mes por empresa. El plan Individual no admite empresas adicionales."
+        "a": "Puedes agregar empresas a {price} al mes cada una, hasta un tope: {extraProfesional} en Profesional, {extraDespacho} en Despacho y {extraFirma} en Firma. Si necesitas más, subes al plan siguiente. Individual es para una sola empresa."
+      },
+      {
+        "q": "¿Pueden entrar mis empleados o mis socios?",
+        "a": "Sí, desde el plan Profesional. Invitas a cada persona con su correo y eliges a qué empresas entra y qué puede hacer: administrar, trabajar o solo consultar. Puedes cambiarle el permiso o quitarle el acceso cuando quieras."
       },
       {
         "q": "¿Se cobra por usuario?",
-        "a": "No. Pagas por las empresas que analizas."
+        "a": "No hay un cargo por usuario. Cada plan incluye un número fijo: {usersIndividual} en Individual, {usersProfesional} en Profesional, {usersDespacho} en Despacho y {usersFirma} en Firma. Si tu equipo crece, subes de plan."
       },
       {
         "q": "¿Los precios incluyen IVA?",
@@ -143,17 +178,17 @@
   },
   "plansSection": {
     "title": "Planes de la plataforma",
-    "intro": "Todos incluyen los mismos análisis. Cambia cuántas empresas entran y si los reportes llevan tu marca.",
+    "intro": "Cada plan trae todo lo del anterior y agrega empresas, usuarios y funciones.",
     "calculator": "¿Tienes clientes? Calcula tu margen",
-    "enterprise": "¿Más de 100 empresas?",
+    "enterprise": "¿Más de {max} empresas?",
     "enterpriseBody": "Enterprise se cotiza según el número de empresas, el volumen de CFDI y el soporte que necesites.",
     "enterpriseCta": "Solicitar cotización",
     "allTitle": "En todos los planes",
     "all": [
-      "Rentabilidad, cobranza, clientes, costos y conciliación",
-      "Reportes en Word, Excel y tablero interactivo",
-      "Usuarios sin costo adicional",
-      "Segundo factor de autenticación"
+      "Cada empresa, aislada de las demás",
+      "Segundo factor de autenticación",
+      "Hasta {n} CFDI por empresa al mes",
+      "Cada hallazgo, con las facturas que lo explican"
     ]
   }
 }

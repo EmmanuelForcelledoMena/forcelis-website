@@ -29,7 +29,8 @@ import Tag from '../Tag.astro';
 import Cta from '../Cta.astro';
 import { acceso, solicitarPlan } from '../../config/enlaces';
 import { hasPage, path, type Lang } from '../../i18n/routes';
-import { common, t } from '../../i18n';
+import { common, es, t } from '../../i18n';
+import { planDe } from '../../config/negocio';
 
 interface Props {
   lang: Lang;
@@ -47,6 +48,11 @@ const destino: Record<string, string> = {
   advisors: hasPage('advisors', lang) ? path('advisors', lang) : pedir,
   company: lang === 'es' ? solicitarPlan('individual', lang) : pedir,
 };
+// Los nombres de los planes son nombres propios: no se traducen.
+const nombres = es('pricing').plans;
+/** «Desde Despacho», o nada si la función viene en todos los planes. */
+const desde = (fn: string) =>
+  !fn || planDe(fn) === 'individual' ? '' : p.modules.from.replace('{plan}', nombres[planDe(fn)].name);
 type Icono = 'financial' | 'managed' | 'advisory' | 'supply' | 'operational' | 'accounting';
 ---
 
@@ -79,7 +85,12 @@ type Icono = 'financial' | 'managed' | 'advisory' | 'supply' | 'operational' | '
             <h3 class="mt-5 text-xl font-medium text-ink">{m.title}</h3>
             <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{m.body}</p>
             <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-[0.9375rem] leading-snug text-muted">
-              {m.points.map((x) => <li>{x}</li>)}
+              {m.points.map((x) => (
+                <li class="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span>{x.text}</span>
+                  {desde(x.fn) && <span class="text-xs font-medium text-brand-text">{desde(x.fn)}</span>}
+                </li>
+              ))}
             </ul>
           </li>
         ))
@@ -91,11 +102,24 @@ type Icono = 'financial' | 'managed' | 'advisory' | 'supply' | 'operational' | '
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h3 class="text-xl font-medium text-ink">{p.modules.ledger.title}</h3>
             <Tag>{p.modules.ledger.tag}</Tag>
+            <span class="text-xs font-medium text-brand-text">{desde('libro')}</span>
           </div>
           <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{p.modules.ledger.body}</p>
         </div>
         <ul class="space-y-1.5 border-t border-line pt-4 text-[0.9375rem] leading-snug text-muted lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
           {p.modules.ledger.points.map((x) => <li>{x}</li>)}
+        </ul>
+      </li>
+      <li class="reveal grid gap-6 bg-panel p-7 sm:col-span-2 lg:col-span-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+        <div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h3 class="text-xl font-medium text-ink">{p.modules.team.title}</h3>
+            <span class="text-xs font-medium text-brand-text">{desde('equipo')}</span>
+          </div>
+          <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{p.modules.team.body}</p>
+        </div>
+        <ul class="space-y-1.5 border-t border-line pt-4 text-[0.9375rem] leading-snug text-muted lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+          {p.modules.team.points.map((x) => <li>{x}</li>)}
         </ul>
       </li>
     </ul>
@@ -145,6 +169,7 @@ type Icono = 'financial' | 'managed' | 'advisory' | 'supply' | 'operational' | '
                   <th scope="row" class="py-4 pr-4 align-top font-medium text-ink">
                     {x.source}
                     {x.beta && <Tag tone="brand" class="ml-2 align-middle">{p.inputs.beta}</Tag>}
+                    {desde(x.fn) && <span class="mt-0.5 block text-xs font-medium text-brand-text">{desde(x.fn)}</span>}
                   </th>
                   <td class="w-[42%] py-4 align-top text-[0.9375rem] text-muted">{x.format}</td>
                 </tr>

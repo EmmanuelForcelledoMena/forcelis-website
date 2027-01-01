@@ -21,7 +21,18 @@ import Checklist from '../Checklist.astro';
 import PlanCard from '../PlanCard.astro';
 import FaqList from '../FaqList.astro';
 import Cta from '../Cta.astro';
-import { negocio, plan as planPorId, precio, porcentaje, type Plan } from '../../config/negocio';
+import {
+  cifrasPlanes,
+  funcionesNuevas,
+  incluye,
+  negocio,
+  plan as planPorId,
+  precio,
+  porcentaje,
+  type FuncionId,
+  type Plan,
+  type PlanId,
+} from '../../config/negocio';
 import { acceso, agenda, pedirPrueba, solicitarPlan } from '../../config/enlaces';
 import { path } from '../../i18n/routes';
 import { es, t } from '../../i18n';
@@ -36,7 +47,7 @@ const adicional = precio(negocio.empresa_adicional, lang);
 const usoJusto = numero.format(negocio.uso_justo_cfdi_por_empresa_mes);
 
 const rellenar = (texto: string) =>
-  texto
+  cifrasPlanes(texto)
     .replaceAll('{months}', String(o.meses_gratis))
     .replaceAll('{plan}', p.plans[o.plan].name)
     .replaceAll('{n}', String(o.cupo))
@@ -47,11 +58,13 @@ const rellenar = (texto: string) =>
 const prueba = pedirPrueba();
 const etiquetas = {
   companies: p.labels.companies,
+  users: p.labels.users,
   unlimited: p.labels.unlimited,
   quote: p.labels.quote,
   ...p.card,
 };
 const planes = ['individual', 'profesional', 'despacho', 'firma'] as const;
+const nombres = Object.fromEntries(negocio.planes.map((pl) => [pl.id, p.plans[pl.id].name])) as Record<PlanId, string>;
 const preguntas = p.faq.items
   .filter((item) => mostrar || !item.a.includes('{price}'))
   .map((item) => ({ q: item.q, a: rellenar(item.a) }));
@@ -68,34 +81,35 @@ const valorEmpresas = (id: Id) => {
 const valorAdicional = (id: Id) => {
   const pl = planPorId(id);
   if (pl.precio === null) return p.compare.agreed;
-  if (!pl.admite_adicionales) return p.compare.notAllowed;
-  return p.compare.perCompany.replace('{price}', adicional);
+  if (pl.adicionales_max === 0) return p.compare.notAllowed;
+  return (mostrar ? p.compare.upTo : p.compare.upToNoPrice)
+    .replace('{n}', String(pl.adicionales_max))
+    .replace('{price}', adicional);
+};
+const valorUsuarios = (id: Id) => {
+  const pl = planPorId(id);
+  return pl.usuarios === null ? p.compare.agreed : numero.format(pl.usuarios);
 };
 const valorUso = (id: Id) =>
   planPorId(id).precio === null ? p.compare.agreed : p.compare.fairUseValue.replace('{n}', usoJusto);
 
 const filas: { label: string; valor: (id: Id) => string; muted?: boolean; fuerte?: boolean }[] = [
-  { label: p.compare.rows.for, valor: (id) => p.plans[id].for, muted: true },
+  { label: p.compare.rows.for, valor: (id) => rellenar(p.plans[id].for), muted: true },
   ...(mostrar ? [{ label: p.compare.rows.price, valor: valorPrecio, fuerte: true }] : []),
   { label: p.compare.rows.companies, valor: valorEmpresas, fuerte: true },
-  ...(mostrar ? [{ label: p.compare.rows.extra, valor: valorAdicional }] : []),
-  {
-    label: p.compare.rows.brand,
-    valor: (id) => {
-      const marca = planPorId(id).marca_propia;
-      // La marca del asesor existe en el producto (`app/marca.py` y
-      // `tests/test_comercial_marca.py` de la plataforma, confirmado el 2026-12-13):
-      // nombre, color y logotipo del despacho en el tablero y en el reporte.
-      return marca === null ? p.compare.agreed : marca ? p.labels.yes : p.labels.no;
-    },
-  },
+  { label: p.compare.rows.extra, valor: valorAdicional },
+  { label: p.compare.rows.users, valor: valorUsuarios, fuerte: true },
   { label: p.compare.rows.fairUse, valor: valorUso },
 ];
+// Las funciones, agrupadas por el plan que las agrega. Cada renglón sale de
+// `negocio.funciones`; aquí no se decide qué trae cada plan.
+const grupos = planes.map((id) => ({ titulo: p.compare.groups[id], funciones: funcionesNuevas(id) as FuncionId[] }));
 
 const link =
   'inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink';
 const celda = 'px-4 py-3.5 text-[0.9375rem] text-ink align-top';
 const encabezado = 'px-4 py-3 text-left text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase';
+const grupo = 'bg-panel-alt px-4 py-2.5 text-left text-[0.8125rem] font-semibold text-ink';
 const primeraColumna =
   'sticky left-0 z-10 w-44 min-w-[9rem] bg-panel px-4 py-3.5 text-left text-[0.8125rem] font-medium text-muted align-top';
 ---
@@ -120,6 +134,8 @@ const primeraColumna =
               cta={id === o.plan ? p.card.offerCta : p.card.request}
               href={id === o.plan ? prueba : solicitarPlan(id, lang)}
               labels={etiquetas}
+              funciones={p.features}
+              nombres={nombres}
               lang={lang}
               destacado={id === o.plan ? rellenar(p.card.offerBadge) : undefined}
               class="flex-1"
@@ -132,10 +148,10 @@ const primeraColumna =
     <div class="reveal mt-10 grid gap-8 border-t border-line pt-8 lg:grid-cols-[1fr_minmax(0,24rem)] lg:gap-16">
       <div>
         <h3 class="text-lg font-medium text-ink">{p.plansSection.allTitle}</h3>
-        <Checklist items={p.plansSection.all.map((text) => ({ text }))} layout="grid" class="mt-3" />
+        <Checklist items={p.plansSection.all.map((text) => ({ text: text.replace('{n}', usoJusto) }))} layout="grid" class="mt-3" />
       </div>
       <div>
-        <h3 class="text-lg font-medium text-ink">{p.plansSection.enterprise}</h3>
+        <h3 class="text-lg font-medium text-ink">{rellenar(p.plansSection.enterprise)}</h3>
         <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{p.plansSection.enterpriseBody}</p>
         <Button href={solicitarPlan('enterprise', lang)} variant="secondary" class="mt-5">{p.plansSection.enterpriseCta}</Button>
       </div>
@@ -192,7 +208,7 @@ const primeraColumna =
       <SectionHeader eyebrow={p.compare.eyebrow} title={p.compare.title} />
     </div>
     <div
-      class="reveal mt-10 overflow-x-auto rounded-card border border-line"
+      class="reveal relative mt-10 overflow-x-auto rounded-card border border-line"
       data-reveal-delay="80"
       role="region"
       tabindex="0"
@@ -213,6 +229,7 @@ const primeraColumna =
           </tr>
         </thead>
         <tbody class="divide-y divide-line">
+          <tr><th scope="rowgroup" colspan={negocio.planes.length + 1} class={grupo}><span class="sticky left-4">{p.compare.groups.capacity}</span></th></tr>
           {
             filas.map((fila) => (
               <tr>
@@ -228,10 +245,37 @@ const primeraColumna =
             ))
           }
         </tbody>
+        {
+          grupos.map((g) => (
+            <tbody class="divide-y divide-line border-t border-line">
+              <tr><th scope="rowgroup" colspan={negocio.planes.length + 1} class={grupo}><span class="sticky left-4">{g.titulo}</span></th></tr>
+              {g.funciones.map((f) => (
+                <tr>
+                  <th scope="row" class={primeraColumna}>{p.features[f]}</th>
+                  {negocio.planes.map((pl) => (
+                    <td class={celda}>
+                      {incluye(pl.id, f) ? (
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" role="img" aria-label={p.compare.included} class="text-brand-text">
+                          <path d="M3.5 9.5 7.5 13.5 14.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+                        </svg>
+                      ) : (
+                        <>
+                          <span aria-hidden="true" class="text-muted">—</span>
+                          <span class="sr-only">{p.compare.notIncluded}</span>
+                        </>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))
+        }
       </table>
     </div>
     <ul class="reveal mt-6 space-y-1.5 text-sm text-muted">
       {mostrar && <li>{p.notes.extra.replace('{price}', adicional)}</li>}
+      <li>{p.notes.users}</li>
       <li>{p.notes.fairUse.replace('{n}', usoJusto)}</li>
       <li>{p.notes.tax}</li>
     </ul>

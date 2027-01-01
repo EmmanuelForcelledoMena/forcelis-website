@@ -14,43 +14,68 @@
   },
   "modules": {
     "title": "Qué puedes ver.",
-    "intro": "Todo lo de esta sección está construido y viene en todos los planes.",
+    "intro": "Todo lo de esta sección está construido y viene en todos los planes, salvo donde se indica desde cuál.",
+    "from": "Desde {plan}",
     "items": [
       {
         "icon": "financial",
         "title": "Rentabilidad",
         "body": "Cuánto gana la empresa y qué lo movió.",
-        "points": ["Estado de resultados gerencial", "Margen bruto contra periodos anteriores", "Presupuesto contra lo real"]
+        "points": [
+          { "text": "Estado de resultados gerencial", "fn": "resultados" },
+          { "text": "Margen bruto contra periodos anteriores", "fn": "resultados" },
+          { "text": "Presupuesto contra lo real", "fn": "presupuesto" }
+        ]
       },
       {
         "icon": "managed",
         "title": "Cobranza",
         "body": "Cuánto tardan en pagarte y cuánto te deben.",
-        "points": ["Días de cobro medidos con complementos de pago", "Antigüedad de saldos por cobrar y por pagar", "Cartera vencida"]
+        "points": [
+          { "text": "Días de cobro medidos con complementos de pago", "fn": "cobranza" },
+          { "text": "Antigüedad de saldos por cobrar y por pagar", "fn": "cobranza" },
+          { "text": "Cartera vencida", "fn": "cobranza" }
+        ]
       },
       {
         "icon": "advisory",
         "title": "Clientes y ventas",
         "body": "De quién dependes y quién dejó de comprar.",
-        "points": ["Concentración de ingresos", "Clientes en fuga", "Pronóstico de ventas"]
+        "points": [
+          { "text": "Concentración de ingresos", "fn": "clientes" },
+          { "text": "Clientes en fuga", "fn": "clientes" },
+          { "text": "Pronóstico de ventas", "fn": "pronostico" }
+        ]
       },
       {
         "icon": "supply",
         "title": "Precios y costos",
         "body": "Qué insumo subió y dónde pagas de más.",
-        "points": ["Insumos contra la inflación", "Precios distintos por el mismo artículo", "Concentración de proveedores"]
+        "points": [
+          { "text": "Insumos contra la inflación", "fn": "costos" },
+          { "text": "Precios distintos por el mismo artículo", "fn": "costos" },
+          { "text": "Concentración de proveedores", "fn": "costos" }
+        ]
       },
       {
         "icon": "operational",
         "title": "Conciliación",
         "body": "Qué no cuadra entre tus documentos.",
-        "points": ["CFDI contra la contabilidad", "CFDI contra el banco (beta)", "Duplicados y cancelados"]
+        "points": [
+          { "text": "CFDI contra la contabilidad", "fn": "contabilidad" },
+          { "text": "CFDI contra el banco (beta)", "fn": "banco" },
+          { "text": "Duplicados y cancelados", "fn": "resultados" }
+        ]
       },
       {
         "icon": "accounting",
         "title": "Apoyo al cierre fiscal",
         "body": "Borradores para que el contador los revise.",
-        "points": ["IVA del mes", "ISR RESICO de personas físicas", "Archivo de la DIOT"]
+        "points": [
+          { "text": "IVA del mes", "fn": "fiscal" },
+          { "text": "ISR RESICO de personas físicas", "fn": "fiscal" },
+          { "text": "Archivo de la DIOT", "fn": "fiscal" }
+        ]
       }
     ],
     "ledger": {
@@ -58,6 +83,11 @@
       "tag": "Opcional",
       "body": "Forcelis propone las pólizas a partir de los CFDI. Tu contador las revisa, las aprueba y responde por ellas: nada se aplica solo.",
       "points": ["Pólizas en borrador desde los CFDI", "Diario, mayor y balanza de comprobación", "Catálogo, balanza y pólizas en el XML del SAT"]
+    },
+    "team": {
+      "title": "Equipo y permisos",
+      "body": "Tus empleados o socios entran con su propio correo. Tú eliges a qué empresas entra cada quien y qué puede hacer, y le quitas el acceso cuando quieras.",
+      "points": ["Dueño: todo, incluido el equipo", "Analista: carga, concilia y anota", "Solo lectura: ve y exporta"]
     }
   },
   "deliverables": {
@@ -70,13 +100,13 @@
     "columns": { "source": "Información", "format": "Cómo entra" },
     "beta": "Beta",
     "items": [
-      { "source": "CFDI emitidos, recibidos y de retenciones", "format": "XML o ZIP", "beta": false },
-      { "source": "Complementos de pago", "format": "XML o ZIP", "beta": false },
-      { "source": "Contabilidad: catálogo, balanza y pólizas", "format": "XML del SAT, Excel o CSV", "beta": false },
-      { "source": "Reporte de inventario", "format": "Excel o CSV", "beta": false },
-      { "source": "Estados de cuenta bancarios", "format": "Excel, CSV, TXT u OFX", "beta": true },
-      { "source": "Descarga directa desde el SAT", "format": "Con la e.firma de la empresa, que no se guarda", "beta": true },
-      { "source": "Facturas de venta desde Alegra", "format": "Con tu clave de API, que se guarda cifrada", "beta": true }
+      { "source": "CFDI emitidos, recibidos y de retenciones", "format": "XML o ZIP", "beta": false, "fn": "" },
+      { "source": "Complementos de pago", "format": "XML o ZIP", "beta": false, "fn": "" },
+      { "source": "Contabilidad: catálogo, balanza y pólizas", "format": "XML del SAT, Excel o CSV", "beta": false, "fn": "contabilidad" },
+      { "source": "Reporte de inventario", "format": "Excel o CSV", "beta": false, "fn": "" },
+      { "source": "Estados de cuenta bancarios", "format": "Excel, CSV, TXT u OFX", "beta": true, "fn": "banco" },
+      { "source": "Descarga directa desde el SAT", "format": "Con la e.firma de la empresa, que no se guarda", "beta": true, "fn": "sat" },
+      { "source": "Facturas de venta desde Alegra", "format": "Con tu clave de API, que se guarda cifrada", "beta": true, "fn": "alegra" }
     ],
     "note": "Beta: es una función nueva. Compara lo que llega con su fuente antes de usar las cifras. La nómina no se carga, por privacidad."
   },
@@ -173,7 +203,7 @@
       },
       {
         "q": "¿Puedo empezar solo con mis CFDI?",
-        "a": "Sí. Con los CFDI y sus complementos de pago ya ves ventas, compras, márgenes, cobranza, clientes y costos. La contabilidad y el banco agregan la conciliación."
+        "a": "Sí. Con los CFDI y sus complementos de pago ya ves ventas, compras, márgenes, cobranza, clientes y costos. La contabilidad y el banco agregan la conciliación, según tu plan."
       },
       {
         "q": "¿Cuánto histórico conviene subir?",
@@ -181,7 +211,7 @@
       },
       {
         "q": "¿Quién ve mi información?",
-        "a": "Las personas que tú invites a la cuenta de esa empresa. Cada empresa está aislada de las demás y puedes activar un segundo factor de autenticación."
+        "a": "Las personas que tú invites, y solo en las empresas que les des. Cada empresa está aislada de las demás y puedes activar un segundo factor de autenticación."
       }
     ]
   },

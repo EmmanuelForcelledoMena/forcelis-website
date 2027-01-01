@@ -14,43 +14,68 @@
   },
   "modules": {
     "title": "What you can see.",
-    "intro": "Everything in this section is built and comes with every plan.",
+    "intro": "Everything in this section is built and comes with every plan, unless it says which plan it starts from.",
+    "from": "From {plan}",
     "items": [
       {
         "icon": "financial",
         "title": "Profitability",
         "body": "How much the business earns and what moved it.",
-        "points": ["Management income statement", "Gross margin against earlier periods", "Budget against actuals"]
+        "points": [
+          { "text": "Management income statement", "fn": "resultados" },
+          { "text": "Gross margin against earlier periods", "fn": "resultados" },
+          { "text": "Budget against actuals", "fn": "presupuesto" }
+        ]
       },
       {
         "icon": "managed",
         "title": "Collections",
         "body": "How long customers take to pay and how much they owe.",
-        "points": ["Collection days measured from payment receipts", "Aging of receivables and payables", "Overdue balances"]
+        "points": [
+          { "text": "Collection days measured from payment receipts", "fn": "cobranza" },
+          { "text": "Aging of receivables and payables", "fn": "cobranza" },
+          { "text": "Overdue balances", "fn": "cobranza" }
+        ]
       },
       {
         "icon": "advisory",
         "title": "Customers and sales",
         "body": "Who you depend on and who stopped buying.",
-        "points": ["Revenue concentration", "Customers drifting away", "Sales forecast"]
+        "points": [
+          { "text": "Revenue concentration", "fn": "clientes" },
+          { "text": "Customers drifting away", "fn": "clientes" },
+          { "text": "Sales forecast", "fn": "pronostico" }
+        ]
       },
       {
         "icon": "supply",
         "title": "Prices and costs",
         "body": "Which input went up and where you overpay.",
-        "points": ["Inputs against inflation", "Different prices for the same item", "Supplier concentration"]
+        "points": [
+          { "text": "Inputs against inflation", "fn": "costos" },
+          { "text": "Different prices for the same item", "fn": "costos" },
+          { "text": "Supplier concentration", "fn": "costos" }
+        ]
       },
       {
         "icon": "operational",
         "title": "Reconciliation",
         "body": "What doesn't match across your documents.",
-        "points": ["E-invoices against the books", "E-invoices against the bank (beta)", "Duplicates and cancellations"]
+        "points": [
+          { "text": "E-invoices against the books", "fn": "contabilidad" },
+          { "text": "E-invoices against the bank (beta)", "fn": "banco" },
+          { "text": "Duplicates and cancellations", "fn": "resultados" }
+        ]
       },
       {
         "icon": "accounting",
         "title": "Tax closing support",
         "body": "Drafts for the accountant to review.",
-        "points": ["Monthly VAT (IVA)", "RESICO income tax for individuals", "DIOT supplier file"]
+        "points": [
+          { "text": "Monthly VAT (IVA)", "fn": "fiscal" },
+          { "text": "RESICO income tax for individuals", "fn": "fiscal" },
+          { "text": "DIOT supplier file", "fn": "fiscal" }
+        ]
       }
     ],
     "ledger": {
@@ -58,6 +83,11 @@
       "tag": "Optional",
       "body": "Forcelis proposes journal entries from the e-invoices. Your accountant reviews them, approves them and answers for them: nothing posts on its own.",
       "points": ["Draft entries from the e-invoices", "Journal, general ledger and trial balance", "Chart of accounts, trial balance and entries in SAT XML"]
+    },
+    "team": {
+      "title": "Team and permissions",
+      "body": "Your employees or partners sign in with their own email. You choose which companies each person can open and what they can do, and you remove access whenever you want.",
+      "points": ["Owner: everything, including the team", "Analyst: uploads, reconciles and adds notes", "Read only: views and exports"]
     }
   },
   "deliverables": {
@@ -70,13 +100,13 @@
     "columns": { "source": "Information", "format": "How it comes in" },
     "beta": "Beta",
     "items": [
-      { "source": "E-invoices issued, received and withholdings", "format": "XML or ZIP", "beta": false },
-      { "source": "Payment receipts (complemento de pago)", "format": "XML or ZIP", "beta": false },
-      { "source": "Accounting: chart of accounts, trial balance and entries", "format": "SAT XML, Excel or CSV", "beta": false },
-      { "source": "Inventory report", "format": "Excel or CSV", "beta": false },
-      { "source": "Bank statements", "format": "Excel, CSV, TXT or OFX", "beta": true },
-      { "source": "Direct download from the SAT, Mexico's tax authority", "format": "With the company's e.firma, which is not stored", "beta": true },
-      { "source": "Sales invoices from Alegra", "format": "With your API key, stored encrypted", "beta": true }
+      { "source": "E-invoices issued, received and withholdings", "format": "XML or ZIP", "beta": false, "fn": "" },
+      { "source": "Payment receipts (complemento de pago)", "format": "XML or ZIP", "beta": false, "fn": "" },
+      { "source": "Accounting: chart of accounts, trial balance and entries", "format": "SAT XML, Excel or CSV", "beta": false, "fn": "contabilidad" },
+      { "source": "Inventory report", "format": "Excel or CSV", "beta": false, "fn": "" },
+      { "source": "Bank statements", "format": "Excel, CSV, TXT or OFX", "beta": true, "fn": "banco" },
+      { "source": "Direct download from the SAT, Mexico's tax authority", "format": "With the company's e.firma, which is not stored", "beta": true, "fn": "sat" },
+      { "source": "Sales invoices from Alegra", "format": "With your API key, stored encrypted", "beta": true, "fn": "alegra" }
     ],
     "note": "Beta: a new feature. Compare what comes in with its source before using the figures. Payroll is not loaded, for privacy."
   },
@@ -173,7 +203,7 @@
       },
       {
         "q": "Can I start with just my e-invoices?",
-        "a": "Yes. With e-invoices and their payment receipts you already see sales, purchases, margins, collections, customers and costs. Accounting and bank files add reconciliation."
+        "a": "Yes. With e-invoices and their payment receipts you already see sales, purchases, margins, collections, customers and costs. Accounting and bank files add reconciliation, depending on your plan."
       },
       {
         "q": "How much history should I upload?",
@@ -181,7 +211,7 @@
       },
       {
         "q": "Who can see my information?",
-        "a": "The people you invite to that company's account. Each company is isolated from the others, and you can turn on two-factor authentication."
+        "a": "The people you invite, and only in the companies you give them. Each company is isolated from the others, and you can turn on two-factor authentication."
       }
     ]
   },

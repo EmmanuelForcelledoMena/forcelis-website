@@ -242,6 +242,7 @@ const link =
             <h3 class="text-lg font-medium text-ink">{pl.nombre}</h3>
             <p class="mt-1 text-[0.9375rem] text-muted">
               {pl.empresas} {pl.empresas === 1 ? h.plans.company : h.plans.companies}
+              <span class="block">{pl.usuarios} {pl.usuarios === 1 ? h.plans.user : h.plans.users}</span>
             </p>
             {mostrar && (
               <p class="mt-5">

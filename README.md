@@ -161,6 +161,13 @@ El único dinero publicado es el de la plataforma, y vive en
 lanzamiento (`oferta_lanzamiento`: plan, meses gratis, cupo y el descuento
 posterior). `mostrar_precios: false` apaga esos importes en todas las páginas.
 
+Lo que trae cada plan también vive ahí: empresas incluidas, tope de adicionales
+(`adicionales_max`), `usuarios` y `funciones` (cada función, una vez, con el
+primer plan que la incluye; los de arriba la heredan). Las tarjetas, la
+comparación, la calculadora y las etiquetas «Desde…» salen de ese archivo.
+`npm run test:calc` falla si un plan más caro no da más que el anterior, y
+`npm run check:precios`, si una cifra no coincide con la lista aprobada.
+
 Los demás valores del mismo archivo:
 
 | Clave | Qué hace si está vacía |

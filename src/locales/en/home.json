@@ -45,7 +45,7 @@
       "points": [
         "Upload files you already download; nothing to install",
         "Profitability, collections, customers, costs and reconciliation",
-        "No extra charge per user",
+        "Your team signs in, with permissions per company, from the Profesional plan up",
         "Reports under your own brand from the Profesional plan up"
       ],
       "price": "From {price} MXN per month, plus VAT",
@@ -171,11 +171,13 @@
     ]
   },
   "plans": {
-    "title": "Published prices, based on how many companies you analyze.",
-    "titleHidden": "Plans based on how many companies you analyze.",
-    "intro": "Every plan includes the same analyses and reports. Prices in Mexican pesos.",
+    "title": "Published prices, for one company or your whole portfolio.",
+    "titleHidden": "Plans for one company or your whole portfolio.",
+    "intro": "Each plan includes everything in the one before and adds companies, users and features. Prices in Mexican pesos.",
     "company": "company",
     "companies": "companies",
+    "user": "user",
+    "users": "users",
     "perMonth": "MXN per month, plus VAT",
     "cta": "Compare the plans (in Spanish)",
     "offerTitle": "{months}-month free trial",

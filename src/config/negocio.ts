@@ -21,21 +21,29 @@
  * calculadora) en todas las páginas.
  */
 
+export type PlanId = 'individual' | 'profesional' | 'despacho' | 'firma' | 'enterprise';
+
 export interface Plan {
-  id: 'individual' | 'profesional' | 'despacho' | 'firma' | 'enterprise';
+  id: PlanId;
   /** Empresas incluidas en la mensualidad. `null` = se cotiza (Enterprise). */
   empresas: number | null;
+  /**
+   * Cuántas empresas sueltas se pueden sumar, a `empresa_adicional` cada una.
+   * Es un tope: pasado ese número toca subir de plan. `0` = no admite.
+   */
+  adicionales_max: number;
+  /** Personas que pueden entrar a la cuenta. `null` = se cotiza (Enterprise). */
+  usuarios: number | null;
   /** Mensualidad en `moneda`. `null` = se muestra «Cotización». */
   precio: number | null;
-  /**
-   * Los entregables salen con la marca del asesor. `null` = no se publica:
-   * se define en la cotización (Enterprise, hasta que se confirme).
-   */
-  marca_propia: boolean | null;
-  /** Se le pueden sumar empresas sueltas a `empresa_adicional` cada una. */
-  admite_adicionales: boolean;
   /** Entra en la calculadora de margen. Individual y Enterprise no. */
   en_calculadora: boolean;
+}
+
+/** Una función de la plataforma y el primer plan que la trae. */
+export interface Funcion {
+  id: string;
+  desde: PlanId;
 }
 
 export const negocio = {
@@ -68,19 +76,53 @@ export const negocio = {
 
   // ------------------------------------------- plataforma para contadores
   moneda: 'MXN',
-  /** Mensualidad por cada empresa que pase de las incluidas en el plan. */
+  /** Mensualidad por cada empresa que pase de las incluidas, hasta `adicionales_max`. */
   empresa_adicional: 59,
   uso_justo_cfdi_por_empresa_mes: 10000,
 
+  /**
+   * Los planes, de menor a mayor. El orden importa: cada uno trae todas las
+   * funciones del anterior (`funciones`, abajo) y suma empresas y usuarios.
+   */
   planes: [
-    { id: 'individual',  empresas: 1,    precio: 299,  marca_propia: false, admite_adicionales: false, en_calculadora: false },
-    { id: 'profesional', empresas: 10,   precio: 799,  marca_propia: true,  admite_adicionales: true,  en_calculadora: true },
-    { id: 'despacho',    empresas: 40,   precio: 1990, marca_propia: true,  admite_adicionales: true,  en_calculadora: true },
-    { id: 'firma',       empresas: 100,  precio: 3990, marca_propia: true,  admite_adicionales: true,  en_calculadora: true },
-    // Enterprise se cotiza y no tiene capacidad fija. La marca propia queda en
-    // `null` (no se promete) hasta que se confirme que se incluye.
-    { id: 'enterprise',  empresas: null, precio: null, marca_propia: null,  admite_adicionales: false, en_calculadora: false },
+    { id: 'individual',  empresas: 1,    adicionales_max: 0,  usuarios: 1,    precio: 299,  en_calculadora: false },
+    { id: 'profesional', empresas: 10,   adicionales_max: 5,  usuarios: 3,    precio: 799,  en_calculadora: true },
+    { id: 'despacho',    empresas: 25,   adicionales_max: 10, usuarios: 10,   precio: 1990, en_calculadora: true },
+    { id: 'firma',       empresas: 50,   adicionales_max: 10, usuarios: 20,   precio: 3990, en_calculadora: true },
+    // Enterprise se cotiza y no tiene capacidad fija.
+    { id: 'enterprise',  empresas: null, adicionales_max: 0,  usuarios: null, precio: null, en_calculadora: false },
   ] as const satisfies readonly Plan[],
+
+  /**
+   * Qué trae cada plan. Una función se escribe UNA vez, con el primer plan que
+   * la incluye; los planes de arriba la heredan. Las tarjetas, la comparación y
+   * las etiquetas «Desde…» de las demás páginas salen de aquí. Los textos están
+   * en `src/locales/es/pricing.json` (`features`), por el mismo `id`.
+   */
+  funciones: [
+    // Individual: ver tu empresa.
+    { id: 'resultados',   desde: 'individual' },
+    { id: 'cobranza',     desde: 'individual' },
+    { id: 'clientes',     desde: 'individual' },
+    { id: 'costos',       desde: 'individual' },
+    { id: 'reportes',     desde: 'individual' },
+    { id: 'sat',          desde: 'individual' },
+    // Profesional: presentarlo a otros.
+    { id: 'marca',        desde: 'profesional' },
+    { id: 'equipo',       desde: 'profesional' },
+    { id: 'presupuesto',  desde: 'profesional' },
+    { id: 'pronostico',   desde: 'profesional' },
+    { id: 'contabilidad', desde: 'profesional' },
+    { id: 'fiscal',       desde: 'profesional' },
+    { id: 'alegra',       desde: 'profesional' },
+    // Despacho: operar la contabilidad en equipo.
+    { id: 'libro',        desde: 'despacho' },
+    { id: 'aprobacion',   desde: 'despacho' },
+    { id: 'banco',        desde: 'despacho' },
+    // Firma: controlar una cartera grande.
+    { id: 'consolidado',  desde: 'firma' },
+    { id: 'papeles',      desde: 'firma' },
+  ] as const satisfies readonly Funcion[],
 
   /**
    * Oferta de lanzamiento de la plataforma.
@@ -130,6 +172,55 @@ export function porcentaje(valor: number): string {
   return `${Math.round(valor * 100)}%`;
 }
 
+export type FuncionId = (typeof negocio.funciones)[number]['id'];
+
+const nivel = (id: PlanId) => negocio.planes.findIndex((p) => p.id === id);
+
+/** El primer plan que trae una función. Lanza si no existe: un id mal escrito es un error de build. */
+export function planDe(funcion: string): PlanId {
+  const f = negocio.funciones.find((x) => x.id === funcion);
+  if (!f) throw new Error(`Función desconocida: ${funcion}`);
+  return f.desde;
+}
+
+/** Si el plan trae la función, propia o heredada de un plan menor. */
+export function incluye(id: PlanId, funcion: FuncionId): boolean {
+  return nivel(id) >= nivel(planDe(funcion));
+}
+
+/** Lo que el plan agrega sobre el anterior. */
+export function funcionesNuevas(id: PlanId): FuncionId[] {
+  return negocio.funciones.filter((f) => f.desde === id).map((f) => f.id);
+}
+
+/** El plan anterior, o `null` en el primero. */
+export function planAnterior(id: PlanId): PlanId | null {
+  return negocio.planes[nivel(id) - 1]?.id ?? null;
+}
+
+/** Empresas con las que se llena un plan: las incluidas más el tope de adicionales. */
+export const capacidad = (p: Plan): number | null => (p.empresas === null ? null : p.empresas + p.adicionales_max);
+
+/** Lo más que cabe en un plan publicado. Con más, Enterprise. */
+export const capacidadPublicada = Math.max(...negocio.planes.map((p) => capacidad(p) ?? 0));
+
+/**
+ * Rellena en un texto del diccionario las cifras de los planes: `{max}` (lo más
+ * que cabe en un plan publicado) y, por plan, `{companiesFirma}`,
+ * `{extraFirma}` y `{usersFirma}`. Así ningún texto escribe un límite a mano.
+ */
+export function cifrasPlanes(texto: string): string {
+  let salida = texto.replaceAll('{max}', String(capacidadPublicada));
+  for (const p of negocio.planes) {
+    const sufijo = p.id[0]!.toUpperCase() + p.id.slice(1);
+    salida = salida
+      .replaceAll(`{companies${sufijo}}`, String(p.empresas ?? ''))
+      .replaceAll(`{extra${sufijo}}`, String(p.adicionales_max))
+      .replaceAll(`{users${sufijo}}`, String(p.usuarios ?? ''));
+  }
+  return salida;
+}
+
 /**
  * Planes que entran en la calculadora, en el orden en que están declarados:
  * de menos a más empresas incluidas. El orden importa — ver `planRecomendado`.
@@ -141,17 +232,18 @@ export const planesCalculadora = negocio.planes.filter((p) => p.en_calculadora);
  *
  * costo = mensualidad + max(0, empresas − incluidas) × empresa_adicional
  *
- * En empate gana el que incluye más empresas. Lo cubren las pruebas de
- * `scripts/calculator.test.mjs`.
+ * Solo cuentan los planes donde caben: las adicionales tienen tope. `null` si
+ * no caben en ninguno (Enterprise, a cotizar). En empate gana el que incluye
+ * más empresas. Lo cubren las pruebas de `scripts/calculator.test.mjs`.
  */
-export function planRecomendado(empresas: number): { plan: Plan; costo: number } {
+export function planRecomendado(empresas: number): { plan: Plan; costo: number } | null {
   let mejor: { plan: Plan; costo: number } | null = null;
   for (const p of planesCalculadora) {
-    const incluidas = p.empresas ?? 0;
-    const base = p.precio ?? 0;
-    const costo = base + Math.max(0, empresas - incluidas) * negocio.empresa_adicional;
+    const extra = Math.max(0, empresas - p.empresas);
+    if (extra > p.adicionales_max) continue;
+    const costo = p.precio + extra * negocio.empresa_adicional;
     // `<=` y no `<`: al empatar se queda el que incluye más empresas.
     if (!mejor || costo <= mejor.costo) mejor = { plan: p, costo };
   }
-  return mejor!;
+  return mejor;
 }

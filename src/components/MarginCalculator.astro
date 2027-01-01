@@ -22,7 +22,7 @@
  * teclado, y los resultados en una región viva para que un lector de pantalla
  * anuncie el cambio sin tener que ir a buscarlo.
  */
-import { negocio, plan as planPorId, planesCalculadora } from '../config/negocio';
+import { cifrasPlanes, negocio, plan as planPorId, planesCalculadora } from '../config/negocio';
 import type { Lang } from '../i18n/routes';
 
 interface Props {
@@ -41,6 +41,8 @@ interface Props {
     revenue: string;
     margin: string;
     volume: string;
+    quote: string;
+    features: string;
     tax: string;
     trial: string;
     trialOver: string;
@@ -70,8 +72,10 @@ const datos = {
     nombre: nombres[p.id] ?? p.id,
     empresas: p.empresas,
     precio: p.precio,
+    tope: p.adicionales_max,
   })),
-  textos: { errores, volumen: resultados.volume, prueba: resultados.trial, pruebaFuera: resultados.trialOver },
+  enterprise: nombres.enterprise ?? 'Enterprise',
+  textos: { errores, volumen: cifrasPlanes(resultados.volume), cotizacion: resultados.quote, prueba: resultados.trial, pruebaFuera: resultados.trialOver },
 };
 
 const input =
@@ -183,7 +187,8 @@ const input =
 
   <div class="border-t border-line px-6 py-4 lg:px-8">
     <p class="text-xs text-muted" data-resultado="volumen" hidden></p>
-    <p class="text-xs text-muted">{resultados.tax}</p>
+    <p class="text-xs text-muted">{resultados.features}</p>
+    <p class="mt-1 text-xs text-muted">{resultados.tax}</p>
   </div>
 </div>
 
@@ -256,11 +261,13 @@ const input =
       // comparación es `<=`, así que en empate gana el que incluye más.
       let mejor: { nombre: string; costo: number } | null = null;
       for (const plan of datos.planes) {
-        const costo = plan.precio + Math.max(0, N - plan.empresas) * datos.adicional;
+        const extra = Math.max(0, N - plan.empresas);
+        // Las adicionales tienen tope: si no caben, este plan no cuenta.
+        if (extra > plan.tope) continue;
+        const costo = plan.precio + extra * datos.adicional;
         if (!mejor || costo <= mejor.costo) mejor = { nombre: plan.nombre, costo };
       }
 
-      const costo = mejor!.costo;
       const ingreso = n * p;
 
       const prueba = salida('prueba');
@@ -274,15 +281,17 @@ const input =
         prueba.textContent = rellenar(N <= datos.oferta.empresas ? datos.textos.prueba : datos.textos.pruebaFuera);
       }
 
-      salida('plan')!.textContent = mejor!.nombre;
-      salida('costo')!.textContent = dinero.format(costo);
+      // Sin plan publicado donde quepan, Enterprise: se cotiza y no hay margen
+      // que calcular.
+      salida('plan')!.textContent = mejor ? mejor.nombre : datos.enterprise;
+      salida('costo')!.textContent = mejor ? dinero.format(mejor.costo) : datos.textos.cotizacion;
       salida('ingreso')!.textContent = dinero.format(ingreso);
-      salida('margen')!.textContent = dinero.format(ingreso - costo);
+      salida('margen')!.textContent = mejor ? dinero.format(ingreso - mejor.costo) : '—';
 
       const aviso = salida('volumen');
       if (aviso) {
         aviso.textContent = datos.textos.volumen;
-        aviso.hidden = N <= 100;
+        aviso.hidden = mejor !== null;
       }
     };
 
