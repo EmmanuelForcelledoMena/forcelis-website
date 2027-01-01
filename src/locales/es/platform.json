@@ -86,8 +86,8 @@
     },
     "team": {
       "title": "Equipo y permisos",
-      "body": "Tus empleados o socios entran con su propio correo. Tú eliges a qué empresas entra cada quien y qué puede hacer, y le quitas el acceso cuando quieras.",
-      "points": ["Dueño: todo, incluido el equipo", "Analista: carga, concilia y anota", "Solo lectura: ve y exporta"]
+      "body": "Tus empleados, socios y clientes entran con su propio correo. Tú eliges a qué empresas entra cada quien y qué puede hacer, y le quitas el acceso cuando quieras.",
+      "points": ["Dueño: todo, incluido el equipo", "Analista: carga, concilia y anota", "Solo lectura: ve y exporta. Para tus clientes, sin ocupar un usuario"]
     }
   },
   "deliverables": {

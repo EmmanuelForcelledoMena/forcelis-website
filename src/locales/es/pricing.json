@@ -96,6 +96,7 @@
     "sat": "Descarga directa del SAT (beta)",
     "marca": "Reportes con tu marca",
     "equipo": "Tu equipo entra con permisos por empresa",
+    "consulta": "Tus clientes entran a consultar sin ocupar un usuario",
     "presupuesto": "Presupuesto contra lo real",
     "pronostico": "Pronóstico de ventas",
     "contabilidad": "CFDI contra la contabilidad",
@@ -109,7 +110,7 @@
   },
   "notes": {
     "extra": "Empresas adicionales: {price} al mes cada una, hasta el tope de tu plan. Si lo rebasas, subes al siguiente.",
-    "users": "Usuario es cada persona que entra a la cuenta, con su propio correo.",
+    "users": "Usuario es cada persona que trabaja en la cuenta, con su propio correo. Desde Profesional, tus clientes que solo consultan no cuentan como usuarios.",
     "fairUse": "Hasta {n} CFDI por empresa al mes.",
     "tax": "Precios en pesos mexicanos, más IVA."
   },
@@ -149,12 +150,12 @@
         "a": "Puedes agregar empresas a {price} al mes cada una, hasta un tope: {extraProfesional} en Profesional, {extraDespacho} en Despacho y {extraFirma} en Firma. Si necesitas más, subes al plan siguiente. Individual es para una sola empresa."
       },
       {
-        "q": "¿Pueden entrar mis empleados o mis socios?",
-        "a": "Sí, desde el plan Profesional. Invitas a cada persona con su correo y eliges a qué empresas entra y qué puede hacer: administrar, trabajar o solo consultar. Puedes cambiarle el permiso o quitarle el acceso cuando quieras."
+        "q": "¿Pueden entrar mis empleados, mis socios o mis clientes?",
+        "a": "Sí, desde el plan Profesional. Invitas a cada persona con su correo y eliges a qué empresas entra y qué puede hacer: administrar, trabajar o solo consultar. A un cliente le das solo consulta en su empresa: ve y exporta lo suyo, no cambia nada y no ocupa un usuario de tu plan. Puedes cambiarle el permiso o quitarle el acceso cuando quieras."
       },
       {
         "q": "¿Se cobra por usuario?",
-        "a": "No hay un cargo por usuario. Cada plan incluye un número fijo: {usersIndividual} en Individual, {usersProfesional} en Profesional, {usersDespacho} en Despacho y {usersFirma} en Firma. Si tu equipo crece, subes de plan."
+        "a": "No hay un cargo por usuario. Cada plan incluye un número fijo de personas que trabajan en la cuenta: {usersIndividual} en Individual, {usersProfesional} en Profesional, {usersDespacho} en Despacho y {usersFirma} en Firma. Los clientes que solo consultan no cuentan, desde el plan Profesional. Si tu equipo crece, subes de plan."
       },
       {
         "q": "¿Los precios incluyen IVA?",

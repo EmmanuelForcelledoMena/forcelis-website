@@ -32,7 +32,11 @@ export interface Plan {
    * Es un tope: pasado ese número toca subir de plan. `0` = no admite.
    */
   adicionales_max: number;
-  /** Personas que pueden entrar a la cuenta. `null` = se cotiza (Enterprise). */
+  /**
+   * Personas que trabajan en la cuenta. Quien solo consulta —el cliente de un
+   * despacho— no ocupa lugar desde Profesional (`consulta`, en `funciones`).
+   * `null` = se cotiza (Enterprise).
+   */
   usuarios: number | null;
   /** Mensualidad en `moneda`. `null` = se muestra «Cotización». */
   precio: number | null;
@@ -110,6 +114,7 @@ export const negocio = {
     // Profesional: presentarlo a otros.
     { id: 'marca',        desde: 'profesional' },
     { id: 'equipo',       desde: 'profesional' },
+    { id: 'consulta',     desde: 'profesional' },
     { id: 'presupuesto',  desde: 'profesional' },
     { id: 'pronostico',   desde: 'profesional' },
     { id: 'contabilidad', desde: 'profesional' },

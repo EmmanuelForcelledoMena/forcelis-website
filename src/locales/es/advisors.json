@@ -161,8 +161,8 @@
         "a": "Sí. Subes los CFDI de la empresa donde trabajas, con su autorización, y usas los análisis para finanzas, planeación o ventas. Para ver resultados, cobranza, clientes y costos de una sola empresa basta el plan Individual; el presupuesto, el pronóstico y los permisos para tu equipo vienen desde Profesional."
       },
       {
-        "q": "¿Pueden entrar mis empleados?",
-        "a": "Sí. El plan Profesional incluye {usersProfesional} usuarios, Despacho {usersDespacho} y Firma {usersFirma}. Invitas a cada persona con su correo y eliges a qué empresas entra y si administra, trabaja o solo consulta."
+        "q": "¿Pueden entrar mis empleados o mis clientes?",
+        "a": "Sí. El plan Profesional incluye {usersProfesional} usuarios, Despacho {usersDespacho} y Firma {usersFirma}. Invitas a cada persona con su correo y eliges a qué empresas entra y si administra, trabaja o solo consulta. Los clientes que solo consultan su empresa no ocupan un usuario."
       },
       {
         "q": "¿Necesitan mis credenciales del SAT?",
